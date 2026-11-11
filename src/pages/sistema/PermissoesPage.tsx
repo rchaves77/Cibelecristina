@@ -284,6 +284,30 @@ export const PermissoesPage: React.FC = () => {
     setTimeout(() => setPermissaoFeedback(null), 4000);
   };
 
+  // --- PALETA VISUAL DA MARCA DRA. CIBELE CRISTINA ---
+  const BRAND_PALETTES = [
+    { label: 'Verde Floresta Oficial', hex: '#1A3C34', desc: 'Identidade Oficial da Clínica' },
+    { label: 'Verde Esmeralda Clínico', hex: '#0D5C46', desc: 'Modo Médico / Consultas' },
+    { label: 'Ouro Nobre Champagne', hex: '#C5A059', desc: 'Modo Gestão Administrativa' },
+    { label: 'Âmbar Executivo', hex: '#D4AF37', desc: 'Coordenação e Finanças' },
+    { label: 'Terracota Acolhedora', hex: '#B86B52', desc: 'Comunitário & Saúde' },
+    { label: 'Azul Petróleo Nobre', hex: '#1E3A4B', desc: 'Supervisão Geral' },
+    { label: 'Grafite Nobre', hex: '#2D3748', desc: 'Sistemas & TI' },
+  ];
+
+  const handleSelectCor = (cor: string) => {
+    if (!selectedPerfil) return;
+    const updated: Perfil = { ...selectedPerfil, cor };
+    clinicalDb.updatePerfil(updated);
+    setSelectedPerfil(updated);
+    setPerfis(clinicalDb.getPerfis());
+    setCredenciaisFeedback({
+      type: 'success',
+      msg: `Cor de identificação visual atualizada para ${cor} no perfil "${updated.nome}"!`
+    });
+    setTimeout(() => setCredenciaisFeedback(null), 4000);
+  };
+
   // --- ALTERAÇÃO DIRETA DE SENHA (FÁCIL, SEM BUROCRACIA) ---
   const handleUpdatePassword = (e: React.FormEvent) => {
     e.preventDefault();
@@ -991,6 +1015,41 @@ export const PermissoesPage: React.FC = () => {
                         <span className="text-[11px] text-stone-400 mt-1 block">
                           Senha confidencial para autenticação.
                         </span>
+                      </div>
+                    </div>
+
+                    {/* PALETA DE CORES DA MARCA (IDENTIFICAÇÃO VISUAL DO PERFIL) */}
+                    <div className="pt-3 border-t border-stone-100">
+                      <label className="text-xs font-semibold text-stone-700 block mb-1">
+                        Cor de Identificação Visual (Paleta Oficial da Marca)
+                      </label>
+                      <p className="text-[11px] text-stone-500 mb-2">
+                        Escolha a cor que identifica visualmente este perfil no sistema (Modo Médica, Modo Gestão, Recepção, etc.):
+                      </p>
+                      <div className="flex items-center gap-2 flex-wrap">
+                        {BRAND_PALETTES.map((palette) => {
+                          const isCurrent = (selectedPerfil.cor || '#1A3C34').toLowerCase() === palette.hex.toLowerCase();
+                          return (
+                            <button
+                              key={palette.hex}
+                              type="button"
+                              onClick={() => handleSelectCor(palette.hex)}
+                              className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border text-xs font-medium transition-all cursor-pointer ${
+                                isCurrent
+                                  ? 'border-stone-800 bg-stone-100 shadow-xs font-bold text-stone-900 ring-2 ring-stone-400'
+                                  : 'border-stone-200 hover:bg-stone-50 text-stone-700'
+                              }`}
+                              title={palette.desc}
+                            >
+                              <span
+                                className="w-3.5 h-3.5 rounded-full shadow-xs shrink-0"
+                                style={{ backgroundColor: palette.hex }}
+                              />
+                              <span>{palette.label}</span>
+                              {isCurrent && <Check size={12} className="text-emerald-700 font-bold" />}
+                            </button>
+                          );
+                        })}
                       </div>
                     </div>
 
