@@ -60,14 +60,20 @@ export const LoginPage: React.FC = () => {
     if (valor === 'clientebox' || valor === 'clienteboxplus') {
       return 'clienteboxplus@gmail.com';
     }
-    if (valor === 'cibele' || valor === 'cibelemed') {
-      return 'cibele@provedor.com.br';
+    if (valor === 'cibelemed') {
+      return 'cibelemed@dracibelecristina.med.br';
+    }
+    if (valor === 'cibeleadm') {
+      return 'cibeleadm@dracibelecristina.med.br';
+    }
+    if (valor === 'cibele') {
+      return 'cibele@dracibelecristina.med.br';
     }
     if (valor === 'recepcao' || valor === 'secretaria') {
-      return 'recepcao@provedor.com.br';
+      return 'recepcao@dracibelecristina.med.br';
     }
-    if (valor === 'admin' || valor === 'cibeleadm') {
-      return 'admin@provedor.com.br';
+    if (valor === 'admin' || valor === 'ti') {
+      return 'admin@dracibelecristina.med.br';
     }
     return `${valor}@sistema.local`;
   };
@@ -462,6 +468,46 @@ export const LoginPage: React.FC = () => {
                   </>
                 )}
               </button>
+
+              {/* Botões de Acesso Rápido para a Dra. Cibele */}
+              <div className="pt-2 border-t border-[#1E4339]/80 space-y-2">
+                <span className="text-[11px] text-stone-400 block text-center font-medium">
+                  Acessos Rápidos Prontos para Uso:
+                </span>
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setUsername('cibelemed');
+                      setPassword('med123456');
+                      setErro('');
+                    }}
+                    className="p-2 rounded-xl bg-[#0D211C] hover:bg-[#1A3C34] border border-[#234E43] text-left transition-all group cursor-pointer"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-bold text-white group-hover:text-[#C5A059]">cibelemed</span>
+                      <span className="text-[9px] px-1.5 py-0.5 rounded bg-[#1A3C34] text-emerald-300 font-semibold">Médico</span>
+                    </div>
+                    <span className="text-[10px] text-stone-400 font-mono block mt-0.5">Senha: med123456</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setUsername('cibeleadm');
+                      setPassword('adm123456');
+                      setErro('');
+                    }}
+                    className="p-2 rounded-xl bg-[#0D211C] hover:bg-[#1A3C34] border border-[#234E43] text-left transition-all group cursor-pointer"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-bold text-white group-hover:text-[#C5A059]">cibeleadm</span>
+                      <span className="text-[9px] px-1.5 py-0.5 rounded bg-[#C5A059]/20 text-[#C5A059] font-semibold">Admin</span>
+                    </div>
+                    <span className="text-[10px] text-stone-400 font-mono block mt-0.5">Senha: adm123456</span>
+                  </button>
+                </div>
+              </div>
 
             </form>
           ) : (

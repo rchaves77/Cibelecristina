@@ -67,10 +67,10 @@ const INITIAL_PERFIS: Perfil[] = [
     senha: 'admin123'
   },
   {
-    id: 'perfil-cibele',
-    nome: 'Dra. Cibele Cristina Cunha Brígido',
-    usuario: 'cibele',
-    email: 'cibele@dracibelecristina.med.br',
+    id: 'perfil-cibelemed',
+    nome: 'Drª. Cibele Cristina (Médica)',
+    usuario: 'cibelemed',
+    email: 'cibelemed@dracibelecristina.med.br',
     role: 'profissional',
     cor: '#1A3C34', // Verde Floresta Oficial
     permissao_financeiro: true,
@@ -85,7 +85,49 @@ const INITIAL_PERFIS: Perfil[] = [
     hora_fim: '18:00',
     crm: DOCTOR_INFO.crm,
     rqe: DOCTOR_INFO.rqe,
-    senha: 'cibele123'
+    senha: 'med123456'
+  },
+  {
+    id: 'perfil-cibeleadm',
+    nome: 'Dra. Cibele Cristina (Administrador)',
+    usuario: 'cibeleadm',
+    email: 'cibeleadm@dracibelecristina.med.br',
+    role: 'admin',
+    cor: '#C5A059', // Ouro Suave Oficial
+    permissao_financeiro: true,
+    permissao_agendar: true,
+    permissao_confirmacao_amanha: true,
+    permissao_prontuario_clinico: true, // Administrador completo com acesso clínico
+    permissao_prescricoes: true,
+    permissao_atestados: true,
+    two_factor_enabled: true,
+    dias_atendimento: ['SEG', 'TER', 'QUA', 'QUI', 'SEX', 'SAB'],
+    hora_inicio: '07:00',
+    hora_fim: '22:00',
+    crm: DOCTOR_INFO.crm,
+    rqe: DOCTOR_INFO.rqe,
+    senha: 'adm123456'
+  },
+  {
+    id: 'perfil-cibele',
+    nome: 'Dra. Cibele Cristina Cunha Brígido',
+    usuario: 'cibele',
+    email: 'cibele@dracibelecristina.med.br',
+    role: 'profissional',
+    cor: '#1A3C34', // Verde Floresta Oficial
+    permissao_financeiro: true,
+    permissao_agendar: true,
+    permissao_confirmacao_amanha: true,
+    permissao_prontuario_clinico: true,
+    permissao_prescricoes: true,
+    permissao_atestados: true,
+    two_factor_enabled: true,
+    dias_atendimento: ['SEG', 'TER', 'QUA', 'QUI', 'SEX'],
+    hora_inicio: '08:00',
+    hora_fim: '18:00',
+    crm: DOCTOR_INFO.crm,
+    rqe: DOCTOR_INFO.rqe,
+    senha: 'med123456'
   },
   {
     id: 'perfil-secretaria',
@@ -123,7 +165,7 @@ const INITIAL_PERFIS: Perfil[] = [
     dias_atendimento: ['SEG', 'TER', 'QUA', 'QUI', 'SEX', 'SAB'],
     hora_inicio: '07:00',
     hora_fim: '20:00',
-    senha: 'admin123'
+    senha: 'adm123456'
   }
 ];
 
@@ -751,16 +793,39 @@ class ClinicalDatabaseService {
     // Assegura que os perfis base essenciais existam identificados por ID único
     let modified = false;
     for (const init of INITIAL_PERFIS) {
-      const exists = list.some(p => p.id === init.id);
-      if (!exists) {
+      const idx = list.findIndex(p => p.id === init.id);
+      if (idx === -1) {
         list.push(init);
         modified = true;
+      } else {
+        // Assegura que perfis do sistema tenham o usuário e senha corretos
+        if (init.id === 'perfil-cibeleadm' && (!list[idx].usuario || list[idx].usuario !== 'cibeleadm' || !list[idx].senha)) {
+          list[idx].usuario = 'cibeleadm';
+          list[idx].senha = 'adm123456';
+          list[idx].role = 'admin';
+          list[idx].permissao_prontuario_clinico = true;
+          list[idx].permissao_prescricoes = true;
+          list[idx].permissao_atestados = true;
+          list[idx].permissao_financeiro = true;
+          modified = true;
+        }
+        if (init.id === 'perfil-cibelemed' && (!list[idx].usuario || list[idx].usuario !== 'cibelemed' || !list[idx].senha)) {
+          list[idx].usuario = 'cibelemed';
+          list[idx].senha = 'med123456';
+          list[idx].role = 'profissional';
+          list[idx].permissao_prontuario_clinico = true;
+          list[idx].permissao_prescricoes = true;
+          list[idx].permissao_atestados = true;
+          modified = true;
+        }
       }
     }
     // Garante que todo perfil tenha um usuário para login direto e simples
     for (const p of list) {
       if (!p.usuario) {
         if (p.id === 'perfil-master') p.usuario = 'admin';
+        else if (p.id === 'perfil-cibelemed') p.usuario = 'cibelemed';
+        else if (p.id === 'perfil-cibeleadm') p.usuario = 'cibeleadm';
         else if (p.id === 'perfil-cibele') p.usuario = 'cibele';
         else if (p.id === 'perfil-secretaria') p.usuario = 'recepcao';
         else if (p.id === 'perfil-admin') p.usuario = 'ti';

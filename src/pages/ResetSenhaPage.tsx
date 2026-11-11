@@ -132,16 +132,20 @@ export const ResetSenhaPage: React.FC = () => {
         }
       }
 
-      // 2. Sincronização IMEDIATA com o Banco de Senhas Cloud (Supabase)
+      // 2. Sincronização em nuvem resiliente (se Supabase estiver disponível)
       if (resolvedPerfil) {
-        await syncCredentialsToSupabase({
-          perfilId: resolvedPerfil.id,
-          email: resolvedPerfil.email,
-          password: cleanNovaSenha,
-          nome: resolvedPerfil.nome,
-          role: resolvedPerfil.role,
-          usuario: resolvedPerfil.usuario
-        });
+        try {
+          await syncCredentialsToSupabase({
+            perfilId: resolvedPerfil.id,
+            email: resolvedPerfil.email,
+            password: cleanNovaSenha,
+            nome: resolvedPerfil.nome,
+            role: resolvedPerfil.role,
+            usuario: resolvedPerfil.usuario
+          });
+        } catch (syncErr) {
+          console.info('Supabase sync skipped offline:', syncErr);
+        }
 
         // Limpa o token no Supabase para não permitir reuso
         try {

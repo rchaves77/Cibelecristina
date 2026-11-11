@@ -434,10 +434,71 @@ export const SistemaLayout: React.FC<SistemaLayoutProps> = ({ children }) => {
         )}
 
         {/* CONTEÚDO DA PÁGINA */}
-        <main className="flex-1 p-4 md:p-6 overflow-y-auto">
+        <main className="flex-1 p-3 sm:p-4 md:p-6 pb-24 md:pb-6 overflow-y-auto">
           {children}
         </main>
       </div>
+
+      {/* BARRA DE NAVEGAÇÃO RÁPIDA INFERIOR MOBILE (TOUCH FRIENDLY / IPHONE & ANDROID) */}
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-[#142E28] border-t border-[#1D443B] px-1.5 py-1 flex items-center justify-around shadow-xl backdrop-blur-md">
+        <Link
+          to="/sistema"
+          className={`flex flex-col items-center justify-center py-1 px-2 rounded-xl transition-all min-w-[54px] min-h-[44px] ${
+            location.pathname === '/sistema'
+              ? 'text-[#C5A059] font-bold bg-[#1C3F36]'
+              : 'text-stone-300 hover:text-white'
+          }`}
+        >
+          <Calendar size={18} />
+          <span className="text-[10px] mt-0.5">Agenda</span>
+        </Link>
+
+        <Link
+          to="/sistema/pacientes"
+          className={`flex flex-col items-center justify-center py-1 px-2 rounded-xl transition-all min-w-[54px] min-h-[44px] ${
+            location.pathname.startsWith('/sistema/pacientes')
+              ? 'text-[#C5A059] font-bold bg-[#1C3F36]'
+              : 'text-stone-300 hover:text-white'
+          }`}
+        >
+          <Users size={18} />
+          <span className="text-[10px] mt-0.5">Pacientes</span>
+        </Link>
+
+        <Link
+          to="/sistema/prontuario"
+          className={`flex flex-col items-center justify-center py-1 px-2 rounded-xl transition-all min-w-[54px] min-h-[44px] relative ${
+            location.pathname.startsWith('/sistema/prontuario')
+              ? 'text-[#C5A059] font-bold bg-[#1C3F36]'
+              : 'text-stone-300 hover:text-white'
+          }`}
+        >
+          <BookOpen size={18} />
+          <span className="text-[10px] mt-0.5">Prontuário</span>
+          <span className="absolute top-1 right-2.5 w-1.5 h-1.5 rounded-full bg-[#C5A059]" />
+        </Link>
+
+        <Link
+          to="/sistema/atestados"
+          className={`flex flex-col items-center justify-center py-1 px-2 rounded-xl transition-all min-w-[54px] min-h-[44px] ${
+            location.pathname.startsWith('/sistema/atestados')
+              ? 'text-[#C5A059] font-bold bg-[#1C3F36]'
+              : 'text-stone-300 hover:text-white'
+          }`}
+        >
+          <Award size={18} />
+          <span className="text-[10px] mt-0.5">Atestados</span>
+        </Link>
+
+        <button
+          type="button"
+          onClick={() => setMobileMenuOpen(true)}
+          className="flex flex-col items-center justify-center py-1 px-2 rounded-xl transition-all min-w-[54px] min-h-[44px] text-stone-300 hover:text-white cursor-pointer"
+        >
+          <Menu size={18} />
+          <span className="text-[10px] mt-0.5">Mais</span>
+        </button>
+      </nav>
 
       {/* MODAL GLOBAL DE CONSULTA CID-10 & CID-11 */}
       <CidSearchModal

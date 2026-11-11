@@ -311,7 +311,7 @@ export async function generatePrescricaoPdf({
   doc.text(`${DOCTOR_INFO.specialty} • ${DOCTOR_INFO.crm} • ${DOCTOR_INFO.rqe}`, pageWidth / 2, currentY, { align: 'center' });
   
   currentY += 4;
-  doc.text('Clínica & Consultório Médico • Rio Branco - AC', pageWidth / 2, currentY, { align: 'center' });
+  doc.text('Consultório Médico • Rio Branco - AC', pageWidth / 2, currentY, { align: 'center' });
 
   currentY += 4.5;
   doc.setDrawColor(220, 220, 215);

@@ -512,7 +512,7 @@ export const ProntuarioPage: React.FC = () => {
       </div>
 
       {/* BARRA DE ATENDIMENTO MÉDICO LINEAR UNIFICADO */}
-      <div className="sticky top-16 z-20 bg-white/95 backdrop-blur-md p-3.5 rounded-2xl border border-stone-200 shadow-sm print:hidden">
+      <div className="relative md:sticky md:top-0 z-10 bg-white/95 backdrop-blur-md p-3.5 rounded-2xl border border-stone-200 shadow-sm print:hidden">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
           <div className="flex items-center gap-2">
             <div className="w-6 h-6 rounded-lg bg-[#1A3C34] text-white flex items-center justify-center font-bold text-xs">
@@ -618,8 +618,8 @@ export const ProntuarioPage: React.FC = () => {
             </div>
           </div>
 
-          {/* 4 BLOCOS VERTICAIS SOAP - UM POR LINHA (LARGURA TOTAL PARA CONFORTO) */}
-          <div className="flex flex-col gap-5">
+          {/* BLOCOS SOAP DISPOSTOS LADO A LADO APROVEITANDO TODO O ESPAÇO DISPONÍVEL */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 w-full">
             {/* S - SUBJETIVO */}
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">

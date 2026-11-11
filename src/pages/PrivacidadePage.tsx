@@ -107,7 +107,7 @@ export function PrivacidadePage() {
                 4. Não Compartilhamento e Exceções Legais
               </h2>
               <p>
-                A CIBELE CRISTINA Serviços Médicos Ltda <strong>jamais vende, aluga ou compartilha dados pessoais com empresas de publicidade ou intermediários comerciais</strong>. O compartilhamento pontual ocorre exclusivamente nas seguintes hipóteses estritas:
+                O consultório médico da Dra. Cibele Cristina <strong>jamais vende, aluga ou compartilha dados pessoais com empresas de publicidade ou intermediários comerciais</strong>. O compartilhamento pontual ocorre exclusivamente nas seguintes hipóteses estritas:
               </p>
               <ul style={{ paddingLeft: '1.5rem', margin: '0.75rem 0' }}>
                 <li>Com farmácias ou laboratórios, estritamente quando o paciente apresenta a receita digital ou encaminhamento para validar o atendimento.</li>

@@ -68,7 +68,7 @@ export const DOCTOR_INFO = {
   specialty: 'Medicina de Família e Comunidade',
   clinicName: 'Bosque Medical Center - Anexo ao Bosque Open Mall',
   clinicLegalName: 'Consultório Dra. Cibele Cristina',
-  clinicCrmPj: 'CRM-AC 1810 | RQE 1078',
+  clinicCrmPj: '',
   technicalDirector: 'Drª. Cibele Cristina — CRM-AC 1810 / RQE 1078',
   phone: '(68) 98103-4408',
   whatsappNumber: '5568981034408',
