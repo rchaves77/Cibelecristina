@@ -1198,7 +1198,7 @@ class ClinicalDatabaseService {
     // Cria automaticamente
     return this.savePaciente({
       nome: cleanName,
-      telefone: telefone || '(68) 98103-4408',
+      telefone: telefone || '(68) 99208-9559',
       convenio: 'Particular',
       observacoes: 'Cadastrado automaticamente via agendamento'
     });

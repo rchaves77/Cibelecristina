@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Clínica Elo — Medicina de Família e Comunidade">
+  <defs>
+    <linearGradient id="eloOlive" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#77804F" />
+      <stop offset="0.45" stop-color="#4A5233" />
+      <stop offset="1" stop-color="#2F3620" />
+    </linearGradient>
+    <linearGradient id="eloGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#EBD8A8" />
+      <stop offset="0.45" stop-color="#C9A75A" />
+      <stop offset="1" stop-color="#9A7830" />
+    </linearGradient>
+    <linearGradient id="eloLens" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F0EEDC" />
+      <stop offset="0.5" stop-color="#DBDCC0" />
+      <stop offset="1" stop-color="#C3C7A2" />
+    </linearGradient>
+    <linearGradient id="eloRing" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#EBD8A8" />
+      <stop offset="0.35" stop-color="#C9A75A" />
+      <stop offset="0.7" stop-color="#9A7830" />
+      <stop offset="1" stop-color="#D9BE7F" />
+    </linearGradient>
+  </defs>
+
+  <circle cx="300" cy="300" r="292" fill="#F7F3E8" />
+  <circle cx="300" cy="300" r="288" fill="none" stroke="#7B6231" stroke-width="1.5" />
+  <circle cx="300" cy="300" r="279" fill="none" stroke="url(#eloRing)" stroke-width="2.5" />
+
+  <g transform="translate(200 58)">
+    <ellipse cx="76" cy="100" rx="50" ry="58" fill="none" stroke="url(#eloOlive)" stroke-width="9" />
+    <path d="M100 49 C 86 68, 86 132, 100 151 C 114 132, 114 68, 100 49 Z" fill="url(#eloLens)" />
+    <ellipse cx="124" cy="100" rx="50" ry="58" fill="none" stroke="url(#eloGold)" stroke-width="9" />
+  </g>
+
+  <text x="300" y="342" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="66" letter-spacing="6" fill="#2F3A24">CLÍNICA ELO</text>
+  <text x="300" y="382" text-anchor="middle" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="17.5" letter-spacing="4.6" fill="#3B4632">MEDICINA DE FAMÍLIA E COMUNIDADE</text>
+
+  <line x1="215" y1="410" x2="385" y2="410" stroke="#B99A55" stroke-width="2" />
+
+  <text x="300" y="466" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="42" fill="#2F3A24">Dra. Cibele Cristina</text>
+  <text x="300" y="506" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="27" fill="#8A6A2C">O cuidado que cria vínculos.</text>
+
+  <text x="300" y="548" text-anchor="middle" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="13.5" letter-spacing="3.4" fill="#4A5233">CUIDANDO DE VOCÊ, DA SUA HISTÓRIA</text>
+  <text x="300" y="570" text-anchor="middle" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="13.5" letter-spacing="3.4" fill="#4A5233">E DE QUEM VOCÊ AMA.</text>
+</svg>

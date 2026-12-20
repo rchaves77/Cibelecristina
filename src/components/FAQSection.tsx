@@ -23,7 +23,7 @@ export const FAQSection: React.FC = () => {
     return matchesCat && matchesSearch;
   });
 
-  const whatsappDoubtUrl = `https://wa.me/${DOCTOR_PROFILE.whatsapp}?text=${encodeURIComponent('Olá Dra. Cibele e equipe! Gostaria de tirar uma dúvida sobre horários, convênios ou atendimentos.')}`;
+  const whatsappDoubtUrl = `https://wa.me/${DOCTOR_PROFILE.whatsapp}?text=${encodeURIComponent('Olá, Clínica Elo e equipe! Gostaria de tirar uma dúvida sobre horários, convênios ou atendimentos.')}`;
 
   return (
     <section id="faq" className="py-16 lg:py-24 bg-[#FDFCFB] border-b border-[#E5E1DA]">

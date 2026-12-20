@@ -39,7 +39,7 @@ export function LavagemOuvidoPage() {
     }
   ];
 
-  const waBookingUrl = `https://wa.me/${DOCTOR_INFO.whatsappNumber}?text=${encodeURIComponent('Olá, Dra. Cibele! Gostaria de agendar uma avaliação e Lavagem de Ouvido no consultório em Rio Branco.')}`;
+  const waBookingUrl = `https://wa.me/${DOCTOR_INFO.whatsappNumber}?text=${encodeURIComponent('Olá, Clínica Elo! Gostaria de agendar uma avaliação e Lavagem de Ouvido no consultório em Rio Branco.')}`;
 
   return (
     <div className="landing-page" style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>

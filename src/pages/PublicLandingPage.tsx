@@ -142,7 +142,7 @@ export function PublicLandingPage() {
     setFormSuccess(true);
 
     // Mensagem com o nome e o serviço captados para enviar à Dra. Cibele
-    const message = `Olá, Dra. Cibele! Meu nome é ${trimmedName} e gostaria de agendar o serviço de ${formService}. Poderia me informar os horários disponíveis?`;
+    const message = `Olá, Clínica Elo! Meu nome é ${trimmedName} e gostaria de agendar o serviço de ${formService}. Poderia me informar os horários disponíveis?`;
     const url = `https://wa.me/${DOCTOR_INFO.whatsappNumber}?text=${encodeURIComponent(message)}`;
 
     // Mensuração no Analytics
@@ -176,16 +176,16 @@ export function PublicLandingPage() {
         <div className="header-inner">
           <a href="#inicio" className="brand-wrap" aria-label={`Página Inicial - ${DOCTOR_INFO.name}`}>
             <img 
-              src="/logo.png" 
-              alt="Logo Dra. Cibele Cristina" 
+              src={DOCTOR_INFO.logoIcon} 
+              alt={`Logo ${DOCTOR_INFO.name} — ${DOCTOR_INFO.specialty}`} 
               className="w-10 h-10 rounded-xl object-contain bg-[#FAF8F5] p-0.5 border border-[#C5A059]/40 shadow-sm shrink-0"
             />
             <div className="brand-titles">
               <span className="brand-name">
-                Dra. Cibele Cristina
+                {DOCTOR_INFO.name}
               </span>
               <span className="brand-sub">
-                {DOCTOR_INFO.specialty} • {DOCTOR_INFO.crm}
+                Dra. Cibele Cristina • {DOCTOR_INFO.specialty}
               </span>
             </div>
           </a>
@@ -223,7 +223,7 @@ export function PublicLandingPage() {
               <span>Área Restrita</span>
             </Link>
             <a 
-              href={`https://wa.me/${DOCTOR_INFO.whatsappNumber}?text=${encodeURIComponent('Olá, Dra. Cibele. Gostaria de agendar uma Teleconsulta.')}`}
+              href={`https://wa.me/${DOCTOR_INFO.whatsappNumber}?text=${encodeURIComponent('Olá, Clínica Elo. Gostaria de agendar uma Teleconsulta.')}`}
               target="_blank" 
               rel="noopener noreferrer" 
               className="btn-outline-gold whitespace-nowrap shrink-0 inline-flex items-center gap-1.5" 
@@ -288,13 +288,13 @@ export function PublicLandingPage() {
         <div className="drawer-header">
           <div className="drawer-brand">
             <img 
-              src="/logo.png" 
-              alt="Logo Dra. Cibele Cristina" 
+              src={DOCTOR_INFO.logoIcon} 
+              alt={`Logo ${DOCTOR_INFO.name}`} 
               className="w-9 h-9 rounded-lg object-contain bg-[#FAF8F5] p-0.5 border border-[#C5A059]/40 shrink-0"
             />
             <div>
               <div style={{ fontWeight: 700, fontSize: '0.98rem', color: 'var(--accent)', lineHeight: 1.2 }}>
-                Dra. Cibele Cristina
+                {DOCTOR_INFO.name}
               </div>
               <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
                 {DOCTOR_INFO.specialty}
@@ -471,7 +471,7 @@ export function PublicLandingPage() {
             </a>
 
             <a 
-              href={`https://wa.me/${DOCTOR_INFO.whatsappNumber}?text=${encodeURIComponent('Olá, Dra. Cibele. Gostaria de agendar uma Teleconsulta.')}`}
+              href={`https://wa.me/${DOCTOR_INFO.whatsappNumber}?text=${encodeURIComponent('Olá, Clínica Elo. Gostaria de agendar uma Teleconsulta.')}`}
               target="_blank" 
               rel="noopener noreferrer" 
               className="btn-outline-gold" 
@@ -501,7 +501,7 @@ export function PublicLandingPage() {
             rel="noopener noreferrer"
             style={{ color: 'var(--accent-gold-dark)', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '0.3rem', fontWeight: 600 }}
           >
-            <span>Bosque — Rio Branco/AC</span>
+            <span>{DOCTOR_INFO.addressNeighborhood} — Rio Branco/AC</span>
             <span>➔ Ver no Maps</span>
           </a>
         </div>
@@ -534,7 +534,7 @@ export function PublicLandingPage() {
 
             <div className="hero-actions">
               <a 
-                href={`https://wa.me/${DOCTOR_INFO.whatsappNumber}?text=${encodeURIComponent('Olá, Dra. Cibele. Gostaria de agendar um atendimento.')}`}
+                href={`https://wa.me/${DOCTOR_INFO.whatsappNumber}?text=${encodeURIComponent('Olá, Clínica Elo. Gostaria de agendar um atendimento.')}`}
                 target="_blank" 
                 rel="noopener noreferrer" 
                 className="btn-gold"
@@ -663,7 +663,7 @@ export function PublicLandingPage() {
               btnLabel = 'Solicitar Visita Domiciliar';
             }
 
-            const waMsg = `Olá, Dra. Cibele! Gostaria de agendar ${waAction}. Poderia me informar a disponibilidade de horários?`;
+            const waMsg = `Olá, Clínica Elo! Gostaria de agendar ${waAction}. Poderia me informar a disponibilidade de horários?`;
             const waUrl = `https://wa.me/${DOCTOR_INFO.whatsappNumber}?text=${encodeURIComponent(waMsg)}`;
 
             if (srv.isFeatured) {
@@ -1149,17 +1149,17 @@ export function PublicLandingPage() {
                 <div className="contact-detail-text">
                   <h4>Endereço (Clique para abrir rota)</h4>
                   <div style={{ color: '#FFFFFF', fontWeight: 700, fontSize: '1.05rem', marginTop: '0.15rem', marginBottom: '0.25rem' }}>
-                    Bosque Medical Center - Anexo ao Bosque Open Mall 
+                    {DOCTOR_INFO.name}
                   </div>
                   <a 
                     href={DOCTOR_INFO.googleMapsUrl} 
                     target="_blank" 
                     rel="noopener noreferrer" 
                     className="map-interactive-link" 
-                    title="Abrir localização do Bosque Open Mall  no Google Maps e iniciar rota"
+                    title="Abrir localização da Clínica Elo no Google Maps e iniciar rota"
                   >
-                    Av. Getúlio Vargas, 1215 – Bosque<br />
-                    Rio Branco / AC &nbsp;<span style={{ fontSize: '0.8rem', color: 'var(--accent-gold)' }}>➔ Ver no Maps</span>
+                    {DOCTOR_INFO.addressStreet}<br />
+                    {DOCTOR_INFO.addressNeighborhood} — {DOCTOR_INFO.addressCity} &nbsp;<span style={{ fontSize: '0.8rem', color: 'var(--accent-gold)' }}>➔ Ver no Maps</span>
                   </a>
                 </div>
               </div>
@@ -1186,9 +1186,9 @@ export function PublicLandingPage() {
           <div className="contact-action-panel">
             <div className="booking-callout">
               <img 
-                src="/logo.png" 
-                alt="Logo Dra. Cibele Cristina" 
-                className="w-14 h-14 rounded-2xl object-contain bg-[#FAF8F5] p-1 border border-[#C5A059]/40 shadow-sm mx-auto mb-4 block"
+                src={DOCTOR_INFO.logoFull} 
+                alt={`Logo ${DOCTOR_INFO.name} — ${DOCTOR_INFO.specialty}`} 
+                className="w-20 h-20 rounded-full object-contain bg-[#FAF8F5] p-1 border border-[#C5A059]/40 shadow-sm mx-auto mb-4 block"
               />
               <h4 id="inicie-plano">Inicie seu plano de cuidado</h4>
               <p style={{ marginBottom: '1.25rem' }}>
@@ -1283,7 +1283,7 @@ export function PublicLandingPage() {
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', justifyContent: 'center', fontSize: '0.85rem', color: 'var(--text-muted)' }}>
                 <span>Ou fale direto:</span>
                 <a 
-                  href={`https://wa.me/${DOCTOR_INFO.whatsappNumber}?text=${encodeURIComponent('Olá, Dra. Cibele. Gostaria de informações sobre atendimento.')}`}
+                  href={`https://wa.me/${DOCTOR_INFO.whatsappNumber}?text=${encodeURIComponent('Olá, Clínica Elo. Gostaria de informações sobre atendimento.')}`}
                   target="_blank" 
                   rel="noopener noreferrer" 
                   style={{ color: 'var(--accent)', fontWeight: 600, textDecoration: 'none' }}
@@ -1333,12 +1333,12 @@ export function PublicLandingPage() {
                   Precisa de orientação ou atendimento?
                 </strong>
                 <span style={{ fontSize: '0.825rem', color: 'var(--text-muted)' }}>
-                  A Dra. Cibele Cristina está pronta para acolher você e sua família.
+                  A equipe da Clínica Elo, com a Dra. Cibele Cristina, está pronta para acolher você e sua família.
                 </span>
               </div>
               <a 
                 id="modalWhatsAppLink"
-                href={`https://wa.me/${DOCTOR_INFO.whatsappNumber}?text=${encodeURIComponent(`Olá, Dra. Cibele! Li o artigo "${selectedArticle.title}" e gostaria de agendar um atendimento de ${selectedArticle.servicePrompt ? selectedArticle.servicePrompt : (selectedArticle.serviceKey || 'atendimento')}.`)}`}
+                href={`https://wa.me/${DOCTOR_INFO.whatsappNumber}?text=${encodeURIComponent(`Olá, Clínica Elo! Li o artigo "${selectedArticle.title}" e gostaria de agendar um atendimento de ${selectedArticle.servicePrompt ? selectedArticle.servicePrompt : (selectedArticle.serviceKey || 'atendimento')}.`)}`}
                 target="_blank" 
                 rel="noopener noreferrer" 
                 className="btn-gold" 
@@ -1368,12 +1368,12 @@ export function PublicLandingPage() {
 
       {/* Botão Flutuante de WhatsApp Oficial (Ativação 1 Clique) */}
       <a 
-        href={`https://wa.me/${DOCTOR_INFO.whatsappNumber}?text=${encodeURIComponent('Olá, Dra. Cibele. Gostaria de tirar uma dúvida e agendar uma consulta.')}`}
+        href={`https://wa.me/${DOCTOR_INFO.whatsappNumber}?text=${encodeURIComponent('Olá, Clínica Elo. Gostaria de tirar uma dúvida e agendar uma consulta.')}`}
         target="_blank" 
         rel="noopener noreferrer" 
         className="whatsapp-float-btn" 
-        aria-label="Falar com a Dra. Cibele no WhatsApp" 
-        title="Falar com a Dra. Cibele no WhatsApp"
+        aria-label="Falar com a Clínica Elo no WhatsApp" 
+        title="Falar com a Clínica Elo no WhatsApp"
         onClick={() => trackWhatsAppClick({ location: 'floating_button', service: 'Consulta Geral', label: 'Botão Flutuante de WhatsApp' })}
       >
         <span className="whatsapp-float-badge">Online</span>
@@ -1388,8 +1388,8 @@ export function PublicLandingPage() {
           <div className="footer-col">
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
               <img 
-                src="/logo.png" 
-                alt="Logo Dra. Cibele Cristina" 
+                src={DOCTOR_INFO.logoIcon} 
+                alt={`Logo ${DOCTOR_INFO.name}`} 
                 className="w-10 h-10 rounded-xl object-contain bg-[#FAF8F5] p-0.5 border border-[#C5A059]/40 shrink-0"
               />
               <span style={{ fontFamily: 'var(--font-serif)', fontSize: '1.15rem', color: '#FFFFFF', fontWeight: 700 }}>
@@ -1397,13 +1397,14 @@ export function PublicLandingPage() {
               </span>
             </div>
             <p>
-              <strong>{DOCTOR_INFO.name} — Médica de Família e Comunidade</strong><br />
+              <strong>{DOCTOR_INFO.name} — {DOCTOR_INFO.specialty}</strong><br />
               {DOCTOR_INFO.crm} | {DOCTOR_INFO.rqe}
             </p>
             <p style={{ fontSize: '0.825rem', color: '#95ACA2', lineHeight: 1.5, marginTop: '0.4rem' }}>
-              <strong>Consultório Médico de Família e Comunidade</strong><br />
+              <strong>Atendimento médico com {DOCTOR_INFO.doctorName}</strong><br />
               Dra. Cibele Cristina Cunha Brígido<br />
-              CRM-AC 1810 | RQE 1078
+              CRM-AC 1810 | RQE 1078<br />
+              {DOCTOR_INFO.serviceNote}
             </p>
             <p style={{ fontSize: '0.78rem', color: '#849E93', marginTop: '0.6rem' }}>
               Tratamento ético e seguro de dados em conformidade com a LGPD e o Código de Ética Médica.
@@ -1451,7 +1452,7 @@ export function PublicLandingPage() {
             <h5>Localização & Contato</h5>
             <p>
               <strong style={{ color: '#FFFFFF', display: 'block', marginBottom: '0.25rem', fontSize: '0.95rem' }}>
-                 Bosque Medical Center - Anexo ao Bosque Open Mall
+                 {DOCTOR_INFO.name}
               </strong>
               <a 
                 href={DOCTOR_INFO.googleMapsUrl} 
@@ -1460,14 +1461,14 @@ export function PublicLandingPage() {
                 style={{ display: 'inline', color: '#FFFFFF', textDecoration: 'underline', textUnderlineOffset: '3px' }} 
                 title="Abrir rota no Google Maps"
               >
-                Av. Getúlio Vargas, 1215<br />
-                Bairro Bosque — Rio Branco/AC<br />
-                CEP: 69900-466 ↗
+                {DOCTOR_INFO.addressStreet}<br />
+                {DOCTOR_INFO.addressNeighborhood} — Rio Branco/AC<br />
+                {DOCTOR_INFO.serviceNote} ↗
               </a>
             </p>
             <p>
               <a 
-                href={`https://wa.me/${DOCTOR_INFO.whatsappNumber}?text=${encodeURIComponent('Olá, Dra. Cibele. Gostaria de agendar um atendimento.')}`}
+                href={`https://wa.me/${DOCTOR_INFO.whatsappNumber}?text=${encodeURIComponent('Olá, Clínica Elo. Gostaria de agendar um atendimento.')}`}
                 target="_blank" 
                 rel="noopener noreferrer" 
                 style={{ color: 'var(--accent-gold)', fontWeight: 600 }}

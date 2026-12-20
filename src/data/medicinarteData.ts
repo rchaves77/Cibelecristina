@@ -60,21 +60,31 @@ export interface FAQItemData {
 }
 
 export const DOCTOR_INFO = {
-  name: 'Drª. Cibele Cristina',
-  prefix: 'Drª',
-  fullName: 'Drª. Cibele Cristina Cunha Brígido',
+  /** Nome da clínica (marca principal do site) */
+  name: 'Clínica Elo',
+  prefix: 'Dra.',
+  /** Médica responsável pelos atendimentos da clínica */
+  doctorName: 'Dra. Cibele Cristina',
+  fullName: 'Dra. Cibele Cristina Cunha Brígido',
   crm: 'CRM-AC 1810',
   rqe: 'RQE 1078',
   specialty: 'Medicina de Família e Comunidade',
-  clinicName: 'Bosque Medical Center - Anexo ao Bosque Open Mall',
-  clinicLegalName: 'Consultório Dra. Cibele Cristina',
+  tagline: 'O cuidado que cria vínculos.',
+  clinicName: 'Clínica Elo',
+  clinicLegalName: 'Clínica Elo',
   clinicCrmPj: '',
-  technicalDirector: 'Drª. Cibele Cristina — CRM-AC 1810 / RQE 1078',
-  phone: '(68) 98103-4408',
-  whatsappNumber: '5568981034408',
-  address: 'Av. Getúlio Vargas, 1215 – Bosque, Rio Branco / AC, CEP: 69900-466',
-  googleMapsUrl: 'https://maps.google.com/?q=AVENIDA+GETULIO+VARGAS,+1215+-+Bosque,+Rio+Branco+-+AC,+69900-466',
+  technicalDirector: 'Dra. Cibele Cristina — CRM-AC 1810 / RQE 1078',
+  phone: '(68) 99208-9559',
+  whatsappNumber: '5568992089559',
+  address: 'Maria da Conceição, 66 – Conjunto Tangará, Rio Branco / AC',
+  addressStreet: 'Maria da Conceição, 66',
+  addressNeighborhood: 'Conjunto Tangará',
+  addressCity: 'Rio Branco / AC',
+  serviceNote: 'Atendimento com hora marcada.',
+  googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Maria+da+Concei%C3%A7%C3%A3o%2C+66+-+Conjunto+Tangar%C3%A1%2C+Rio+Branco+-+AC',
   logoImage: '/logo-atestado.png',
+  logoIcon: '/elo-mark.svg',
+  logoFull: '/elo-logo.svg',
   doctorImage: '/cibele.png',
   doctorImageFallback: '/cibele.png'
 };
@@ -171,7 +181,7 @@ export const OFFICE_PROCEDURES: OfficeProcedureItem[] = [
     indications: ['Sensação de ouvido tampado ou abafado', 'Acúmulo comprovado de cerúmen no exame físico', 'Após preparo prévio com gotas quando recomendado'],
     requiresEvaluation: true,
     ctaText: 'Agendar Avaliação para Lavagem',
-    whatsappMessage: 'Olá, Dra. Cibele! Gostaria de agendar uma avaliação para Lavagem Otológica no consultório em Rio Branco.',
+    whatsappMessage: 'Olá, Clínica Elo! Gostaria de agendar uma avaliação para Lavagem Otológica no consultório em Rio Branco.',
     externalLink: '/lavagem-de-ouvido-rio-branco',
     externalLinkText: 'Ver página exclusiva sobre Lavagem de Ouvido em Rio Branco →'
   },
@@ -184,7 +194,7 @@ export const OFFICE_PROCEDURES: OfficeProcedureItem[] = [
     indications: ['Derrame articular com dor, edema ou restrição de mobilidade', 'Avaliação diagnóstica de artrites e sinovites agudas', 'Alívio mecânico da distensão articular'],
     requiresEvaluation: true,
     ctaText: 'Agendar Avaliação para Artrocentese',
-    whatsappMessage: 'Olá, Dra. Cibele! Gostaria de agendar uma consulta para avaliação médica articular (Artrocentese).'
+    whatsappMessage: 'Olá, Clínica Elo! Gostaria de agendar uma consulta para avaliação médica articular (Artrocentese).'
   },
   {
     id: 'infiltracao-articular',
@@ -195,7 +205,7 @@ export const OFFICE_PROCEDURES: OfficeProcedureItem[] = [
     indications: ['Osteoartrite de joelho com dor inflamatória', 'Tendinopatias com indicação de controle inflamatório local'],
     requiresEvaluation: true,
     ctaText: 'Agendar Avaliação para Infiltração',
-    whatsappMessage: 'Olá, Dra. Cibele! Gostaria de agendar uma consulta para avaliação médica de Infiltração Articular.'
+    whatsappMessage: 'Olá, Clínica Elo! Gostaria de agendar uma consulta para avaliação médica de Infiltração Articular.'
   }
 ];
 
@@ -214,7 +224,7 @@ export const FEATURED_HIGHLIGHTS: FeaturedHighlight[] = [
     serviceKey: 'Check-up',
     servicePrompt: 'Check-up Individualizado',
     whatsappCta: 'Agendar Check-up Individualizado',
-    whatsappText: 'Olá Dra. Cibele! Li o artigo sobre Check-up e gostaria de agendar uma avaliação individualizada.',
+    whatsappText: 'Olá, Clínica Elo! Li o artigo sobre Check-up e gostaria de agendar uma avaliação individualizada.',
     isPrimary: true,
     fullHtml: '<p>É comum pensar que um &quot;bom check-up&quot; signifique pedir dezenas de exames de sangue aleatórios, ultrassons e tomografias sem critério.</p><p>A medicina baseada em evidências comprova que o excesso de exames pode encontrar alterações inofensivas que geram ansiedade, custos desnecessários e procedimentos invasivos sem benefício real.</p><p>Na consulta com a Médica de Família, seus exames são pensados de acordo com sua idade, seus antecedentes familiares, seu estilo de vida e seus riscos individuais. Cuidar de verdade é fazer o que é necessário para a sua proteção.</p><p><strong>Pronto para cuidar da sua saúde sem excessos? Agende seu Check-up Individualizado com a Dra. Cibele.</strong></p>'
   },
@@ -232,7 +242,7 @@ export const FEATURED_HIGHLIGHTS: FeaturedHighlight[] = [
     serviceKey: 'Lavagem Otológica',
     servicePrompt: 'Lavagem Otológica em Rio Branco',
     whatsappCta: 'Agendar Lavagem Otológica',
-    whatsappText: 'Olá Dra. Cibele! Li sobre ouvido entupido e gostaria de agendar uma avaliação para Lavagem Otológica.',
+    whatsappText: 'Olá, Clínica Elo! Li sobre ouvido entupido e gostaria de agendar uma avaliação para Lavagem Otológica.',
     isPrimary: true,
     procedureHighlight: true,
     fullHtml: '<p>Aquela sensação incômoda de ouvido tampado, como se estivesse sob a água ou com som abafado, muitas vezes é provocada pelo acúmulo e compactação de cerúmen.</p><p>A cera tem função protetora, mas o uso de cotonetes, fones intra-auriculares ou a própria anatomia do conduto podem formar um tampão que bloqueia a audição.</p><p>No consultório no Bairro Bosque em Rio Branco, realizamos a avaliação médica completa com otoscópio e, quando indicada, a remoção cuidadosa e segura da rolha de cerúmen com água morna à temperatura corporal, devolvendo o conforto auditivo de forma imediata e indolor.</p><p><strong>Sentindo o ouvido tampado? Não use hastes flexíveis. Agende sua avaliação com a Dra. Cibele Cristina.</strong></p>'
@@ -251,7 +261,7 @@ export const FEATURED_HIGHLIGHTS: FeaturedHighlight[] = [
     serviceKey: 'Consulta Médica',
     servicePrompt: 'Consulta Médica com Especialista em Medicina de Família',
     whatsappCta: 'Agendar com Médica de Família',
-    whatsappText: 'Olá Dra. Cibele! Gostaria de iniciar meu acompanhamento médico com você e agendar uma consulta.',
+    whatsappText: 'Olá, Clínica Elo! Gostaria de iniciar meu acompanhamento médico com você e agendar uma consulta.',
     fullHtml: '<p>O Médico de Família e Comunidade é o especialista capacitado para cuidar da pessoa ao longo de todas as fases da vida: crianças, adultos, gestantes e idosos.</p><p>Ele não olha apenas para um órgão ou sintoma isolado: compreende seu contexto de vida, seu trabalho, sua família e suas prioridades, resolvendo cerca de 85% a 90% das queixas e coordenando o cuidado com outros especialistas quando estritamente necessário.</p><p>Ter um médico que conhece o seu histórico evita peregrinações desnecessárias por prontos-socorros e exames repetidos.</p><p><strong>Construa uma relação duradoura com a sua médica de confiança. Agende sua primeira consulta.</strong></p>'
   }
 ];
@@ -268,7 +278,7 @@ export const ARTICLES: ArticleData[] = [
     "summary": "Pressão e glicose descompensadas agem em silêncio. Um plano de metas reais pactuado com sua médica de confiança protege seu coração, rins e visão.",
     "readTime": "Leitura: 4 min",
     "ctaBookText": "Agendar Acompanhamento &rarr;",
-    "ctaBookUrl": "https://wa.me/5568981034408?text=Ol%C3%A1%20Dra.%20Cibele!%20Gostaria%20de%20agendar%20acompanhamento%20de%20Hipertens%C3%A3o%20ou%20Diabetes.",
+    "ctaBookUrl": "https://wa.me/5568992089559?text=Ol%C3%A1%2C%20Cl%C3%ADnica%20Elo!%20Gostaria%20de%20agendar%20acompanhamento%20de%20Hipertens%C3%A3o%20ou%20Diabetes.",
     "serviceKey": "Doenças Crônicas",
     "servicePrompt": "Acompanhamento de Doenças Crônicas",
     "fullHtml": "<p>A pressão alta e as alterações na glicemia não costumam doer no dia a dia. É justamente esse silêncio que esconde riscos a longo prazo para o coração, rins, olhos e vasos sanguíneos.</p><p>Acompanhar essas condições não se resume a repetir receitas todo mês. Na medicina de família, pactuamos metas reais, adaptadas à sua alimentação habitual e ao seu trabalho, ajustando dosagens e prevenindo efeitos colaterais.</p><p>Com consultas regulares planejadas, você mantém sua qualidade de vida sem sustos silenciosos no futuro.</p><p><strong>Quer manter sua glicose e pressão sob controle com tranquilidade e apoio constante? Agende seu acompanhamento.</strong></p>"
@@ -284,7 +294,7 @@ export const ARTICLES: ArticleData[] = [
     "summary": "Aperto no peito, noites maldormidas e cansaço constante são sinais físicos de sobrecarga. Um acolhimento biopsicossocial ajuda a resgatar sua estabilidade.",
     "readTime": "Leitura: 4 min",
     "ctaBookText": "Agendar Consulta &rarr;",
-    "ctaBookUrl": "https://wa.me/5568981034408?text=Ol%C3%A1%20Dra.%20Cibele!%20Li%20sobre%20Ansiedade%20e%20Esgotamento%20e%20gostaria%20de%20agendar%20uma%20consulta.",
+    "ctaBookUrl": "https://wa.me/5568992089559?text=Ol%C3%A1%2C%20Cl%C3%ADnica%20Elo!%20Li%20sobre%20Ansiedade%20e%20Esgotamento%20e%20gostaria%20de%20agendar%20uma%20consulta.",
     "serviceKey": "Consulta Médica",
     "servicePrompt": "Consulta Médica para Ansiedade e Esgotamento",
     "fullHtml": "<p>Noites maldormidas, dores de cabeça tensionais, palpitações e aperto no peito muitas vezes não vêm de doenças físicas graves, mas do esgotamento emocional que o corpo não consegue mais esconder.</p><p>A consulta com a médica de família proporciona um refúgio acolhedor e sem julgamentos. Descartamos alterações orgânicas (como problemas na tireoide ou carências nutricionais) e desenhamos juntos passos sustentáveis para diminuir a sobrecarga diária.</p><p>Cuidar da sua mente é cuidar do seu corpo por inteiro.</p><p><strong>Não carregue esse peso sozinho. Agende uma consulta com escuta atenta e plano terapêutico individualizado.</strong></p>"
@@ -300,7 +310,7 @@ export const ARTICLES: ArticleData[] = [
     "summary": "Acordar cansado todos os dias não é normal. Investigue causas clínicas de fadiga crônica e recupere o vigor com apoio da sua médica de família.",
     "readTime": "Leitura: 3 min",
     "ctaBookText": "Agendar Consulta &rarr;",
-    "ctaBookUrl": "https://wa.me/5568981034408?text=Ol%C3%A1%20Dra.%20Cibele!%20Quero%20agendar%20uma%20avalia%C3%A7%C3%A3o%20m%C3%A9dica%20para%20sono%20e%20disposi%C3%A7%C3%A3o.",
+    "ctaBookUrl": "https://wa.me/5568992089559?text=Ol%C3%A1%2C%20Cl%C3%ADnica%20Elo!%20Quero%20agendar%20uma%20avalia%C3%A7%C3%A3o%20m%C3%A9dica%20para%20sono%20e%20disposi%C3%A7%C3%A3o.",
     "serviceKey": "Consulta Médica",
     "servicePrompt": "Consulta Médica para Avaliação do Sono e Disposição",
     "fullHtml": "<p>Passar o dia arrastando cansaço, precisando de doses infinitas de café para funcionar, não é normal e não deve ser naturalizado.</p><p>Distúrbios do sono afetam a imunidade, desregulam a pressão arterial, aumentam o apetite por carboidratos e prejudicam a concentração e o humor. Na consulta, investigamos causas como apneia obstrutiva, hábitos noturnos prejudiciais e alterações clínicas silenciosas.</p><p>Com ajustes simples de higiene do sono e intervenção médica precisa, você retoma o vigor e a alegria de produzir com energia.</p><p><strong>Recupere o prazer de acordar com real descanso. Agende uma consulta médica focada na sua rotina.</strong></p>"
@@ -316,7 +326,7 @@ export const ARTICLES: ArticleData[] = [
     "summary": "Números alterados no exame exigem método, não pânico. Veja como ajustes possíveis na alimentação e acompanhamento reduzem riscos vasculares reais.",
     "readTime": "Leitura: 4 min",
     "ctaBookText": "Agendar Acompanhamento &rarr;",
-    "ctaBookUrl": "https://wa.me/5568981034408?text=Ol%C3%A1%20Dra.%20Cibele!%20Gostaria%20de%20agendar%20acompanhamento%20para%20colesterol%2Ftriglicer%C3%ADdeos.",
+    "ctaBookUrl": "https://wa.me/5568992089559?text=Ol%C3%A1%2C%20Cl%C3%ADnica%20Elo!%20Gostaria%20de%20agendar%20acompanhamento%20para%20colesterol%2Ftriglicer%C3%ADdeos.",
     "serviceKey": "Doenças Crônicas",
     "servicePrompt": "Acompanhamento de Colesterol e Triglicerídeos",
     "fullHtml": "<p>Receber um exame de sangue com taxas de colesterol ou triglicerídeos elevadas costuma provocar susto e sensação de perda de controle.</p><p>A verdade é que esses lipídios respondem de forma muito favorável a intervenções estratégicas bem planejadas: desde a escolha das gorduras certas na cozinha até o ajuste farmacológico quando indicado por evidências.</p><p>Com acompanhamento médico contínuo, monitoramos a evolução das placas arteriais e reduzimos riscos vasculares sem impor restrições extremas e insustentáveis.</p><p><strong>Recebeu exames alterados e quer um plano seguro de controle? Agende seu acompanhamento crônico.</strong></p>"
@@ -332,7 +342,7 @@ export const ARTICLES: ArticleData[] = [
     "summary": "Papanicolau, mamografia e exames de sangue: saiba quando realizar cada investigação com embasamento científico e respeito à sua história clínica.",
     "readTime": "Leitura: 3 min",
     "ctaBookText": "Agendar Consulta da Mulher &rarr;",
-    "ctaBookUrl": "https://wa.me/5568981034408?text=Ol%C3%A1%20Dra.%20Cibele!%20Gostaria%20de%20agendar%20uma%20consulta%20de%20Sa%C3%BAde%20da%20Mulher.",
+    "ctaBookUrl": "https://wa.me/5568992089559?text=Ol%C3%A1%2C%20Cl%C3%ADnica%20Elo!%20Gostaria%20de%20agendar%20uma%20consulta%20de%20Sa%C3%BAde%20da%20Mulher.",
     "serviceKey": "Consulta Médica",
     "servicePrompt": "Consulta de Saúde da Mulher",
     "fullHtml": "<p>O cuidado com a saúde da mulher na Medicina de Família vai muito além de repetir exames no automático. Avaliamos a idade, os fatores de risco individuais e os hábitos para indicar os rastreamentos recomendados cientificamente, como o preventivo de colo de útero e a mamografia no tempo certo.</p><p>Um atendimento delicado, acolhedor e focado no seu bem-estar completo em Rio Branco.</p><p><strong>Agende sua consulta para colocar a sua saúde em dia com serenidade.</strong></p>"
@@ -348,7 +358,7 @@ export const ARTICLES: ArticleData[] = [
     "summary": "Ondas de calor, alterações do humor e do sono podem ser manejados com segurança. Uma abordagem individualizada devolve o bem-estar e a disposição.",
     "readTime": "Leitura: 4 min",
     "ctaBookText": "Agendar Consulta &rarr;",
-    "ctaBookUrl": "https://wa.me/5568981034408?text=Ol%C3%A1%20Dra.%20Cibele!%20Gostaria%20de%20orienta%C3%A7%C3%A3o%20e%20atendimento%20para%20climat%C3%A9rio%2Fmenopausa.",
+    "ctaBookUrl": "https://wa.me/5568992089559?text=Ol%C3%A1%2C%20Cl%C3%ADnica%20Elo!%20Gostaria%20de%20orienta%C3%A7%C3%A3o%20e%20atendimento%20para%20climat%C3%A9rio%2Fmenopausa.",
     "serviceKey": "Consulta Médica",
     "servicePrompt": "Consulta de Climatério e Menopausa",
     "fullHtml": "<p>A transição para a menopausa não precisa ser vivida com sofrimento silencioso. Ondas de calor (fogachos), oscilações de humor, alterações no sono e ressecamento podem ser aliviados com abordagens terapêuticas seguras e individualizadas.</p><p>Discutimos alternativas com base em evidências para que essa fase seja vivida com leveza, energia e autonomia.</p><p><strong>Agende uma conversa detalhada sobre o climatério e viva essa etapa com bem-estar.</strong></p>"
@@ -364,7 +374,7 @@ export const ARTICLES: ArticleData[] = [
     "summary": "Crescimento, marcos do desenvolvimento, sono e vacinas: ter uma médica de família que conhece todo o histórico traz leveza e segurança duradoura.",
     "readTime": "Leitura: 3 min",
     "ctaBookText": "Agendar Consulta Infantil &rarr;",
-    "ctaBookUrl": "https://wa.me/5568981034408?text=Ol%C3%A1%20Dra.%20Cibele!%20Gostaria%20de%20agendar%20uma%20consulta%20de%20puericultura%20para%20meu%20filho.",
+    "ctaBookUrl": "https://wa.me/5568992089559?text=Ol%C3%A1%2C%20Cl%C3%ADnica%20Elo!%20Gostaria%20de%20agendar%20uma%20consulta%20de%20puericultura%20para%20meu%20filho.",
     "serviceKey": "Consulta Médica",
     "servicePrompt": "Consulta de Cuidado Familiar (Saúde da Criança)",
     "fullHtml": "<p>O crescimento de uma criança é dinâmico. Ter a mesma médica acompanhando desde as primeiras semanas permite notar pequenas variações no desenvolvimento que passariam despercebidas em consultas pontuais de pronto-socorro.</p><p>Avaliamos marcos motores, fala, sono, introdução alimentar e calendário de vacinas, criando um espaço de diálogo onde pais podem tirar dúvidas sem culpa ou pressa.</p><p>E quando surgem febres ou resfriados, ser atendido por quem já conhece o jeitinho da criança transforma o momento em algo muito mais calmo e acolhedor.</p><p><strong>Proporcione à sua criança o carinho de um acompanhamento longitudinal. Agende sua consulta familiar.</strong></p>"
@@ -380,7 +390,7 @@ export const ARTICLES: ArticleData[] = [
     "summary": "A febre é uma resposta de defesa natural do organismo infantil. Aprenda a reconhecer sinais de alerta e saiba como agir com tranquilidade e suporte médico.",
     "readTime": "Leitura: 3 min",
     "ctaBookText": "Agendar Consulta &rarr;",
-    "ctaBookUrl": "https://wa.me/5568981034408?text=Ol%C3%A1%20Dra.%20Cibele!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20m%C3%A9dica%20para%20minha%20crian%C3%A7a.",
+    "ctaBookUrl": "https://wa.me/5568992089559?text=Ol%C3%A1%2C%20Cl%C3%ADnica%20Elo!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20m%C3%A9dica%20para%20minha%20crian%C3%A7a.",
     "serviceKey": "Consulta Médica",
     "servicePrompt": "Consulta de Saúde da Criança",
     "fullHtml": "<p>A febre na infância é um dos motivos que mais angustiam mães e pais. No entanto, ela é um mecanismo de defesa saudável do sistema imunológico da criança combatendo infecções comuns.</p><p>O mais importante é observar o estado geral da criança: ela brinca e se hidrata quando a febre baixa? Há sinais como prostração intensa ou manchas na pele? Acompanhar a infância com sua médica de família garante orientação firme e tranquilidade para toda a família.</p><p><strong>Conte com o apoio da Dra. Cibele para cuidar do seu filho com carinho e embasamento técnico.</strong></p>"
@@ -396,7 +406,7 @@ export const ARTICLES: ArticleData[] = [
     "summary": "Revisão de medicamentos em excesso, avaliação do risco de quedas e estímulo cognitivo: pilares fundamentais para garantir dignidade e autonomia na maturidade.",
     "readTime": "Leitura: 4 min",
     "ctaBookText": "Agendar Consulta &rarr;",
-    "ctaBookUrl": "https://wa.me/5568981034408?text=Ol%C3%A1%20Dra.%20Cibele!%20Gostaria%20de%20agendar%20uma%20consulta%20de%20cuidado%20para%20idoso.",
+    "ctaBookUrl": "https://wa.me/5568992089559?text=Ol%C3%A1%2C%20Cl%C3%ADnica%20Elo!%20Gostaria%20de%20agendar%20uma%20consulta%20de%20cuidado%20para%20idoso.",
     "serviceKey": "Consulta Médica",
     "servicePrompt": "Consulta de Cuidado Familiar (Longevidade do Idoso)",
     "fullHtml": "<p>Viver mais anos só tem real valor quando acompanhado de independência, bom humor, mobilidade e clareza mental.</p><p>O acompanhamento voltado à maturidade foca em revisar a 'farmacinha' em casa (reduzindo interações perigosas entre remédios), avaliar o risco de quedas, preservar massa muscular e estimular a memória com metas práticas.</p><p>Com suporte médico cuidadoso, envelhecer se torna uma etapa de plenitude e tranquilidade para toda a família.</p><p><strong>Traga seus pais ou planeje seu próprio envelhecimento saudável. Agende uma avaliação de cuidado familiar.</strong></p>"
@@ -412,7 +422,7 @@ export const ARTICLES: ArticleData[] = [
     "summary": "Para pacientes com mobilidade reduzida ou idosos que se cansam em deslocamentos: uma consulta completa, humana e atenciosa no conforto de sua própria casa.",
     "readTime": "Leitura: 3 min",
     "ctaBookText": "Agendar Visita Domiciliar &rarr;",
-    "ctaBookUrl": "https://wa.me/5568981034408?text=Ol%C3%A1%20Dra.%20Cibele!%20Gostaria%20de%20agendar%20uma%20Visita%20Domiciliar%20em%20Rio%20Branco.",
+    "ctaBookUrl": "https://wa.me/5568992089559?text=Ol%C3%A1%2C%20Cl%C3%ADnica%20Elo!%20Gostaria%20de%20agendar%20uma%20Visita%20Domiciliar%20em%20Rio%20Branco.",
     "serviceKey": "Visita Domiciliar",
     "servicePrompt": "Visita Domiciliar",
     "fullHtml": "<p>Para pacientes idosos, pessoas convalescentes após cirurgias ou com mobilidade comprometida, a jornada até um consultório médico pode ser desgastante e dolorosa.</p><p>A visita médica domiciliar resgata a essência da medicina familiar: a médica vai até a sua residência, conversa no seu ambiente, observa a dinâmica da casa e realiza o exame físico com total tranquilidade e respeito.</p><p>Uma experiência de atendimento acolhedora, que poupa desgaste físico e emocional de quem você mais ama.</p><p><strong>Precisa de atendimento em domicílio em Rio Branco? Solicite o agendamento de uma Visita Domiciliar.</strong></p>"
@@ -428,7 +438,7 @@ export const ARTICLES: ArticleData[] = [
     "summary": "Excesso de exames sem critério clínico gera alarmes falsos e ansiedade desnecessária. A medicina baseada em evidências foca no que verdadeiramente protege a sua vida.",
     "readTime": "Leitura: 4 min",
     "ctaBookText": "Agendar Check-up &rarr;",
-    "ctaBookUrl": "https://wa.me/5568981034408?text=Ol%C3%A1%20Dra.%20Cibele!%20Gostaria%20de%20agendar%20um%20Check-up%20Individualizado.",
+    "ctaBookUrl": "https://wa.me/5568992089559?text=Ol%C3%A1%2C%20Cl%C3%ADnica%20Elo!%20Gostaria%20de%20agendar%20um%20Check-up%20Individualizado.",
     "serviceKey": "Check-up",
     "servicePrompt": "Check-up Individualizado",
     "fullHtml": "<p>É comum pensar que um 'bom check-up' signifique pedir dezenas de exames de sangue aleatórios, ultrassons e tomografias sem critério.</p><p>A medicina baseada em evidências comprova que <strong>check-up não é fazer todos os exames</strong>. Fazer investigações em excesso sem necessidade clínica gera alarmes falsos, ansiedade, custos desnecessários e procedimentos invasivos que não trazem proteção real.</p><p>O check-up verdadeiro começa com uma consulta atenta e próxima com sua médica de família. Analisamos sua idade, hábitos, histórico familiar e estilo de vida para solicitar exclusivamente os exames fundamentados que protegem seu futuro.</p><p><strong>Pronto para fazer uma prevenção inteligente e personalizada? Agende seu check-up individualizado com a Dra. Cibele Cristina.</strong></p>"
@@ -444,7 +454,7 @@ export const ARTICLES: ArticleData[] = [
     "summary": "A alternância de calor intenso e umidade favorece vírus respiratórios. Saiba o que a ciência comprova sobre manter a imunidade alta sem fórmulas mágicas.",
     "readTime": "Leitura: 3 min",
     "ctaBookText": "Agendar Consulta &rarr;",
-    "ctaBookUrl": "https://wa.me/5568981034408?text=Ol%C3%A1%20Dra.%20Cibele!%20Gostaria%20de%20agendar%20uma%20consulta%20preventiva.",
+    "ctaBookUrl": "https://wa.me/5568992089559?text=Ol%C3%A1%2C%20Cl%C3%ADnica%20Elo!%20Gostaria%20de%20agendar%20uma%20consulta%20preventiva.",
     "serviceKey": "Check-up",
     "servicePrompt": "Check-up Individualizado Preventivo (Imunidade)",
     "fullHtml": "<p>Com a alternância de calor intenso, umidade e chuvas em nossa região, gripes e crises respiratórias encontram o terreno perfeito para se espalhar.</p><p>A verdadeira imunidade não vem de suplementos milagrosos comprados sem receita, mas da regularidade no sono, vacinação em dia, controle de estresse e rastreio de deficiências reais no organismo.</p><p>A prevenção baseada em evidências avalia suas vulnerabilidades biológicas e fornece orientações práticas para blindar a sua saúde antes que o clima te pegue de surpresa.</p><p><strong>Quer passar o ano com as defesas do corpo em alta? Agende sua avaliação preventiva com a Dra. Cibele.</strong></p>"
@@ -460,7 +470,7 @@ export const ARTICLES: ArticleData[] = [
     "summary": "Antes de iniciar treinos ou corridas, uma checagem cardiorrespiratória responsável garante que seu exercício traga apenas saúde e vitalidade.",
     "readTime": "Leitura: 3 min",
     "ctaBookText": "Agendar Avaliação &rarr;",
-    "ctaBookUrl": "https://wa.me/5568981034408?text=Ol%C3%A1%20Dra.%20Cibele!%20Quero%20agendar%20uma%20avalia%C3%A7%C3%A3o%20para%20atividade%20f%C3%ADsica.",
+    "ctaBookUrl": "https://wa.me/5568992089559?text=Ol%C3%A1%2C%20Cl%C3%ADnica%20Elo!%20Quero%20agendar%20uma%20avalia%C3%A7%C3%A3o%20para%20atividade%20f%C3%ADsica.",
     "serviceKey": "Check-up",
     "servicePrompt": "Check-up e Avaliação para Atividade Física",
     "fullHtml": "<p>Praticar esportes, musculação ou iniciar corridas é uma das melhores decisões que você pode tomar pela sua saúde. No entanto, o entusiasmo inicial precisa vir acompanhado de segurança cardiovascular.</p><p>Uma consulta médica pré-participação checa a pressão arterial, ausculta cardiopulmonar, avalia riscos hereditários e histórico de sintomas como tontura ou dor torácica aos esforços.</p><p>Liberar o corpo com segurança garante que o exercício seja apenas fonte de longevidade, sem riscos desnecessários.</p><p><strong>Pronto para se movimentar com proteção e acompanhamento? Agende sua avaliação de check-up.</strong></p>"
@@ -476,7 +486,7 @@ export const ARTICLES: ArticleData[] = [
     "summary": "Receber todas as recomendações claras por escrito garante que você e seus familiares saibam exatamente o que fazer no tratamento domiciliar.",
     "readTime": "Leitura: 3 min",
     "ctaBookText": "Agendar Consulta &rarr;",
-    "ctaBookUrl": "https://wa.me/5568981034408?text=Ol%C3%A1%20Dra.%20Cibele!%20Gostaria%20de%20agendar%20uma%20consulta%20com%20plano%20de%20cuidado.",
+    "ctaBookUrl": "https://wa.me/5568992089559?text=Ol%C3%A1%2C%20Cl%C3%ADnica%20Elo!%20Gostaria%20de%20agendar%20uma%20consulta%20com%20plano%20de%20cuidado.",
     "serviceKey": "Consulta Médica",
     "servicePrompt": "Consulta Médica com Plano de Cuidado Escrito",
     "fullHtml": "<p>Quantas vezes você já saiu de um consultório sem entender a letra da receita, sem saber que horas tomar o remédio ou o que fazer caso sinta algum efeito colateral?</p><p>Na consulta com a Dra. Cibele Cristina, o <strong>Plano de Cuidado Escrito</strong> é um dos maiores pilares de respeito ao paciente. Cada orientação, ajuste de hábito e prazo para reavaliação é entregue por escrito, em linguagem limpa e acessível.</p><p>Dessa forma, você e sua família se sentem amparados, seguros e confiantes em cada passo do seu tratamento.</p><p><strong>Experimente uma medicina transparente e acolhedora. Agende sua consulta médica presencial ou online.</strong></p>"
@@ -508,7 +518,7 @@ export const ARTICLES: ArticleData[] = [
     "summary": "Alterações bruscas de pressão na cabine podem piorar a dor e o bloqueio quando há cera acumulada. Faça uma checagem otoscópica preventiva.",
     "readTime": "Leitura: 3 min",
     "ctaBookText": "Agendar Avaliação &rarr;",
-    "ctaBookUrl": "https://wa.me/5568981034408?text=Ol%C3%A1%20Dra.%20Cibele!%20Vou%20viajar%20e%20gostaria%20de%20avaliar%20meus%20ouvidos.",
+    "ctaBookUrl": "https://wa.me/5568992089559?text=Ol%C3%A1%2C%20Cl%C3%ADnica%20Elo!%20Vou%20viajar%20e%20gostaria%20de%20avaliar%20meus%20ouvidos.",
     "serviceKey": "Lavagem Otológica",
     "servicePrompt": "Avaliação para Lavagem Otológica antes de Viagem",
     "fullHtml": "<p>Ao voar, a pressão da cabine sofre variações durante a subida e a descida. Nossos ouvidos contam com a tuba auditiva para equilibrar essa pressão com o ambiente externo.</p><p>Se houver cerúmen impactado ou inflamação no canal auditivo, a equalização de pressão se torna dolorosa, podendo causar dor intensa, sensação de ouvido estalando e surdez temporária prolongada após o pouso.</p><p>Fazer uma checagem com otoscópio antes de viagens longas permite remover excessos com antecedência e viajar com total tranquilidade.</p><p><strong>Vai viajar em breve? Agende sua avaliação otológica antes do embarque.</strong></p>"
@@ -524,7 +534,7 @@ export const ARTICLES: ArticleData[] = [
     "summary": "A água hidrata o cerúmen e expande a rolha, bloqueando o canal. Descubra como a remoção médica rápida evita o desenvolvimento de otite externa.",
     "readTime": "Leitura: 3 min",
     "ctaBookText": "Agendar Avaliação &rarr;",
-    "ctaBookUrl": "https://wa.me/5568981034408?text=Ol%C3%A1%20Dra.%20Cibele!%20Estou%20com%20ouvido%20tampado%20ap%C3%B3s%20entrar%20na%20%C3%A1gua.",
+    "ctaBookUrl": "https://wa.me/5568992089559?text=Ol%C3%A1%2C%20Cl%C3%ADnica%20Elo!%20Estou%20com%20ouvido%20tampado%20ap%C3%B3s%20entrar%20na%20%C3%A1gua.",
     "serviceKey": "Lavagem Otológica",
     "servicePrompt": "Avaliação para Lavagem Otológica pós Mergulho",
     "fullHtml": "<p>Após banhos de rio, igarapé ou piscina, a água pode entrar no conduto e entrar em contato com um acúmulo de cera que já estava ali, fazendo-o inchar e obstruir o canal auditivo.</p><p>Se a sensação de entupimento não sumir em poucas horas ou começar a doer ao puxar a orelha, nunca utilize cotonetes, palitos ou álcool caseiro: isso pode perfurar o tímpano ou piorar a inflamação.</p><p>A avaliação médica com visualização direta indica se é caso de higienização ou de tratamento tópico com gotas prescritas.</p><p><strong>Ouvido incômodo após contato com água? Agende sua consulta para alívio seguro.</strong></p>"
@@ -540,7 +550,7 @@ export const ARTICLES: ArticleData[] = [
     "summary": "Um médico que conhece sua história acompanha toda a sua vida com proximidade, construindo decisões compartilhadas e resolvendo a grande maioria dos problemas de saúde.",
     "readTime": "Leitura: 3 min",
     "ctaBookText": "Agendar Consulta &rarr;",
-    "ctaBookUrl": "https://wa.me/5568981034408?text=Ol%C3%A1%20Dra.%20Cibele!%20Gostaria%20de%20agendar%20uma%20consulta%20familiar.",
+    "ctaBookUrl": "https://wa.me/5568992089559?text=Ol%C3%A1%2C%20Cl%C3%ADnica%20Elo!%20Gostaria%20de%20agendar%20uma%20consulta%20familiar.",
     "serviceKey": "Consulta Médica",
     "servicePrompt": "Consulta com a Médica de Família",
     "fullHtml": "<p>O Médico de Família e Comunidade é o profissional preparado para acolher você e sua família em todas as fases da vida — desde bebês até a terceira idade.</p><p>Ele resolve a grande maioria das queixas de saúde: viroses, dores, alterações gastrointestinais, controle de hipertensão e diabetes, exames de rotina e saúde mental. Mais do que tratar sintomas isolados, ele constrói um vínculo ao longo dos anos, conhecendo sua rotina e orientando quando é realmente necessário acionar outro especialista focal.</p><p>É ter uma médica que escuta com calma, sem pressa e que é <em>gente como a gente</em>.</p><p><strong>Deseja um acompanhamento médico contínuo e acolhedor para você e quem você ama? Inicie sua jornada hoje.</strong></p>"
@@ -571,7 +581,7 @@ export const FAQ_ITEMS: FAQItemData[] = [
   {
     id: 'faq5',
     question: 'Como posso agendar minha consulta ou tirar dúvidas?',
-    answer: 'Basta clicar em qualquer um dos botões de WhatsApp do site ou enviar uma mensagem para (68) 98103-4408. Nossa equipe responderá prontamente com os horários disponíveis e as orientações para o seu atendimento.'
+    answer: 'Basta clicar em qualquer um dos botões de WhatsApp do site ou enviar uma mensagem para (68) 99208-9559. Nossa equipe responderá prontamente com os horários disponíveis e as orientações para o seu atendimento.'
   },
   {
     id: 'faq6',

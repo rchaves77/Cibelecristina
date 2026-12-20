@@ -247,7 +247,7 @@ export const AgendaDashboard: React.FC = () => {
       profissional_nome: activeUser.nome,
       paciente_nome: modalData.paciente_nome.trim(),
       paciente_id: 0,
-      paciente_telefone: modalData.paciente_telefone || '(68) 98103-4408',
+      paciente_telefone: modalData.paciente_telefone || '(68) 99208-9559',
       data_inicio: dataInicio.toISOString(),
       data_fim: dataFim.toISOString(),
       duracao: modalData.duracao,

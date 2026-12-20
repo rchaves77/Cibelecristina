@@ -54,7 +54,7 @@ export const AppointmentBooking: React.FC<AppointmentBookingProps> = ({ initialS
       data.modality === 'telemedicina' ? 'Telemedicina (Consulta Online)' : 'Visita Domiciliar';
 
     const text = `*SOLICITAÇÃO DE AGENDAMENTO MÉDICO*
-Olá, Dra. Cibele Cristina e equipe! Gostaria de confirmar um horário de consulta:
+Olá, Clínica Elo e equipe! Gostaria de confirmar um horário de consulta:
 
 📌 *Protocolo:* ${id}
 👤 *Paciente:* ${data.patientName} ${data.patientAge ? `(${data.patientAge} anos)` : ''}
