@@ -5,7 +5,7 @@ import { DOCTOR_PROFILE } from '../data/initialData';
 export const WhatsAppFloatingButton: React.FC = () => {
   const [showTooltip, setShowTooltip] = useState(true);
 
-  const whatsappUrl = `https://wa.me/${DOCTOR_PROFILE.whatsapp}?text=${encodeURIComponent('Olá Dra. Cibele Cristina! Gostaria de agendar uma consulta.')}`;
+  const whatsappUrl = `https://wa.me/${DOCTOR_PROFILE.whatsapp}?text=${encodeURIComponent('Olá, Clínica Elo! Gostaria de agendar uma consulta.')}`;
 
   return (
     <div className="fixed bottom-6 right-6 z-40 flex flex-col items-end gap-2">

@@ -31,7 +31,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking, onOpenAdmin, acti
     }
   };
 
-  const whatsappDirectUrl = `https://wa.me/${DOCTOR_PROFILE.whatsapp}?text=${encodeURIComponent('Olá Dra. Cibele Cristina! Gostaria de informações sobre agendamento de consulta.')}`;
+  const whatsappDirectUrl = `https://wa.me/${DOCTOR_PROFILE.whatsapp}?text=${encodeURIComponent('Olá, Clínica Elo! Gostaria de informações sobre agendamento de consulta.')}`;
 
   return (
     <header className="sticky top-0 z-40 bg-[#FDFCFB]/95 backdrop-blur-md border-b border-[#E5E1DA]">
