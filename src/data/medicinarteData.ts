@@ -83,7 +83,7 @@ export const DOCTOR_INFO = {
   clinicLegalName: 'Clínica ELO — Medicina de Família e Comunidade',
   clinicCrmPj: '',
   technicalDirector: 'Dra. Cibele Cristina — CRM-AC 1810 / RQE 1078',
-  phone: '+55 68 99208-9559',
+  phone: '(68) 99208-9559',
   phoneShort: '(68) 99208-9559',
   whatsappNumber: CLINIC_WHATSAPP_NUMBER,
   address: 'Rua Maria da Conceição, nº 66 – Conjunto Tangará, Rio Branco, Acre',
@@ -715,7 +715,7 @@ export const FAQ_ITEMS: FAQItemData[] = [
     id: 'faq5',
     question: 'Como posso agendar minha consulta ou tirar dúvidas?',
     answer:
-      'O atendimento na Clínica ELO é realizado com hora marcada. Basta clicar em qualquer botão de WhatsApp do site ou enviar uma mensagem para +55 68 99208-9559 para consultar os horários disponíveis com a Dra. Cibele Cristina.',
+      'O atendimento na Clínica ELO é realizado com hora marcada. Basta clicar em qualquer botão de WhatsApp do site ou enviar uma mensagem para (68) 99208-9559 para consultar os horários disponíveis com a Dra. Cibele Cristina.',
   },
   {
     id: 'faq6',

@@ -702,7 +702,7 @@ export function PublicLandingPage() {
                     <p className="section-desc section-desc--left">
                       Todos os atendimentos são realizados pela {DOCTOR_INFO.name} ({DOCTOR_INFO.crm} |{' '}
                       {DOCTOR_INFO.rqe}). Selecione o foco do seu atendimento para agendar diretamente no WhatsApp da
-                      Clínica ELO ({DOCTOR_INFO.phone}).
+                      Clínica ELO: {DOCTOR_INFO.phone}.
                     </p>
 
                     <div className="fh-scope-nav" role="tablist" aria-label="Filtrar serviços por foco de cuidado">
@@ -1449,7 +1449,7 @@ export function PublicLandingPage() {
                           <h3 className="booking-callout-title">Solicitar Horário no WhatsApp</h3>
                           <p>
                             Informe seu nome e o atendimento desejado para iniciar a conversa já organizada no WhatsApp
-                            da Clínica ELO ({DOCTOR_INFO.phone}).
+                            da Clínica ELO: {DOCTOR_INFO.phone}.
                           </p>
                         </div>
 
@@ -1508,7 +1508,7 @@ export function PublicLandingPage() {
 
                           {formSuccess && (
                             <p className="text-xs text-[#1C2114] bg-[#EFE4CA] border border-[#B69148] rounded-lg px-3 py-2 text-center font-semibold">
-                              Conversa preparada para o WhatsApp oficial ({DOCTOR_INFO.phone}). Caso não abra
+                              Conversa preparada para o WhatsApp oficial: {DOCTOR_INFO.phone}. Caso não abra
                               automaticamente,{' '}
                               <a
                                 href={buildClinicWhatsAppUrl(
@@ -1685,7 +1685,7 @@ export function PublicLandingPage() {
         target="_blank"
         rel="noopener noreferrer"
         className="whatsapp-float-btn"
-        aria-label={`Conversar no WhatsApp da Clínica ELO (${DOCTOR_INFO.phone})`}
+        aria-label={`Conversar no WhatsApp da Clínica ELO: ${DOCTOR_INFO.phone}`}
         onClick={() =>
           trackWhatsAppClick({
             location: 'floating_whatsapp',
