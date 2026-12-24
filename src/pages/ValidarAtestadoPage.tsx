@@ -150,7 +150,7 @@ export const ValidarAtestadoPage: React.FC = () => {
 
   usePageSeo({
     title: 'Validador de Documentos Médicos | Clínica ELO',
-    description: 'Validador oficial de autenticidade de documentos médicos emitidos pela Dra. Cibele Cristina na Clínica ELO.',
+    description: 'Validador oficial de autenticidade de documentos médicos emitidos pela Clínica ELO em Rio Branco - AC.',
     canonicalPath: '/validar',
     robots: 'noindex, nofollow',
   });
@@ -174,30 +174,30 @@ export const ValidarAtestadoPage: React.FC = () => {
         {/* CABEÇALHO INSTITUCIONAL */}
         <div className="text-center mb-6">
           <img 
-            src="/logo-atestado.png" 
-            alt="Logo Drª. Cibele Cristina" 
-            className="w-20 h-20 object-contain mb-3 mx-auto"
+            src={DOCTOR_INFO.logoImage} 
+            alt="Logotipo Clínica ELO" 
+            className="w-24 h-24 rounded-full object-contain mb-3 mx-auto shadow-sm"
           />
           <h1 className="font-serif font-bold text-xl sm:text-2xl text-stone-900">
-            {DOCTOR_INFO.fullName}
+            {DOCTOR_INFO.clinicName}
           </h1>
           <p className="text-xs text-stone-500 mt-1">
-            {DOCTOR_INFO.specialty} • {DOCTOR_INFO.crm} • {DOCTOR_INFO.rqe}
+            {DOCTOR_INFO.specialty} • Rio Branco - AC
           </p>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 mt-2.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-semibold">
-            <ShieldCheck size={14} className="text-emerald-700" />
-            <span>Validador Oficial de Autenticidade de Documentos Médicos</span>
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 mt-2.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-semibold max-w-full">
+            <ShieldCheck size={14} className="text-emerald-700 shrink-0" />
+            <span>Validador Oficial de Documentos Médicos</span>
           </div>
         </div>
 
         {/* CAMPO DE CONSULTA / DIGITAÇÃO DE CÓDIGO */}
-        <div className="bg-white rounded-2xl p-5 sm:p-6 shadow-md border border-stone-200 mb-6">
+        <div className="bg-white rounded-2xl p-4 sm:p-6 shadow-md border border-stone-200 mb-6">
           <form onSubmit={handleSubmit} className="space-y-3">
             <label className="text-xs font-bold text-stone-700 block">
               Digite ou cole o Código Verificador, Hash ou Link do Documento:
             </label>
-            <div className="flex gap-2">
-              <div className="relative flex-1">
+            <div className="flex flex-col sm:flex-row gap-2">
+              <div className="relative flex-1 min-w-0">
                 <Search size={16} className="absolute left-3.5 top-3 text-stone-400" />
                 <input
                   type="text"
@@ -211,7 +211,7 @@ export const ValidarAtestadoPage: React.FC = () => {
               <button
                 type="submit"
                 disabled={carregando}
-                className="px-5 py-2.5 rounded-xl bg-[#1A3C34] hover:bg-[#132c26] text-white text-xs font-bold transition-all cursor-pointer shadow-sm disabled:opacity-75"
+                className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#1A3C34] hover:bg-[#132c26] text-white text-xs font-bold transition-all cursor-pointer shadow-sm disabled:opacity-75 shrink-0"
               >
                 {carregando ? 'A validar...' : 'Validar'}
               </button>
@@ -237,7 +237,7 @@ export const ValidarAtestadoPage: React.FC = () => {
                       Documento Médico Autêntico & Válido
                     </h3>
                     <p className="text-xs text-emerald-700">
-                      Emitido e assinado digitalmente pelo consultório da Drª. Cibele Cristina.
+                      Emitido e assinado digitalmente pela Clínica ELO.
                     </p>
                   </div>
                 </div>
@@ -328,7 +328,7 @@ export const ValidarAtestadoPage: React.FC = () => {
                   Documento Não Localizado
                 </h3>
                 <p className="text-xs text-stone-500 max-w-md mx-auto leading-relaxed">
-                  O código <code>{codigoInput}</code> não consta nos registros oficiais deste consultório. Verifique se o código ou link foi digitado corretamente ou contate o consultório da Dra. Cibele Cristina.
+                  O código <code>{codigoInput}</code> não consta nos registros oficiais da Clínica ELO. Verifique se o código ou link foi digitado corretamente ou contate a Clínica ELO.
                 </p>
               </div>
             )}
@@ -342,13 +342,13 @@ export const ValidarAtestadoPage: React.FC = () => {
             className="inline-flex items-center gap-2 text-xs font-medium text-stone-500 hover:text-stone-800 transition-colors"
           >
             <ArrowLeft size={14} />
-            <span>Voltar à página inicial da Dra. Cibele Cristina</span>
+            <span>Voltar à página inicial da Clínica ELO</span>
           </Link>
         </div>
       </div>
 
       <footer className="text-center text-[11px] text-stone-400 py-3">
-        Drª Cibele Cristina • CRM-AC 1810 | RQE 1078 • Rio Branco - AC
+        Clínica ELO • Medicina de Família e Comunidade • Rio Branco - AC
       </footer>
     </div>
   );

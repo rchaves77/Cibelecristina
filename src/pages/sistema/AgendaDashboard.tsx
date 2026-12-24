@@ -336,7 +336,7 @@ export const AgendaDashboard: React.FC = () => {
         <div>
           <div className="flex items-center gap-2">
             <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#1A3C34]/10 text-[#1A3C34]">
-              Gestão de Consultório
+              Gestão Clínica ELO
             </span>
             <span className="text-xs text-stone-400">•</span>
             <span className="text-xs text-stone-500">
@@ -597,7 +597,7 @@ export const AgendaDashboard: React.FC = () => {
                     <div className="flex items-center gap-2 self-end md:self-center">
                       {/* WhatsApp Rápido */}
                       <a
-                        href={`https://wa.me/55${agend.paciente_telefone.replace(/\D/g, '')}?text=${encodeURIComponent(`Olá, ${agend.paciente_nome}! Aqui é da equipe da Dra. Cibele Cristina confirmando sua consulta de ${agend.servico_nome}.`)}`}
+                        href={`https://wa.me/55${agend.paciente_telefone.replace(/\D/g, '')}?text=${encodeURIComponent(`Olá, ${agend.paciente_nome}! Aqui é da equipe da Clínica ELO confirmando sua consulta de ${agend.servico_nome}.`)}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="p-2 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 transition-colors"
@@ -1075,7 +1075,7 @@ export const AgendaDashboard: React.FC = () => {
                 <div className="flex items-center gap-2">
                   <span className="font-semibold text-stone-800">{selectedAgendamento.paciente_telefone}</span>
                   <a
-                    href={`https://wa.me/55${selectedAgendamento.paciente_telefone.replace(/\D/g, '')}?text=${encodeURIComponent(`Olá, ${selectedAgendamento.paciente_nome}! Aqui é da equipe da Dra. Cibele Cristina confirmando sua consulta de ${selectedAgendamento.servico_nome}.`)}`}
+                    href={`https://wa.me/55${selectedAgendamento.paciente_telefone.replace(/\D/g, '')}?text=${encodeURIComponent(`Olá, ${selectedAgendamento.paciente_nome}! Aqui é da equipe da Clínica ELO confirmando sua consulta de ${selectedAgendamento.servico_nome}.`)}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="p-1 rounded bg-emerald-100 text-emerald-700 hover:bg-emerald-200"

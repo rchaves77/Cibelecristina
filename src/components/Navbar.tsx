@@ -79,13 +79,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking, onOpenAdmin, acti
           {/* Brand */}
           <a href="#" className="flex items-center gap-3.5 group">
             <img 
-              src="/logo.png" 
-              alt="Logo Dra. Cibele Cristina" 
-              className="w-11 h-11 rounded-xl object-contain bg-[#FAF8F5] p-1 border border-[#C5A059]/40 shadow-xs group-hover:border-[#C5A059] transition-all"
+              src="/logo-elo-mark.svg" 
+              alt="Logo Clínica ELO" 
+              className="w-11 h-11 rounded-full object-contain bg-[#FAF8F5] p-0.5 border border-[#C5A059]/60 shadow-xs group-hover:border-[#C5A059] transition-all"
             />
             <div className="flex flex-col">
               <span className="text-xl sm:text-2xl font-serif italic text-[#2D5A54] leading-none group-hover:text-[#1A3A36] transition-colors">
-                {DOCTOR_PROFILE.name}
+                Clínica ELO
               </span>
               <span className="text-[10px] uppercase tracking-widest mt-1 text-[#636E72] font-medium">
                 {DOCTOR_PROFILE.specialty}

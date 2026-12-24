@@ -1057,7 +1057,7 @@ class ClinicalDatabaseService {
         success: false,
         token: '',
         link: '',
-        mensagemPreview: 'Perfil não localizado no sistema da Dra. Cibele Cristina.'
+        mensagemPreview: 'Perfil não localizado no Sistema Clínico da Clínica ELO.'
       };
     }
 
@@ -1074,7 +1074,7 @@ class ClinicalDatabaseService {
     const baseUrl = typeof window !== 'undefined' ? window.location.origin : 'https://dracibelecristina.med.br';
     const link = `${baseUrl}/reset-senha?token=${token}&email=${encodeURIComponent(perfis[idx].email)}`;
 
-    const mensagemPreview = `Olá, ${perfis[idx].nome}.\n\nRecebemos uma solicitação para redefinir a sua senha de acesso ao Sistema Clínico da Dra. Cibele Cristina.\n\nPara cadastrar sua nova senha com segurança, clique no link abaixo (válido por 24 horas):\n${link}\n\nSe você não solicitou esta redefinição, por favor ignore este aviso.\n\nConsultório Dra. Cibele Cristina\nDra. Cibele Cristina — CRM-AC 1810 | RQE 1078`;
+    const mensagemPreview = `Olá, ${perfis[idx].nome}.\n\nRecebemos uma solicitação para redefinir a sua senha de acesso ao Sistema Clínico da Clínica ELO.\n\nPara cadastrar sua nova senha com segurança, clique no link abaixo (válido por 24 horas):\n${link}\n\nSe você não solicitou esta redefinição, por favor ignore este aviso.\n\nClínica ELO — Medicina de Família e Comunidade\nRua Maria da Conceição, nº 66 — Conjunto Tangará, Rio Branco/AC`;
 
     return {
       success: true,

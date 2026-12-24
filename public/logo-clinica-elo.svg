@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-labelledby="clinica-elo-title">
-  <title id="clinica-elo-title">Clínica Elo — Medicina de Família e Comunidade — Dra. Cibele Cristina</title>
+  <title id="clinica-elo-title">Clínica ELO — Medicina de Família e Comunidade</title>
   <defs>
     <!-- Fundo Marfim Suave do Brasão -->
     <radialGradient id="eloBg" cx="50%" cy="44%" r="54%">
@@ -51,7 +51,7 @@
   <circle cx="300" cy="300" r="277" fill="none" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="1.5" />
 
   <!-- Símbolo dos Dois Elos Entrelaçados -->
-  <g transform="translate(0, -4)">
+  <g transform="translate(0, 4)">
     <!-- Interseção Sálvia Suave -->
     <path d="M300 132 C328 156, 328 214, 300 242 C272 214, 272 156, 300 132 Z" fill="url(#eloCenterLeaf)" />
 
@@ -106,13 +106,13 @@
     />
   </g>
 
-  <!-- Tipografia Oficial -->
+  <!-- Tipografia Oficial Clínica ELO -->
   <text
     x="300"
-    y="334"
+    y="348"
     text-anchor="middle"
     font-family="'Cinzel', Georgia, serif"
-    font-size="60"
+    font-size="62"
     font-weight="600"
     letter-spacing="4"
     fill="#333B21"
@@ -120,7 +120,7 @@
 
   <text
     x="300"
-    y="366"
+    y="382"
     text-anchor="middle"
     font-family="'Plus Jakarta Sans', system-ui, sans-serif"
     font-size="16.5"
@@ -130,36 +130,25 @@
   >MEDICINA DE FAMÍLIA E COMUNIDADE</text>
 
   <!-- Filete Dourado -->
-  <line x1="198" y1="388" x2="402" y2="388" stroke="#B6924E" stroke-width="2" stroke-linecap="round" />
+  <line x1="198" y1="408" x2="402" y2="408" stroke="#B6924E" stroke-width="2" stroke-linecap="round" />
 
-  <!-- Nome da Médica & Assinatura -->
+  <!-- Assinatura Institucional Clínica ELO -->
   <text
     x="300"
-    y="436"
-    text-anchor="middle"
-    font-family="'Cinzel', Georgia, serif"
-    font-size="33"
-    font-weight="600"
-    letter-spacing="0.6"
-    fill="#333B21"
-  >Dra. Cibele Cristina</text>
-
-  <text
-    x="300"
-    y="472"
+    y="454"
     text-anchor="middle"
     font-family="Georgia, 'Times New Roman', serif"
     font-style="italic"
-    font-size="25"
+    font-size="27"
     fill="#6F4F1D"
   >O cuidado que cria vínculos.</text>
 
   <text
     x="300"
-    y="506"
+    y="494"
     text-anchor="middle"
     font-family="'Plus Jakarta Sans', system-ui, sans-serif"
-    font-size="12.5"
+    font-size="13"
     font-weight="500"
     letter-spacing="3.2"
     fill="#545B46"
@@ -167,10 +156,10 @@
 
   <text
     x="300"
-    y="526"
+    y="516"
     text-anchor="middle"
     font-family="'Plus Jakarta Sans', system-ui, sans-serif"
-    font-size="12.5"
+    font-size="13"
     font-weight="500"
     letter-spacing="3.2"
     fill="#545B46"

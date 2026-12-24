@@ -194,26 +194,26 @@ export const ResetSenhaPage: React.FC = () => {
 
       {/* Header */}
       <header className="relative z-20 bg-[#142E28]/90 backdrop-blur-md border-b border-[#234E43] px-4 sm:px-8 py-3.5">
-        <div className="max-w-4xl mx-auto flex items-center justify-between">
-          <Link to="/" className="flex items-center gap-3">
+        <div className="max-w-4xl mx-auto flex items-center justify-between gap-2">
+          <Link to="/" className="flex items-center gap-3 min-w-0">
             <img 
-              src="/logo.png" 
-              alt="Logo Dra. Cibele Cristina" 
-              className="w-10 h-10 rounded-xl object-contain bg-[#FAF8F5] p-1 border border-[#C5A059] shadow-xs shrink-0" 
+              src={DOCTOR_INFO.logoMarkImage} 
+              alt="Logo Clínica ELO" 
+              className="w-10 h-10 rounded-full object-contain bg-[#FAF8F5] p-0.5 border border-[#C5A059] shadow-xs shrink-0" 
             />
-            <div>
-              <span className="font-serif font-bold text-base text-white block">
-                {DOCTOR_INFO.name}
+            <div className="min-w-0">
+              <span className="font-serif font-bold text-base text-white block truncate">
+                {DOCTOR_INFO.clinicName}
               </span>
-              <span className="text-[11px] text-[#C5A059] font-medium block">
-                Sistema Clínico Cibele Cristina
+              <span className="text-[11px] text-[#C5A059] font-medium block truncate">
+                Sistema Clínico • Rio Branco/AC
               </span>
             </div>
           </Link>
 
           <Link
             to="/login"
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#183931] border border-[#C5A059]/40 text-xs text-white hover:border-[#C5A059] transition-all"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#183931] border border-[#C5A059]/40 text-xs text-white hover:border-[#C5A059] transition-all shrink-0"
           >
             <ArrowLeft size={14} className="text-[#C5A059]" />
             <span>Ir para o Login</span>
@@ -227,14 +227,16 @@ export const ResetSenhaPage: React.FC = () => {
         <div className="bg-[#15342D] border border-[#235246] rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6">
           
           <div className="text-center">
-            <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-[#C5A059] to-[#9E7B36] text-[#0E231E] mb-3 shadow-lg">
-              <KeyRound size={26} />
-            </div>
+            <img
+              src={DOCTOR_INFO.logoImage}
+              alt="Logotipo Clínica ELO"
+              className="w-16 h-16 rounded-full object-contain mx-auto mb-3 shadow-lg"
+            />
             <h1 className="font-serif font-bold text-2xl text-white">
               Nova Senha de Acesso
             </h1>
             <p className="text-xs text-[#D4AF37] font-medium mt-1">
-              Dra. Cibele Cristina — CRM-AC 1810 | RQE 1078
+              {DOCTOR_INFO.clinicFullName}
             </p>
             <p className="text-xs text-stone-400 mt-2">
               {perfilNome 
@@ -321,7 +323,7 @@ export const ResetSenhaPage: React.FC = () => {
 
           <div className="pt-2 text-center border-t border-[#234E43]">
             <Link to="/" className="text-xs text-stone-400 hover:text-[#C5A059] transition-colors">
-              &larr; Voltar ao site oficial da Dra. Cibele Cristina
+              &larr; Voltar ao site oficial da Clínica ELO
             </Link>
           </div>
 
@@ -331,7 +333,7 @@ export const ResetSenhaPage: React.FC = () => {
 
       {/* Rodapé */}
       <footer className="relative z-20 bg-[#0A1A16] border-t border-[#234E43] py-3.5 px-4 text-center text-xs text-stone-400">
-      Dra. Cibele Cristina — CRM-AC 1810 | RQE 1078
+        Clínica ELO — Medicina de Família e Comunidade • Rio Branco - AC
       </footer>
 
     </div>

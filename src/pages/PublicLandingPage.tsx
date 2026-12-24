@@ -78,9 +78,9 @@ export function PublicLandingPage() {
   );
 
   usePageSeo({
-    title: 'Clínica ELO | Dra. Cibele Cristina — Rio Branco, AC',
+    title: 'Clínica ELO — Medicina de Família e Comunidade | Rio Branco, AC',
     description:
-      'Clínica ELO em Rio Branco - AC: Medicina de Família e Comunidade com a Dra. Cibele Cristina (CRM-AC 1810 | RQE 1078). Consultas, check-up e lavagem com hora marcada.',
+      'Clínica ELO em Rio Branco - AC: Medicina de Família e Comunidade. Consultas, check-up individualizado, doenças crônicas e lavagem otológica com hora marcada.',
     canonicalPath: '/',
     robots: 'index, follow',
     ogType: 'website',

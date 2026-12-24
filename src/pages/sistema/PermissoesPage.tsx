@@ -1588,8 +1588,8 @@ export const PermissoesPage: React.FC = () => {
                 Indexação & Ranqueamento de Rio Branco - AC
               </h3>
               <p className="text-xs text-stone-300 leading-relaxed">
-                Configure a tag de verificação do Google e envie o sitemap XML para que o consultório da 
-                Dra. Cibele Cristina seja encontrado no topo do Google para buscas como "Médica de Família em Rio Branco" 
+                Configure a tag de verificação do Google e envie o sitemap XML para que a Clínica ELO 
+                seja encontrada no topo do Google para buscas como "Clínica ELO Rio Branco", "Médica de Família em Rio Branco" 
                 e "Lavagem de Ouvido em Rio Branco - AC".
               </p>
             </div>

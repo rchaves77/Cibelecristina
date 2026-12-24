@@ -49,7 +49,7 @@ export const LoginPage: React.FC = () => {
 
   usePageSeo({
     title: 'Acesso Seguro ao Sistema Clínico | Clínica ELO',
-    description: 'Acesso restrito aos colaboradores da Clínica ELO — Dra. Cibele Cristina.',
+    description: 'Acesso restrito aos colaboradores da Clínica ELO — Medicina de Família e Comunidade.',
     canonicalPath: '/login',
     robots: 'noindex, nofollow',
   });
@@ -292,26 +292,26 @@ export const LoginPage: React.FC = () => {
 
       {/* Topo Limpo e Institucional */}
       <header className="relative z-20 border-b border-[#1E4339] bg-[#0E231E]/80 backdrop-blur-md px-4 sm:px-8 py-4">
-        <div className="max-w-5xl mx-auto flex items-center justify-between">
-          <Link to="/" className="flex items-center gap-3">
+        <div className="max-w-5xl mx-auto flex items-center justify-between gap-2">
+          <Link to="/" className="flex items-center gap-3 min-w-0">
             <img 
-              src="/logo.png" 
-              alt="Logo Dra. Cibele Cristina" 
-              className="w-10 h-10 rounded-xl object-contain bg-[#FAF8F5] p-1 border border-[#C5A059]/60 shadow-xs shrink-0" 
+              src={DOCTOR_INFO.logoMarkImage} 
+              alt="Logo Clínica ELO" 
+              className="w-10 h-10 rounded-full object-contain bg-[#FAF8F5] p-0.5 border border-[#C5A059]/70 shadow-xs shrink-0" 
             />
-            <div>
-              <span className="font-serif font-semibold text-sm text-white block leading-tight">
-                {DOCTOR_INFO.name}
+            <div className="min-w-0">
+              <span className="font-serif font-semibold text-sm text-white block leading-tight truncate">
+                {DOCTOR_INFO.clinicName}
               </span>
-              <span className="text-[11px] text-stone-400 block leading-tight">
-                {DOCTOR_INFO.crm} • {DOCTOR_INFO.rqe}
+              <span className="text-[11px] text-stone-400 block leading-tight truncate">
+                {DOCTOR_INFO.specialty}
               </span>
             </div>
           </Link>
 
           <Link
             to="/"
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[#2A5A4D] bg-[#142E28] hover:bg-[#1A3C34] text-xs text-stone-200 hover:text-white transition-colors"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[#2A5A4D] bg-[#142E28] hover:bg-[#1A3C34] text-xs text-stone-200 hover:text-white transition-colors shrink-0"
           >
             <ArrowLeft size={14} className="text-[#C5A059]" />
             <span>Voltar ao site</span>
@@ -327,13 +327,16 @@ export const LoginPage: React.FC = () => {
           {/* Identificação do Sistema */}
           <div className="text-center space-y-1.5">
             <img 
-              src="/logo.png" 
-              alt="Logo Dra. Cibele Cristina" 
-              className="w-16 h-16 rounded-2xl object-contain bg-[#FAF8F5] p-1.5 border border-[#C5A059]/60 shadow-md mx-auto mb-2" 
+              src={DOCTOR_INFO.logoImage} 
+              alt="Logotipo Clínica ELO" 
+              className="w-20 h-20 rounded-full object-contain mx-auto mb-2 shadow-md" 
             />
             <h1 className="font-serif font-bold text-xl sm:text-2xl text-white">
               {etapa === 'login' ? 'Acessar Sistema' : 'Primeiro Acesso'}
             </h1>
+            <p className="text-xs text-[#C5A059] font-medium">
+              {DOCTOR_INFO.clinicFullName}
+            </p>
             {etapa === 'primeiro_acesso' && (
               <p className="text-xs text-stone-400">
                 Olá, {perfilUtilizador?.nome || 'colaborador'}. Defina a sua palavra-passe definitiva para continuar.
@@ -583,7 +586,7 @@ export const LoginPage: React.FC = () => {
       <footer className="relative z-20 border-t border-[#1E4339] bg-[#0A1A16] py-3.5 px-4 text-center text-xs text-stone-400">
         <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-1 text-[11px]">
           <span>Clínica ELO — Conjunto Tangará, Rio Branco/AC</span>
-          <span>Dra. Cibele Cristina — CRM-AC 1810 | RQE 1078</span>
+          <span>Medicina de Família e Comunidade • Rio Branco/AC</span>
         </div>
       </footer>
 
@@ -607,16 +610,16 @@ export const LoginPage: React.FC = () => {
 
             <div className="p-4 rounded-xl bg-[#0D211C] border border-[#234E43] text-xs text-stone-200 leading-relaxed space-y-2.5">
               <p className="font-medium text-white">
-                Por motivos de segurança e por utilizar um acesso interno, por favor contacte a administração da clínica para redefinir as suas credenciais de acesso.
+                Por motivos de segurança e por utilizar um acesso interno, por favor contacte a administração da Clínica ELO para redefinir as suas credenciais de acesso.
               </p>
               <p className="text-[11px] text-stone-400">
-                A administração da clínica ou a coordenação médica possui autorização no painel administrativo para gerar uma nova senha temporária imediata para o seu perfil.
+                A administração da Clínica ELO ou a coordenação médica possui autorização no painel administrativo para gerar uma nova senha temporária imediata para o seu perfil.
               </p>
             </div>
 
             <div className="flex flex-col sm:flex-row gap-2 pt-1">
               <a
-                href={`https://wa.me/5568999847113?text=${encodeURIComponent('Olá! Sou colaborador do consultório e solicito à administração a redefinição da minha palavra-passe de acesso ao sistema.')}`}
+                href={`https://wa.me/${DOCTOR_INFO.whatsappNumber}?text=${encodeURIComponent('Olá! Sou colaborador da Clínica ELO e solicito à administração a redefinição da minha palavra-passe de acesso ao sistema.')}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex-1 py-2.5 px-3 rounded-xl bg-[#25D366] hover:bg-[#20ba5a] text-[#0A1A16] font-bold text-xs flex items-center justify-center gap-1.5 transition-colors"

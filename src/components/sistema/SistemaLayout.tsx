@@ -173,22 +173,22 @@ export const SistemaLayout: React.FC<SistemaLayoutProps> = ({ children }) => {
   }
 
   return (
-    <div className="min-h-screen bg-[#F8F9F6] text-stone-800 flex flex-col md:flex-row antialiased font-sans">
+    <div className="min-h-screen w-full max-w-full overflow-x-clip bg-[#F8F9F6] text-stone-800 flex flex-col md:flex-row antialiased font-sans">
       {/* SIDEBAR DESKTOP */}
       <aside className="hidden md:flex flex-col w-64 bg-[#142E28] text-white border-r border-[#1B3E36] shrink-0">
-        {/* Header do Sistema com Identidade Visual */}
+        {/* Header do Sistema com Identidade Visual Clínica ELO */}
         <div className="p-4 border-b border-[#1D443B] flex items-center gap-3">
           <img 
-            src="/logo.png" 
-            alt="Logo Dra. Cibele Cristina" 
-            className="w-10 h-10 rounded-xl object-contain bg-[#FAF8F5] p-0.5 border border-[#C5A059]/40 shadow-md shrink-0"
+            src={DOCTOR_INFO.logoMarkImage} 
+            alt="Logo Clínica ELO" 
+            className="w-10 h-10 rounded-full object-contain bg-[#FAF8F5] p-0.5 border border-[#C5A059]/60 shadow-md shrink-0"
           />
           <div className="min-w-0">
             <h1 className="font-serif font-semibold text-sm tracking-wide text-white truncate">
-              Dra. Cibele Cristina
+              {DOCTOR_INFO.clinicName}
             </h1>
             <p className="text-[11px] text-[#C5A059] font-medium tracking-tight truncate">
-              {DOCTOR_INFO.crm} • {DOCTOR_INFO.rqe}
+              Sistema Clínico • Rio Branco/AC
             </p>
           </div>
         </div>
@@ -349,18 +349,18 @@ export const SistemaLayout: React.FC<SistemaLayoutProps> = ({ children }) => {
       </aside>
 
       {/* HEADER MOBILE */}
-      <header className="md:hidden flex items-center justify-between bg-[#142E28] text-white p-3 border-b border-[#1B3E36] sticky top-0 z-30 shadow-sm">
-        <div className="flex items-center gap-2 min-w-0">
+      <header className="md:hidden flex items-center justify-between gap-2 bg-[#142E28] text-white p-3 border-b border-[#1B3E36] sticky top-0 z-30 shadow-sm w-full max-w-full">
+        <div className="flex items-center gap-2 min-w-0 flex-1">
           <img 
-            src="/logo.png" 
-            alt="Logo Dra. Cibele Cristina" 
-            className="w-8 h-8 rounded-lg object-contain bg-[#FAF8F5] p-0.5 border border-[#C5A059]/40 shrink-0"
+            src={DOCTOR_INFO.logoMarkImage} 
+            alt="Logo Clínica ELO" 
+            className="w-8 h-8 rounded-full object-contain bg-[#FAF8F5] p-0.5 border border-[#C5A059]/60 shrink-0"
           />
           <div className="min-w-0">
-            <h1 className="font-serif font-semibold text-xs text-white truncate">Dra. Cibele Cristina</h1>
+            <h1 className="font-serif font-semibold text-xs text-white truncate">{DOCTOR_INFO.clinicName}</h1>
             {isCibeleMed ? (
               <span className="inline-flex items-center gap-1 text-[10px] text-emerald-300 font-bold truncate">
-                <Stethoscope size={10} /> Médica (CRM 1810)
+                <Stethoscope size={10} /> Médica • {DOCTOR_INFO.crm}
               </span>
             ) : isCibeleAdm ? (
               <span className="inline-flex items-center gap-1 text-[10px] text-amber-300 font-bold truncate">
@@ -419,7 +419,14 @@ export const SistemaLayout: React.FC<SistemaLayoutProps> = ({ children }) => {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between pb-3 border-b border-[#1D443B]">
-              <span className="font-serif font-bold text-[#C5A059]">Sistema Clínico</span>
+              <div className="flex items-center gap-2 min-w-0">
+                <img
+                  src={DOCTOR_INFO.logoMarkImage}
+                  alt="Logo Clínica ELO"
+                  className="w-7 h-7 rounded-full object-contain bg-[#FAF8F5] p-0.5 border border-[#C5A059]/60 shrink-0"
+                />
+                <span className="font-serif font-bold text-[#C5A059] truncate">{DOCTOR_INFO.clinicName}</span>
+              </div>
               <button onClick={() => setMobileMenuOpen(false)} className="text-stone-400">
                 <X size={20} />
               </button>

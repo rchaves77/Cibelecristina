@@ -111,7 +111,7 @@ export const EmbeddedAtestadoSection: React.FC<EmbeddedAtestadoSectionProps> = (
         : '';
 
       setPreviewTexto(
-        `Declaro para os devidos fins trabalhistas e escolares que o(a) paciente ${paciente.nome}, CPF: ${paciente.cpf || 'não informado'}, compareceu a este consultório médico em ${dataCompFormatada}, no período das ${horarioChegada} às ${horarioSaida} horas${acompTexto}, para realização de consulta médica ambulatorial.`
+        `Declaro para os devidos fins trabalhistas e escolares que o(a) paciente ${paciente.nome}, CPF: ${paciente.cpf || 'não informado'}, compareceu à Clínica ELO em ${dataCompFormatada}, no período das ${horarioChegada} às ${horarioSaida} horas${acompTexto}, para realização de consulta médica ambulatorial.`
       );
     } else if (modelo === 'Atestado Médico para Acompanhante') {
       const vinculo = parentescoAcompanhante.trim() ? ` (${parentescoAcompanhante.trim()})` : '';
@@ -125,7 +125,7 @@ export const EmbeddedAtestadoSection: React.FC<EmbeddedAtestadoSectionProps> = (
         );
       } else {
         setPreviewTexto(
-          `Declaro para os devidos fins trabalhistas e escolares (Art. 473 da CLT) que o(a) Sr.(a) ${nomeAcomp}, inscrito(a) no CPF sob nº ${cpfAcomp}${vinculo}, esteve presente neste consultório médico em ${dataCompFormatada}, no período das ${horarioChegada} às ${horarioSaida} horas, prestando acompanhamento presencial ao(à) paciente ${paciente.nome}, CPF: ${paciente.cpf || 'não informado'}, durante a realização de consulta médica ambulatorial e procedimentos de saúde.`
+          `Declaro para os devidos fins trabalhistas e escolares (Art. 473 da CLT) que o(a) Sr.(a) ${nomeAcomp}, inscrito(a) no CPF sob nº ${cpfAcomp}${vinculo}, esteve presente na Clínica ELO em ${dataCompFormatada}, no período das ${horarioChegada} às ${horarioSaida} horas, prestando acompanhamento presencial ao(à) paciente ${paciente.nome}, CPF: ${paciente.cpf || 'não informado'}, durante a realização de consulta médica ambulatorial e procedimentos de saúde.`
         );
       }
     } else if (modelo === 'Atestado de Aptidão Física') {

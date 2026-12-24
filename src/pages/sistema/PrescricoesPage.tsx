@@ -222,7 +222,7 @@ export const PrescricoesPage: React.FC = () => {
           <div className="flex items-center gap-2">
             <Sparkles size={16} className="text-[#C5A059]" />
             <h3 className="font-serif font-bold text-sm text-stone-800">
-              Padrões de Preenchimento da Dra. Cibele (1 Clique para Carregar)
+              Padrões de Preenchimento — Clínica ELO (1 Clique para Carregar)
             </h3>
           </div>
           <span className="text-[11px] text-stone-400">

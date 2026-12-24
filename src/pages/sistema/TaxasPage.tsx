@@ -192,7 +192,7 @@ export const TaxasPage: React.FC = () => {
                 <th className="py-3 px-4 font-bold text-center">Taxa Operadora (%)</th>
                 <th className="py-3 px-4 font-bold text-right">Valor ao Paciente</th>
                 <th className="py-3 px-4 font-bold text-right">Desconto Maquininha</th>
-                <th className="py-3 px-4 font-bold text-right">Líquido para Dra. Cibele</th>
+                <th className="py-3 px-4 font-bold text-right">Líquido para Clínica ELO</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-stone-100">

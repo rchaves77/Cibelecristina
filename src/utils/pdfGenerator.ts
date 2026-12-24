@@ -43,10 +43,10 @@ export async function generateAtestadoPdf({
   const margin = 20;
   const contentWidth = pageWidth - margin * 2;
 
-  // Carrega a logo oficial recortada e limpa (LOGO_ATESTADO_BASE64) ou fallback da URL
+  // Carrega a logo oficial da Clínica ELO (LOGO_ATESTADO_BASE64) ou fallback da URL
   let logoDataUrl = LOGO_ATESTADO_BASE64;
   if (!logoDataUrl) {
-    logoDataUrl = await getBase64ImageFromUrl(DOCTOR_INFO.logoImage || '/logo-atestado.png') || '';
+    logoDataUrl = await getBase64ImageFromUrl('/logo.png') || '';
   }
 
   // 1. Moldura e Barra Superior Elegante posicionada no topo da folha
@@ -57,10 +57,9 @@ export async function generateAtestadoPdf({
   doc.setFillColor(197, 160, 89); // #C5A059 Ouro
   doc.rect(margin, 7.8, contentWidth, 0.6, 'F');
 
-  // 2. Logo Oficial no Cabeçalho (Posicionado alto: y=9.5mm, h=17.3mm -> termina em 26.8mm)
-  // Deixando espaço livre e garantindo que NUNCA encavala com o nome
-  const logoWidth = 15;
-  const logoHeight = 17.3;
+  // 2. Logo Oficial Clínica ELO no Cabeçalho (16x16mm centralizado em y=9.5mm -> termina em 25.5mm)
+  const logoWidth = 16;
+  const logoHeight = 16;
   const logoY = 9.5;
 
   if (logoDataUrl) {
@@ -71,23 +70,21 @@ export async function generateAtestadoPdf({
     }
   }
 
-  // 3. Cabeçalho Oficial com Nome e Especialidade da Médica
-  // O nome começa em y=32.5mm (5.7mm abaixo do término da logo)
-  // Grafia estritamente "Drª. Cibele Cristina" (sem caixa alta)
-  let currentY = 32.5;
+  // 3. Cabeçalho Oficial Clínica ELO
+  let currentY = 31.5;
   doc.setTextColor(26, 60, 52);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(14);
-  doc.text('Drª. Cibele Cristina', pageWidth / 2, currentY, { align: 'center' });
+  doc.text('Clínica ELO', pageWidth / 2, currentY, { align: 'center' });
 
   currentY += 4.5;
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(8.5);
   doc.setTextColor(90, 100, 95);
-  doc.text(`${DOCTOR_INFO.specialty} • ${DOCTOR_INFO.crm} • ${DOCTOR_INFO.rqe}`, pageWidth / 2, currentY, { align: 'center' });
+  doc.text(`${DOCTOR_INFO.specialty} • Rio Branco - AC`, pageWidth / 2, currentY, { align: 'center' });
   
   currentY += 4;
-  doc.text('Atenção Primária Integral • Cuidado Centrado na Pessoa • Rio Branco - AC', pageWidth / 2, currentY, { align: 'center' });
+  doc.text(`Responsável Técnica: ${DOCTOR_INFO.name} • ${DOCTOR_INFO.crm} • ${DOCTOR_INFO.rqe}`, pageWidth / 2, currentY, { align: 'center' });
 
   // Divisor sutil
   currentY += 4.5;
@@ -124,9 +121,9 @@ export async function generateAtestadoPdf({
   let textoDeclaratorio = validacao.conteudo_texto;
   if (!textoDeclaratorio) {
     if (validacao.tipo_documento === 'Declaração de Comparecimento') {
-      textoDeclaratorio = `Declaro para os devidos fins trabalhistas e escolares que o(a) paciente ${validacao.paciente_nome} compareceu a este consultório médico em ${dataEmissao}, às ${horaEmissao} horas, para realização de consulta e procedimentos de saúde.`;
+      textoDeclaratorio = `Declaro para os devidos fins trabalhistas e escolares que o(a) paciente ${validacao.paciente_nome} compareceu à Clínica ELO em ${dataEmissao}, às ${horaEmissao} horas, para realização de consulta e procedimentos de saúde.`;
     } else if (validacao.tipo_documento === 'Declaração de Comparecimento de Acompanhante') {
-      textoDeclaratorio = `Declaro para os devidos fins trabalhistas e escolares (Art. 473 da CLT) que o(a) acompanhante esteve presente neste consultório médico em ${dataEmissao}, prestando acompanhamento ao(à) paciente ${validacao.paciente_nome} durante a realização de consulta médica e avaliação de saúde.`;
+      textoDeclaratorio = `Declaro para os devidos fins trabalhistas e escolares (Art. 473 da CLT) que o(a) acompanhante esteve presente na Clínica ELO em ${dataEmissao}, prestando acompanhamento ao(à) paciente ${validacao.paciente_nome} durante a realização de consulta médica e avaliação de saúde.`;
     } else if (validacao.tipo_documento === 'Atestado Médico para Acompanhante' || validacao.tipo_documento === 'Atestado de Acompanhamento de Doente') {
       textoDeclaratorio = `Atesto para os devidos fins legais, trabalhistas e previdenciários (Art. 473 da CLT e resoluções do CFM) que o(a) acompanhante esteve prestando assistência e cuidados indispensáveis ao(à) paciente ${validacao.paciente_nome} nesta data em consulta médica ambulatorial, devendo permanecer afastado(a) de suas atividades laborais por ${validacao.dias_afastamento || 1} dia(s) a partir desta data para prestar suporte ao(à) paciente sob seus cuidados.`;
     } else {
@@ -219,7 +216,7 @@ export async function generateAtestadoPdf({
 
     doc.setFontSize(6.0);
     doc.text(`Identificador: ${validacao.id}`, textStartX, footerBoxY + 14);
-    doc.text(`Código: ${validacao.hash_autenticidade} • Emitido em: ${dataEmissao} às ${horaEmissao} • Drª. Cibele Cristina`, textStartX, footerBoxY + 18);
+    doc.text(`Código: ${validacao.hash_autenticidade} • Emitido em: ${dataEmissao} às ${horaEmissao} • Clínica ELO`, textStartX, footerBoxY + 18);
 
     // Link clicável ajustado que NUNCA transborda da caixa (trunca display dinamicamente)
     doc.setFontSize(6.0);
@@ -272,10 +269,10 @@ export async function generatePrescricaoPdf({
   const margin = 20;
   const contentWidth = pageWidth - margin * 2;
 
-  // Carrega a logo oficial recortada e limpa
+  // Carrega a logo oficial da Clínica ELO
   let logoDataUrl = LOGO_ATESTADO_BASE64;
   if (!logoDataUrl) {
-    logoDataUrl = await getBase64ImageFromUrl(DOCTOR_INFO.logoImage || '/logo-atestado.png') || '';
+    logoDataUrl = await getBase64ImageFromUrl('/logo.png') || '';
   }
 
   // Moldura decorativa no topo da folha
@@ -284,9 +281,9 @@ export async function generatePrescricaoPdf({
   doc.setFillColor(197, 160, 89);
   doc.rect(margin, 7.8, contentWidth, 0.6, 'F');
 
-  // Logo Oficial no Cabeçalho (Posicionado alto: y=9.5mm, h=17.3mm -> termina em 26.8mm)
-  const logoWidth = 15;
-  const logoHeight = 17.3;
+  // Logo Oficial Clínica ELO no Cabeçalho (16x16mm centralizado)
+  const logoWidth = 16;
+  const logoHeight = 16;
   const logoY = 9.5;
 
   if (logoDataUrl) {
@@ -297,21 +294,21 @@ export async function generatePrescricaoPdf({
     }
   }
 
-  // Cabeçalho da prescrição sem caixa alta
-  let currentY = 32.5;
+  // Cabeçalho Institucional Clínica ELO
+  let currentY = 31.5;
   doc.setTextColor(26, 60, 52);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(14);
-  doc.text('Drª. Cibele Cristina', pageWidth / 2, currentY, { align: 'center' });
+  doc.text('Clínica ELO', pageWidth / 2, currentY, { align: 'center' });
 
   currentY += 4.5;
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(8.5);
   doc.setTextColor(90, 100, 95);
-  doc.text(`${DOCTOR_INFO.specialty} • ${DOCTOR_INFO.crm} • ${DOCTOR_INFO.rqe}`, pageWidth / 2, currentY, { align: 'center' });
+  doc.text(`${DOCTOR_INFO.specialty} • Rio Branco - AC`, pageWidth / 2, currentY, { align: 'center' });
   
   currentY += 4;
-  doc.text('Consultório Médico • Rio Branco - AC', pageWidth / 2, currentY, { align: 'center' });
+  doc.text(`Responsável Técnica: ${DOCTOR_INFO.name} • ${DOCTOR_INFO.crm} • ${DOCTOR_INFO.rqe}`, pageWidth / 2, currentY, { align: 'center' });
 
   currentY += 4.5;
   doc.setDrawColor(220, 220, 215);

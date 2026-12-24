@@ -961,8 +961,8 @@ export const ProntuarioPage: React.FC = () => {
                 <div className="space-y-3 text-center">
                   <div className="p-4 bg-white rounded-2xl border border-stone-200 shadow-sm max-w-lg mx-auto">
                     <img
-                      src="/logo.png"
-                      alt="Preview Anexo"
+                      src="/logo-clinica-elo.svg"
+                      alt="Logotipo Clínica ELO"
                       className="max-h-80 mx-auto object-contain rounded-lg border border-stone-100"
                     />
                   </div>

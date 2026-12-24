@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0",
-  "name": "Dra. Cibele Cristina — Clínica Elo",
-  "description": "Atendimento médico e saúde da família em Rio Branco, Acre (Clínica Elo).",
+  "name": "Clínica ELO — Medicina de Família e Comunidade",
+  "description": "Atendimento médico e Medicina de Família e Comunidade em Rio Branco, Acre (Clínica ELO).",
   "url": "https://dracibelecristina.med.br/",
   "provider": {
-    "name": "Dra. Cibele Cristina",
+    "name": "Clínica ELO",
     "areaServed": "Rio Branco, Acre, Brazil"
   },
   "resources": [

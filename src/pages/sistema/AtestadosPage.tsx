@@ -71,11 +71,11 @@ export const AtestadosPage: React.FC = () => {
     }
 
     if (isAcompComparecimento) {
-      return `Declaro para os devidos fins trabalhistas e escolares (Art. 473 da CLT) que o(a) Sr.(a) ${acompNome}${acompCpf}${vinculo}, esteve presente neste consultório médico em ${dataAtual}, no período das ${horarioChegada} às ${horarioSaida} horas, prestando acompanhamento presencial ao(à) paciente ${nomePaciente}, durante a realização de consulta médica ambulatorial e procedimentos de saúde.`;
+      return `Declaro para os devidos fins trabalhistas e escolares (Art. 473 da CLT) que o(a) Sr.(a) ${acompNome}${acompCpf}${vinculo}, esteve presente na Clínica ELO em ${dataAtual}, no período das ${horarioChegada} às ${horarioSaida} horas, prestando acompanhamento presencial ao(à) paciente ${nomePaciente}, durante a realização de consulta médica ambulatorial e procedimentos de saúde.`;
     }
 
     if (tipoDocumento === 'Declaração de Comparecimento') {
-      return `Declaro para os devidos fins trabalhistas e escolares que o(a) paciente ${nomePaciente} compareceu ao consultório médico nesta data (${dataAtual}), no período das ${horarioChegada} às ${horarioSaida} horas, para realização de consulta clínica e avaliação de saúde.`;
+      return `Declaro para os devidos fins trabalhistas e escolares que o(a) paciente ${nomePaciente} compareceu à Clínica ELO nesta data (${dataAtual}), no período das ${horarioChegada} às ${horarioSaida} horas, para realização de consulta clínica e avaliação de saúde.`;
     }
 
     const diasStr = diasAfastamento === 1 ? '1 (um) dia' : `${diasAfastamento} (${diasAfastamento}) dias`;

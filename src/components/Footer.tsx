@@ -18,13 +18,13 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAdmin, onOpenBooking, onOp
           <div className="space-y-4">
             <div className="flex items-center gap-3">
               <img 
-                src="/logo.png" 
-                alt="Logo Dra. Cibele Cristina" 
-                className="w-11 h-11 rounded-xl object-contain bg-[#FAF8F5] p-1 border border-[#C5A059]/40 shadow-xs"
+                src="/logo-elo-mark.svg" 
+                alt="Logo Clínica ELO" 
+                className="w-11 h-11 rounded-full object-contain bg-[#FAF8F5] p-0.5 border border-[#C5A059]/60 shadow-xs"
               />
               <div>
                 <span className="block font-serif italic font-bold text-white text-base leading-tight">
-                  {DOCTOR_PROFILE.name}
+                  Clínica ELO
                 </span>
                 <span className="block text-[11px] text-[#4ADE80] font-bold uppercase tracking-wider">
                   {DOCTOR_PROFILE.specialty}
@@ -146,7 +146,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAdmin, onOpenBooking, onOp
             <strong className="text-[#DCE7E5] font-semibold">Aviso Legal e Ética Médica:</strong> As informações contidas neste site possuem finalidade exclusivamente educativa e informativa, de acordo com o Manual de Publicidade Médica do Conselho Federal de Medicina (CFM). Nenhuma informação aqui veiculada deve ser utilizada para auto-diagnóstico ou auto-medicação. O diagnóstico definitivo e o plano terapêutico só podem ser estabelecidos em consulta médica individualizada.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-between gap-2 pt-2">
-            <p>© {new Date().getFullYear()} Dra. Cibele Cristina Cunha Brígido • Todos os direitos reservados.</p>
+            <p>© {new Date().getFullYear()} Clínica ELO — Medicina de Família e Comunidade • Todos os direitos reservados.</p>
             <p className="text-[#DCE7E5] flex items-center gap-1">
               <span>Medicina de Família e Comunidade • Cuidado Integral e Humanizado</span>
             </p>
