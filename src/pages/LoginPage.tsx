@@ -16,6 +16,7 @@ import { clinicalDb } from '../services/clinicalDatabase';
 import { DOCTOR_INFO } from '../data/medicinarteData';
 import { supabase, dispatchResetEmail } from '../services/supabaseClient';
 import { Perfil } from '../types/clinical';
+import { usePageSeo } from '../hooks/usePageSeo';
 
 export const LoginPage: React.FC = () => {
   const navigate = useNavigate();
@@ -46,8 +47,14 @@ export const LoginPage: React.FC = () => {
   // Modal informativo "Esqueceu-se da palavra-passe?"
   const [showForgotModal, setShowForgotModal] = useState(false);
 
+  usePageSeo({
+    title: 'Acesso Seguro ao Sistema Clínico | Clínica ELO',
+    description: 'Acesso restrito aos colaboradores da Clínica ELO — Dra. Cibele Cristina.',
+    canonicalPath: '/login',
+    robots: 'noindex, nofollow',
+  });
+
   useEffect(() => {
-    document.title = "Acesso Seguro ao Sistema Clínico | Dra. Cibele Cristina";
     window.scrollTo(0, 0);
   }, []);
 
@@ -575,7 +582,7 @@ export const LoginPage: React.FC = () => {
       {/* Rodapé Institucional */}
       <footer className="relative z-20 border-t border-[#1E4339] bg-[#0A1A16] py-3.5 px-4 text-center text-xs text-stone-400">
         <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-1 text-[11px]">
-          <span>Consultório Médico — Bosque Medical Center</span>
+          <span>Clínica ELO — Conjunto Tangará, Rio Branco/AC</span>
           <span>Dra. Cibele Cristina — CRM-AC 1810 | RQE 1078</span>
         </div>
       </footer>

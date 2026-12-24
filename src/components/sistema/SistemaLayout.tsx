@@ -25,6 +25,7 @@ import { Perfil } from '../../types/clinical';
 import { DOCTOR_INFO } from '../../data/medicinarteData';
 import { CidSearchModal } from '../common/CidSearchModal';
 import { PrimeiroAcessoModal } from '../common/PrimeiroAcessoModal';
+import { usePageSeo } from '../../hooks/usePageSeo';
 
 interface SistemaLayoutProps {
   children: React.ReactNode;
@@ -45,6 +46,13 @@ export const SistemaLayout: React.FC<SistemaLayoutProps> = ({ children }) => {
   const isSuperUser = currentUser.id === 'perfil-master';
   const isCibeleMed = currentUser.id === 'perfil-cibelemed' || currentUser.usuario === 'cibelemed' || (isCibele && currentUser.role === 'profissional');
   const isCibeleAdm = currentUser.id === 'perfil-cibeleadm' || currentUser.usuario === 'cibeleadm' || (isCibele && currentUser.role === 'admin' && !isSuperUser);
+
+  usePageSeo({
+    title: 'Sistema Clínico | Clínica ELO',
+    description: 'Área restrita de gestão clínica e atendimento da Clínica ELO.',
+    canonicalPath: location.pathname,
+    robots: 'noindex, nofollow',
+  });
 
   useEffect(() => {
     // Guarda de Rotas: Apenas usuários autenticados podem acessar o sistema

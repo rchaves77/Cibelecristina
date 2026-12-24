@@ -17,6 +17,7 @@ import { clinicalDb } from '../services/clinicalDatabase';
 import { ValidacaoAtestado } from '../types/clinical';
 import { DOCTOR_INFO } from '../data/medicinarteData';
 import { supabase } from '../services/supabaseClient';
+import { usePageSeo } from '../hooks/usePageSeo';
 
 export const ValidarAtestadoPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -147,8 +148,14 @@ export const ValidarAtestadoPage: React.FC = () => {
     }
   };
 
+  usePageSeo({
+    title: 'Validador de Documentos Médicos | Clínica ELO',
+    description: 'Validador oficial de autenticidade de documentos médicos emitidos pela Dra. Cibele Cristina na Clínica ELO.',
+    canonicalPath: '/validar',
+    robots: 'noindex, nofollow',
+  });
+
   useEffect(() => {
-    document.title = "Validador de Atestado & Documentos Médicos | Dra. Cibele Cristina";
     if (queryCodigo) {
       setCodigoInput(queryCodigo);
       executarValidacao(queryCodigo);

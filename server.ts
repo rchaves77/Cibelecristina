@@ -45,18 +45,31 @@ function writeJsonFile<T>(filePath: string, data: T): void {
   }
 }
 
-// API Routes
+// API Routes & SEO Redirects
 app.get('/favicon.ico', (_req, res) => {
-  const icoPath = path.join(process.cwd(), 'public', 'favicon.svg');
+  const icoPath = path.join(process.cwd(), 'public', 'favicon.ico');
   if (fs.existsSync(icoPath)) {
-    res.setHeader('Content-Type', 'image/svg+xml');
+    res.setHeader('Content-Type', 'image/x-icon');
     return res.sendFile(icoPath);
+  }
+  const svgPath = path.join(process.cwd(), 'public', 'favicon.svg');
+  if (fs.existsSync(svgPath)) {
+    res.setHeader('Content-Type', 'image/svg+xml');
+    return res.sendFile(svgPath);
   }
   res.status(204).end();
 });
 
+app.get('/lavagem-de-ouvido-rio-branco.html', (_req, res) => {
+  res.redirect(301, '/lavagem-de-ouvido-rio-branco');
+});
+
+app.get('/privacidade.html', (_req, res) => {
+  res.redirect(301, '/privacidade');
+});
+
 app.get('/api/health', (_req, res) => {
-  res.json({ status: 'ok', doctor: 'Dra. Cibele Cristina', timestamp: new Date().toISOString() });
+  res.json({ status: 'ok', clinic: 'Clínica Elo', doctor: 'Dra. Cibele Cristina', timestamp: new Date().toISOString() });
 });
 
 // Authentication for Admin

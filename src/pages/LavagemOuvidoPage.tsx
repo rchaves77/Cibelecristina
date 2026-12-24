@@ -1,445 +1,468 @@
-import React, { useEffect, useState } from 'react';
+import React, { useMemo, useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { DOCTOR_INFO } from '../data/medicinarteData';
+import { DOCTOR_INFO, buildClinicWhatsAppUrl } from '../data/medicinarteData';
 import { trackWhatsAppClick, trackProcedureInteraction } from '../utils/analytics';
+import { usePageSeo } from '../hooks/usePageSeo';
+import { useStickyOverlap } from '../hooks/useStickyOverlap';
 
 export function LavagemOuvidoPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const overlapStackRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    document.title = "Lavagem de Ouvido em Rio Branco - AC | Dra. Cibele Cristina";
-    window.scrollTo(0, 0);
+  useStickyOverlap(overlapStackRef, [openFaq]);
 
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) {
-      metaDesc.setAttribute('content', 'Lavagem de ouvido e remoção segura de cerúmen em Rio Branco - AC com a Dra. Cibele Cristina (CRM-AC 1810 | RQE 1078). Procedimento indolor com avaliação por otoscópio no Bairro Bosque.');
-    }
-  }, []);
+  const faqs = useMemo(
+    () => [
+      {
+        q: 'Como é feita a avaliação antes da lavagem de ouvido?',
+        a: 'Antes de qualquer procedimento, a Dra. Cibele Cristina realiza a otoscopia (exame visual do canal auditivo e do tímpano) na Clínica ELO para confirmar a presença de rolha de cerúmen e descartar inflamações, infecções ou perfurações.',
+      },
+      {
+        q: 'Preciso preparar o ouvido antes de comparecer à clínica?',
+        a: 'Com frequência recomenda-se a aplicação prévia de gotas ceruminolíticas por 3 a 5 dias antes da data agendada, conforme orientação médica, para amolecer a cera ressecada e facilitar uma remoção suave.',
+      },
+      {
+        q: 'Por que não devo usar cotonetes para tentar desentupir?',
+        a: 'As hastes flexíveis podem empurrar o cerúmen ainda mais para o fundo do canal auditivo, compactando-o contra a membrana timpânica, além de aumentar o risco de ferimentos locais e otite externa.',
+      },
+      {
+        q: 'Crianças e idosos podem realizar avaliação para lavagem de ouvido?',
+        a: 'Sim. A indicação é definida individualmente durante o exame físico na Clínica ELO, observando idade, colaboração da criança, integridade do tímpano e ausência de contraindicações.',
+      },
+      {
+        q: 'E se a causa do ouvido tampado não for excesso de cera?',
+        a: 'A otoscopia médica permite identificar outras causas frequentes de sensação de ouvido abafado, como otite, disfunção da tuba auditiva ou congestão nasal associada, definindo a conduta clínica adequada.',
+      },
+    ],
+    []
+  );
 
-  const faqs = [
-    {
-      q: "A lavagem de ouvido dói?",
-      a: "Não! O procedimento é praticamente indolor quando realizado com a técnica correta e o preparo prévio adequado. Utilizamos água morna filtrada/estéril à temperatura corporal para evitar qualquer sensação de vertigem ou desconforto, proporcionando alívio imediato da sensação de tampão."
-    },
-    {
-      q: "Preciso preparar o ouvido antes de comparecer ao consultório?",
-      a: "Sim, é altamente recomendável. Muitas vezes a cera está ressecada e compactada contra as paredes do canal auditivo. A aplicação prévia de gotas ceruminolíticas por 3 a 5 dias antes do procedimento amolece a rolha, permitindo que a remoção seja rápida, suave e sem atrito no conduto."
-    },
-    {
-      q: "Por que não devo usar cotonetes para tentar desentupir?",
-      a: "O cotonete (haste flexível) tem diâmetro similar ao do canal do ouvido. Ao inseri-lo, a maior parte do cerúmen é empurrada ainda mais para o fundo, compactando-se contra a membrana timpânica. Além disso, há risco de ferimentos no conduto, infecções fúngicas e até perfuração do tímpano."
-    },
-    {
-      q: "Crianças e idosos podem realizar a lavagem de ouvido?",
-      a: "Sim. Em idosos, a produção de cera tende a ser mais seca, sendo uma causa muito frequente de perda auditiva reversível. Em crianças, realizamos avaliação cuidadosa e lúdica para certificar a colaboração e a ausência de otites ativas antes de qualquer intervenção."
-    },
-    {
-      q: "O que acontece se a causa do ouvido tampado não for cera?",
-      a: "Essa é a grande vantagem de realizar o procedimento com uma Médica de Família. Antes de qualquer irrigação, realizamos a otoscopia detalhada. Se o ouvido estiver tampado por sinusite, disfunção da tuba auditiva, otite média ou barotrauma, você receberá o diagnóstico correto e o tratamento medicamentoso apropriado, evitando procedimentos desnecessários."
-    }
-  ];
+  const pageJsonLd = useMemo(
+    () => ({
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            {
+              '@type': 'ListItem',
+              position: 1,
+              name: 'Clínica ELO',
+              item: 'https://dracibelecristina.med.br/',
+            },
+            {
+              '@type': 'ListItem',
+              position: 2,
+              name: 'Lavagem de Ouvido em Rio Branco - AC',
+              item: 'https://dracibelecristina.med.br/lavagem-de-ouvido-rio-branco',
+            },
+          ],
+        },
+        {
+          '@type': 'MedicalProcedure',
+          name: 'Lavagem Otológica (Remoção de Cerúmen)',
+          description:
+            'Avaliação otoscópica e remoção cuidadosa de cerúmen impactado realizada pela Dra. Cibele Cristina (CRM-AC 1810 | RQE 1078) na Clínica ELO, Conjunto Tangará, Rio Branco - AC.',
+          procedureType: 'NoninvasiveProcedure',
+          bodyLocation: 'Conduto auditivo externo',
+          provider: {
+            '@id': 'https://dracibelecristina.med.br/#clinic',
+          },
+        },
+        {
+          '@type': 'FAQPage',
+          mainEntity: faqs.map((item) => ({
+            '@type': 'Question',
+            name: item.q,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: item.a,
+            },
+          })),
+        },
+      ],
+    }),
+    [faqs]
+  );
 
-  const waBookingUrl = `https://wa.me/${DOCTOR_INFO.whatsappNumber}?text=${encodeURIComponent('Olá, Dra. Cibele! Gostaria de agendar uma avaliação e Lavagem de Ouvido no consultório em Rio Branco.')}`;
+  usePageSeo({
+    title: 'Lavagem de Ouvido em Rio Branco - AC | Clínica ELO',
+    description:
+      'Avaliação otoscópica e lavagem otológica em Rio Branco - AC na Clínica ELO, com a Dra. Cibele Cristina (CRM-AC 1810 | RQE 1078). Conjunto Tangará, hora marcada.',
+    canonicalPath: '/lavagem-de-ouvido-rio-branco',
+    robots: 'index, follow',
+    ogType: 'article',
+    jsonLd: pageJsonLd,
+  });
+
+  const waBookingUrl = buildClinicWhatsAppUrl(
+    'Olá, Clínica ELO! Gostaria de agendar uma avaliação para Lavagem de Ouvido com a Dra. Cibele Cristina.'
+  );
 
   return (
-    <div className="landing-page" style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
-      
-      {/* Header com Navegação */}
+    <div className="min-h-screen flex flex-col bg-[#FAF7F0] text-[#1C2114]">
       <header className="site-header">
         <div className="header-inner">
-          <Link to="/" className="header-brand" aria-label="Voltar para a página inicial">
-            <img 
-              src="/logo.png" 
-              alt="Logo Dra. Cibele Cristina" 
-              style={{ width: '42px', height: '42px', borderRadius: '12px', objectFit: 'contain', backgroundColor: '#FAF8F5', padding: '3px', border: '1px solid rgba(197, 160, 89, 0.4)' }}
+          <Link to="/" className="header-brand" aria-label="Voltar para a página inicial da Clínica ELO">
+            <img
+              src={DOCTOR_INFO.logoMarkImage}
+              alt="Símbolo oficial da Clínica ELO"
+              width={40}
+              height={40}
+              className="w-10 h-10 rounded-full shrink-0"
             />
-            <div className="brand-text">
-              <span className="brand-name">{DOCTOR_INFO.name}</span>
-              <span className="brand-subtitle">{DOCTOR_INFO.specialty} • {DOCTOR_INFO.crm}</span>
-            </div>
+            <span className="brand-name">{DOCTOR_INFO.clinicName}</span>
           </Link>
 
           <nav className="header-nav" aria-label="Navegação do Procedimento">
             <Link to="/" className="nav-link">← Início</Link>
-            <a href="#procedimento" className="nav-link">O Procedimento</a>
-            <a href="#preparo" className="nav-link">Preparo Prévio</a>
+            <a href="#procedimento" className="nav-link">Sintomas</a>
+            <a href="#preparo" className="nav-link">Preparo</a>
             <a href="#localizacao" className="nav-link">Localização</a>
-            <a href="#faq" className="nav-link">Dúvidas Frequentes</a>
+            <a href="#faq" className="nav-link">Dúvidas</a>
           </nav>
 
-          <a 
-            href={waBookingUrl}
-            target="_blank" 
-            rel="noopener noreferrer" 
-            className="btn-gold header-cta"
-            aria-label="Agendar Lavagem no WhatsApp"
-            onClick={() => {
-              trackWhatsAppClick({ location: 'lavagem_header', service: 'Lavagem Otológica', label: 'Agendar no WhatsApp Header' });
-              trackProcedureInteraction({ procedureName: 'Lavagem de Ouvido', source: 'lavagem_page_header' });
-            }}
-          >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 15 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67Z"/>
-            </svg>
-            <span>Agendar no WhatsApp</span>
-          </a>
+          <div className="header-desktop-actions">
+            <a
+              href={waBookingUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-gold text-sm"
+              aria-label="Agendar avaliação para lavagem otológica no WhatsApp da Clínica ELO"
+              onClick={() => {
+                trackWhatsAppClick({
+                  location: 'lavagem_header',
+                  service: 'Lavagem Otológica',
+                  label: 'Agendar no WhatsApp Header',
+                  url: waBookingUrl,
+                });
+                trackProcedureInteraction({ procedureName: 'Lavagem de Ouvido', source: 'lavagem_page_header' });
+              }}
+            >
+              <span>Agendar no WhatsApp</span>
+            </a>
+          </div>
         </div>
       </header>
 
-      {/* Hero Section Específica para Lavagem de Ouvido */}
-      <section className="hero-section" style={{ padding: '3.5rem 1.5rem 3rem' }}>
-        <div className="hero-content" style={{ maxWidth: '850px', margin: '0 auto', textAlign: 'center' }}>
-          
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: '#F4EAD4', color: '#7A5B18', padding: '0.4rem 1rem', borderRadius: '999px', fontSize: '0.825rem', fontWeight: 700, border: '1px solid #C5A059', marginBottom: '1.25rem' }}>
-            <span>📍 Procedimento Ambulatorial em Rio Branco - AC • Bairro Bosque</span>
-          </div>
+      <div ref={overlapStackRef} className="flex-1 overlap-stack">
+        <main className="contents">
+          {/* Hero Específico */}
+          <section data-sticky-layer className="sticky-layer hero-section overlap-hero-layer">
+            <div className="sticky-layer-inner">
+              <div className="container-1200 text-center max-w-4xl">
+            <nav aria-label="Breadcrumb" className="text-xs text-[#505842] mb-4 flex items-center justify-center gap-2">
+              <Link to="/" className="underline hover:text-[#333D22]">Clínica ELO</Link>
+              <span aria-hidden="true">/</span>
+              <span className="font-semibold text-[#333D22]">Lavagem de Ouvido em Rio Branco - AC</span>
+            </nav>
 
-          <h1 style={{ fontFamily: 'var(--font-serif)', fontSize: 'clamp(2rem, 4.5vw, 3rem)', color: 'var(--accent)', lineHeight: 1.2, marginBottom: '1.25rem' }}>
-            Lavagem de Ouvido em Rio Branco - AC
-          </h1>
+            <p className="text-xs font-semibold text-[#7A5B1F] mb-3">
+              Clínica ELO · Conjunto Tangará, Rio Branco - AC · {DOCTOR_INFO.schedulingNote}
+            </p>
 
-          <p style={{ fontSize: 'clamp(1rem, 2vw, 1.2rem)', color: 'var(--text-muted)', lineHeight: 1.7, marginBottom: '2rem' }}>
-            Alívio imediato da sensação de ouvido tapado, som abafado e perda auditiva causada por excesso de cerúmen. Procedimento médico seguro, higiênico e indolor realizado pela <strong>Dra. Cibele Cristina</strong> no consultório.
-          </p>
+            <h1 className="hero-title hero-title--dark">
+              Lavagem de Ouvido em <em>Rio Branco - AC</em>
+            </h1>
 
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', justifyContent: 'center', marginBottom: '2.5rem' }}>
-            <span style={{ background: '#FFF', border: '1px solid var(--border)', padding: '0.4rem 0.85rem', borderRadius: '8px', fontSize: '0.85rem', color: 'var(--accent)', fontWeight: 600 }}>✓ Avaliação Prévia com Otoscópio</span>
-            <span style={{ background: '#FFF', border: '1px solid var(--border)', padding: '0.4rem 0.85rem', borderRadius: '8px', fontSize: '0.85rem', color: 'var(--accent)', fontWeight: 600 }}>✓ Técnica Suave com Água Morna</span>
-            <span style={{ background: '#FFF', border: '1px solid var(--border)', padding: '0.4rem 0.85rem', borderRadius: '8px', fontSize: '0.85rem', color: 'var(--accent)', fontWeight: 600 }}>✓ Orientação de Preparo Prévio</span>
-            <span style={{ background: '#FFF', border: '1px solid var(--border)', padding: '0.4rem 0.85rem', borderRadius: '8px', fontSize: '0.85rem', color: 'var(--accent)', fontWeight: 600 }}>✓ CRM-AC 1810 | RQE 1078</span>
-          </div>
+            <p className="hero-sub hero-sub--dark mx-auto">
+              Avaliação otoscópica médica e, quando clinicamente indicada, remoção cuidadosa de cerúmen impactado na{' '}
+              <strong className="text-[#2C351D]">{DOCTOR_INFO.clinicName}</strong> com a{' '}
+              <strong className="text-[#2C351D]">{DOCTOR_INFO.name}</strong> ({DOCTOR_INFO.crm} | {DOCTOR_INFO.rqe}).
+            </p>
 
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', justifyContent: 'center' }}>
-            <a 
-              href={waBookingUrl}
-              target="_blank" 
-              rel="noopener noreferrer" 
-              className="btn-gold" 
-              style={{ padding: '0.9rem 2rem', fontSize: '1.05rem', boxShadow: '0 6px 20px rgba(197, 160, 89, 0.4)' }}
-              onClick={() => {
-                trackWhatsAppClick({ location: 'lavagem_hero_btn', service: 'Lavagem Otológica', label: 'Agendar Avaliação Hero' });
-                trackProcedureInteraction({ procedureName: 'Lavagem de Ouvido', source: 'lavagem_page_hero' });
-              }}
-            >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 15 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67Z"/>
-              </svg>
-              <span>Agendar Avaliação no WhatsApp</span>
-            </a>
+            <p className="text-sm text-[#505842] mb-8">
+              Avaliação prévia com otoscópio · Irrigação suave à temperatura corporal · Orientação de preparo prévio
+            </p>
 
-            <a 
-              href="#preparo" 
-              className="btn-outline" 
-              style={{ padding: '0.9rem 1.75rem', fontSize: '1.05rem' }}
-            >
-              Como Funciona o Preparo
-            </a>
-          </div>
-
-        </div>
-      </section>
-
-      {/* Sintomas Comuns */}
-      <section id="procedimento" className="section-wrap" style={{ maxWidth: '1000px', margin: '0 auto', padding: '3rem 1.5rem' }}>
-        <div className="section-head" style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
-          <span className="section-kicker">Quando Procurar Ajuda Médica?</span>
-          <h2 className="section-title">Sintomas Típicos de Excesso de Cera no Ouvido</h2>
-          <p className="section-desc">O cerúmen é essencial para proteger o ouvido de poeira e microrganismos. Porém, quando se acumula e forma uma rolha, os seguintes sinais costumam surgir:</p>
-        </div>
-
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.5rem' }}>
-          <div className="pillar-card" style={{ padding: '1.75rem' }}>
-            <div style={{ fontSize: '1.75rem', marginBottom: '0.75rem' }}>👂</div>
-            <h3 style={{ fontSize: '1.15rem', color: 'var(--accent)', marginBottom: '0.5rem', fontWeight: 700 }}>Sensação de Ouvido Tampado</h3>
-            <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)', lineHeight: 1.6 }}>Sensação incômoda de estar sob a água ou de pressão interna no conduto auditivo.</p>
-          </div>
-
-          <div className="pillar-card" style={{ padding: '1.75rem' }}>
-            <div style={{ fontSize: '1.75rem', marginBottom: '0.75rem' }}>🏊</div>
-            <h3 style={{ fontSize: '1.15rem', color: 'var(--accent)', marginBottom: '0.5rem', fontWeight: 700 }}>Ouvido Entupido Pós-Banho</h3>
-            <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)', lineHeight: 1.6 }}>Após banho de rio, piscina ou chuveiro, a água expande o cerúmen e obstrui completamente o canal.</p>
-          </div>
-
-          <div className="pillar-card" style={{ padding: '1.75rem' }}>
-            <div style={{ fontSize: '1.75rem', marginBottom: '0.75rem' }}>🔈</div>
-            <h3 style={{ fontSize: '1.15rem', color: 'var(--accent)', marginBottom: '0.5rem', fontWeight: 700 }}>Som Abafado & Diminuição da Audição</h3>
-            <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)', lineHeight: 1.6 }}>Dificuldade para ouvir conversas, assistir à televisão ou sensação de eco ao falar.</p>
-          </div>
-
-          <div className="pillar-card" style={{ padding: '1.75rem' }}>
-            <div style={{ fontSize: '1.75rem', marginBottom: '0.75rem' }}>🔔</div>
-            <h3 style={{ fontSize: '1.15rem', color: 'var(--accent)', marginBottom: '0.5rem', fontWeight: 700 }}>Zumbido Suave ou Coceira</h3>
-            <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)', lineHeight: 1.6 }}>Ruído constante de intensidade leve e coceira interna pelo atrito da cera seca.</p>
-          </div>
-        </div>
-      </section>
-
-      {/* O Perigo do Cotonete e Como é o Procedimento Seguro */}
-      <section style={{ background: '#FAF8F5', borderTop: '1px solid var(--border)', borderBottom: '1px solid var(--border)', padding: '4rem 1.5rem' }}>
-        <div style={{ maxWidth: '1000px', margin: '0 auto' }}>
-          
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '2.5rem', alignItems: 'center' }}>
-            <div>
-              <div style={{ display: 'inline-block', background: '#FEE2E2', color: '#991B1B', padding: '0.35rem 0.85rem', borderRadius: '6px', fontSize: '0.8rem', fontWeight: 700, marginBottom: '1rem' }}>
-                ⚠️ Alerta Médico Importante
-              </div>
-              <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.85rem', color: 'var(--accent)', lineHeight: 1.3, marginBottom: '1rem' }}>
-                Por que você nunca deve tentar retirar a cera com cotonetes?
-              </h2>
-              <p style={{ fontSize: '0.95rem', color: 'var(--text-muted)', lineHeight: 1.7, marginBottom: '1rem' }}>
-                Ao introduzir cotonetes ou grampos no ouvido, você atua como um êmbolo de seringa: uma pequena parte do cerúmen sai, mas <strong>a grande maioria é empurrada para o fundo</strong>, compactando-se contra a membrana do tímpano.
-              </p>
-              <ul style={{ fontSize: '0.9rem', color: '#2D3E38', lineHeight: 1.8, paddingLeft: '1.25rem', marginBottom: '1.5rem' }}>
-                <li>Risco de perfuração timpânica irreversível.</li>
-                <li>Ferimentos na pele sensível do conduto e dor aguda.</li>
-                <li>Proliferação de bactérias e fungos (otite externa comum no clima do Acre).</li>
-              </ul>
-            </div>
-
-            <div style={{ background: '#FFF', border: '2px solid #C5A059', borderRadius: '16px', padding: '2rem', boxShadow: '0 8px 24px rgba(197, 160, 89, 0.15)' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--accent-gold-dark)', fontWeight: 800, marginBottom: '0.5rem' }}>
-                <span>★ A Abordagem Médica Segura</span>
-              </div>
-              <h3 style={{ fontSize: '1.35rem', color: 'var(--accent)', marginBottom: '1rem', fontWeight: 700 }}>
-                Como a Dra. Cibele realiza a remoção em consultório
-              </h3>
-              <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)', lineHeight: 1.6, marginBottom: '1rem' }}>
-                <strong>1. Otoscopia Diagnóstica:</strong> Avaliação visual de toda a anatomia do canal e verificação da integridade do tímpano.
-              </p>
-              <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)', lineHeight: 1.6, marginBottom: '1rem' }}>
-                <strong>2. Lavagem com Água Morna:</strong> Irrigação suave com água na temperatura exata do corpo (37°C), evitando tonturas.
-              </p>
-              <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)', lineHeight: 1.6, marginBottom: '1.25rem' }}>
-                <strong>3. Inspeção Final e Alívio:</strong> Reavaliação imediata para confirmar que o canal está totalmente livre e limpo.
-              </p>
-              <a 
+            <div className="flex flex-wrap gap-4 justify-center">
+              <a
                 href={waBookingUrl}
-                target="_blank" 
-                rel="noopener noreferrer" 
-                className="btn-gold" 
-                style={{ width: '100%', justifyContent: 'center', padding: '0.75rem', fontSize: '0.95rem' }}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-gold"
+                onClick={() => {
+                  trackWhatsAppClick({
+                    location: 'lavagem_hero_btn',
+                    service: 'Lavagem Otológica',
+                    label: 'Agendar Avaliação Hero',
+                    url: waBookingUrl,
+                  });
+                  trackProcedureInteraction({ procedureName: 'Lavagem de Ouvido', source: 'lavagem_page_hero' });
+                }}
               >
-                Agendar Lavagem em Rio Branco
+                <span>Agendar Avaliação no WhatsApp</span>
+              </a>
+              <a href="#preparo" className="btn-outline-gold">
+                <span>Como Funciona o Preparo</span>
               </a>
             </div>
           </div>
+            </div>
+          </section>
 
-        </div>
-      </section>
-
-      {/* Preparo Prévio com Ceruminolítico */}
-      <section id="preparo" className="section-wrap" style={{ maxWidth: '900px', margin: '0 auto', padding: '4rem 1.5rem' }}>
-        <div style={{ background: '#F4F6F4', border: '1px solid var(--border)', borderRadius: '20px', padding: '2.5rem 2rem' }}>
-          <span className="section-kicker" style={{ color: 'var(--accent-gold-dark)' }}>Passo Crucial para o Sucesso</span>
-          <h2 className="section-title" style={{ fontSize: '1.75rem', marginBottom: '1rem' }}>
-            O Preparo Prévio em Casa
-          </h2>
-          <p style={{ fontSize: '0.95rem', color: 'var(--text-muted)', lineHeight: 1.7, marginBottom: '1.5rem' }}>
-            Para que a lavagem de ouvido seja <strong>completamente rápida, suave e sem incômodo</strong>, a rolha de cerúmen precisa ser previamente hidratada e amolecida.
-          </p>
-          
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '1.25rem', marginBottom: '1.5rem' }}>
-            <div style={{ background: '#FFF', padding: '1.25rem', borderRadius: '12px', border: '1px solid var(--border)' }}>
-              <div style={{ fontWeight: 700, color: 'var(--accent)', marginBottom: '0.25rem' }}>1. Contato Inicial no WhatsApp</div>
-              <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
-                Ao agendar, informe seus sintomas para receber a orientação prévia adequada.
+          {/* Sintomas */}
+          <span id="procedimento" className="sticky-anchor" aria-hidden="true" />
+          <section data-sticky-layer className="sticky-layer overlap-sheet overlap-sheet--surface">
+            <div className="sticky-layer-inner">
+              <div className="section-wrap">
+            <div className="section-head">
+              <span className="section-kicker">Quando procurar avaliação médica?</span>
+              <h2 className="section-title">Sintomas comuns de acúmulo de cerúmen</h2>
+              <p className="section-desc">
+                O cerúmen tem papel protetor no conduto auditivo, mas seu acúmulo excessivo pode formar uma rolha e gerar
+                queixas como:
               </p>
             </div>
 
-            <div style={{ background: '#FFF', padding: '1.25rem', borderRadius: '12px', border: '1px solid var(--border)' }}>
-              <div style={{ fontWeight: 700, color: 'var(--accent)', marginBottom: '0.25rem' }}>2. Aplicação de Gotas Ceruminolíticas</div>
-              <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
-                Pingar as gotas recomendadas por 3 a 5 dias antes da data marcada para amolecer o cerúmen.
-              </p>
-            </div>
-
-            <div style={{ background: '#FFF', padding: '1.25rem', borderRadius: '12px', border: '1px solid var(--border)' }}>
-              <div style={{ fontWeight: 700, color: 'var(--accent)', marginBottom: '0.25rem' }}>3. Procedimento Rápido no Bosque</div>
-              <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
-                No consultório, a lavagem ocorre de forma fluida, sem dor e com resultado imediato.
-              </p>
-            </div>
-          </div>
-
-          <div style={{ textAlign: 'center' }}>
-            <a 
-              href={waBookingUrl}
-              target="_blank" 
-              rel="noopener noreferrer" 
-              className="btn-gold" 
-              style={{ display: 'inline-flex', padding: '0.8rem 1.75rem' }}
-              onClick={() => {
-                trackWhatsAppClick({ location: 'lavagem_preparo_btn', service: 'Lavagem Otológica', label: 'Tirar Dúvidas Preparo' });
-                trackProcedureInteraction({ procedureName: 'Lavagem de Ouvido', source: 'lavagem_preparo_section' });
-              }}
-            >
-              Tirar Dúvidas sobre o Preparo no WhatsApp
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* Localização em Rio Branco */}
-      <section id="localizacao" style={{ background: '#FFFFFF', padding: '3.5rem 1.5rem', borderTop: '1px solid var(--border)' }}>
-        <div style={{ maxWidth: '900px', margin: '0 auto', textAlign: 'center' }}>
-          <span className="section-kicker">Atendimento Presencial no Acre</span>
-          <h2 className="section-title" style={{ marginBottom: '1rem' }}>
-            Consultório Médico no Bairro Bosque — Rio Branco / AC
-          </h2>
-          <p style={{ fontSize: '1rem', color: 'var(--text-muted)', marginBottom: '1.5rem' }}>
-            Localizado com fácil acesso, estacionamento e ambiente acolhedor.
-          </p>
-
-          <div style={{ background: '#F8F9FA', border: '1px solid var(--border)', borderRadius: '16px', padding: '1.75rem', display: 'inline-block', maxWidth: '600px', width: '100%', marginBottom: '1.5rem' }}>
-            <p style={{ fontSize: '1.15rem', fontWeight: 700, color: 'var(--accent)', marginBottom: '0.2rem' }}>
-              Clínica Própria
-            </p>
-            <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '0.65rem' }}>
-              BOSQUE MEDICAL CENTER — ANEXO AO BOSQUE OPEN MALL
-            </p>
-            <p style={{ fontSize: '0.95rem', color: '#2D3E38', lineHeight: 1.6, marginBottom: '0.75rem' }}>
-              📍 <strong>Av. Getúlio Vargas, 1215 — Bairro Bosque</strong><br />
-              Rio Branco - AC • CEP: 69900-466.
-            </p>
-            <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '1.25rem' }}>
-              Dra. Cibele Cristina — CRM-AC 1810 | RQE 1078
-            </p>
-            <a 
-              href={DOCTOR_INFO.googleMapsUrl} 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              className="btn-outline"
-              style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}
-            >
-              <span>Abrir Rota no Google Maps ↗</span>
-            </a>
-          </div>
-
-        </div>
-      </section>
-
-      {/* FAQ Específico */}
-      <section id="faq" className="section-wrap" style={{ maxWidth: '850px', margin: '0 auto', padding: '3.5rem 1.5rem' }}>
-        <div className="section-head" style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
-          <span className="section-kicker">Tire suas dúvidas</span>
-          <h2 className="section-title">Perguntas Frequentes sobre Lavagem Otológica</h2>
-        </div>
-
-        <div className="faq-list">
-          {faqs.map((f, idx) => {
-            const isOpen = openFaq === idx;
-            return (
-              <div key={idx} className={`faq-item ${isOpen ? 'active' : ''}`}>
-                <button 
-                  type="button" 
-                  className="faq-question" 
-                  onClick={() => setOpenFaq(isOpen ? null : idx)}
-                  aria-expanded={isOpen}
-                >
-                  <span>{f.q}</span>
-                  <span className="faq-icon" aria-hidden="true">{isOpen ? '−' : '+'}</span>
-                </button>
-                {isOpen && (
-                  <div className="faq-answer">
-                    <p>{f.a}</p>
-                  </div>
-                )}
+            <div className="grid-12">
+              <div className="col-span-3">
+                <article className="pillar-card">
+                  <div className="pillar-index">01</div>
+                  <h3>Sensação de Ouvido Tampado</h3>
+                  <p>Percepção de pressão interna ou sensação de estar com o canal auditivo bloqueado.</p>
+                </article>
               </div>
-            );
-          })}
-        </div>
-      </section>
+              <div className="col-span-3">
+                <article className="pillar-card">
+                  <div className="pillar-index">02</div>
+                  <h3>Entupimento Pós-Banho</h3>
+                  <p>Após banho de rio, piscina ou chuveiro, a água pode expandir o cerúmen já acumulado.</p>
+                </article>
+              </div>
+              <div className="col-span-3">
+                <article className="pillar-card">
+                  <div className="pillar-index">03</div>
+                  <h3>Som Abafado</h3>
+                  <p>Dificuldade para escutar conversas com nitidez ou sensação de eco da própria voz.</p>
+                </article>
+              </div>
+              <div className="col-span-3">
+                <article className="pillar-card">
+                  <div className="pillar-index">04</div>
+                  <h3>Zumbido Leve ou Coceira</h3>
+                  <p>Ruído suave persistente ou incômodo local provocado pelo contato da cera seca.</p>
+                </article>
+              </div>
+            </div>
+          </div>
+            </div>
+          </section>
 
-      {/* CTA Final */}
-      <section style={{ background: 'var(--accent)', color: '#FFFFFF', padding: '4rem 1.5rem', textAlign: 'center' }}>
-        <div style={{ maxWidth: '750px', margin: '0 auto' }}>
-          <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: '2.25rem', color: '#FFFFFF', marginBottom: '1rem' }}>
-            Recupere o Conforto e a Clareza da sua Audição
-          </h2>
-          <p style={{ fontSize: '1.05rem', color: '#DCE7E5', lineHeight: 1.7, marginBottom: '2rem' }}>
-            Agende sua avaliação médica para remoção de cerúmen com a Dra. Cibele Cristina no Bairro Bosque em Rio Branco.
-          </p>
-          <a 
-            href={waBookingUrl}
-            target="_blank" 
-            rel="noopener noreferrer" 
-            className="btn-gold" 
-            style={{ padding: '1rem 2.25rem', fontSize: '1.1rem', boxShadow: '0 6px 20px rgba(0,0,0,0.3)' }}
-            onClick={() => {
-              trackWhatsAppClick({ location: 'lavagem_bottom_cta', service: 'Lavagem Otológica', label: 'Falar com Dra Cibele Lavagem' });
-              trackProcedureInteraction({ procedureName: 'Lavagem de Ouvido', source: 'lavagem_bottom_section' });
-            }}
-          >
-            Falar com a Dra. Cibele no WhatsApp
-          </a>
-        </div>
-      </section>
+          {/* Orientação sobre Cotonetes e Etapas do Procedimento */}
+          <section data-sticky-layer className="sticky-layer overlap-sheet overlap-sheet--subtle">
+            <div className="sticky-layer-inner">
+              <div className="section-wrap">
+            <div className="grid-12 items-center">
+              <div className="col-span-6">
+                <span className="section-kicker">Segurança Auditiva</span>
+                <h2 className="section-title">Por que evitar hastes flexíveis (cotonetes)?</h2>
+                <p className="text-[#505842] leading-relaxed mb-4">
+                  Ao introduzir hastes flexíveis ou objetos no canal auditivo, parte da cera costuma ser empurrada para o
+                  fundo do conduto, compactando-se próximo à membrana timpânica.
+                </p>
+                <ul className="list-disc pl-5 space-y-2 text-[#222818] text-sm">
+                  <li>Risco de lesão da pele sensível do conduto auditivo e dor local.</li>
+                  <li>Possibilidade de perfuração da membrana timpânica.</li>
+                  <li>Maior predisposição a inflamações e infecções (otite externa).</li>
+                </ul>
+              </div>
 
-      {/* Rodapé Técnico & Ético */}
-      <footer className="site-footer">
+              <div className="col-span-6">
+                <div className="bg-white border border-[#C2A25D] rounded-2xl p-6 sm:p-8 shadow-sm">
+                  <span className="section-kicker">Abordagem Clínica na Clínica ELO</span>
+                  <h3 className="font-serif text-xl font-bold text-[#333D22] mb-4">
+                    Etapas da avaliação e remoção em consultório
+                  </h3>
+                  <p className="text-sm text-[#505842] mb-3 leading-relaxed">
+                    <strong className="text-[#333D22]">1. Otoscopia Diagnóstica:</strong> avaliação visual do canal
+                    auditivo e da integridade da membrana timpânica pela {DOCTOR_INFO.name}.
+                  </p>
+                  <p className="text-sm text-[#505842] mb-3 leading-relaxed">
+                    <strong className="text-[#333D22]">2. Irrigação Cuidadosa com Água Morna:</strong> quando indicada,
+                    higienização suave com água à temperatura corporal para conforto e segurança.
+                  </p>
+                  <p className="text-sm text-[#505842] mb-5 leading-relaxed">
+                    <strong className="text-[#333D22]">3. Reavaliação Otoscópica Final:</strong> inspeção ao término do
+                    procedimento e orientações de cuidado domiciliar.
+                  </p>
+                  <a href={waBookingUrl} target="_blank" rel="noopener noreferrer" className="btn-gold w-full">
+                    <span>Agendar Avaliação na Clínica ELO</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+            </div>
+          </section>
+
+          {/* Preparo Prévio */}
+          <span id="preparo" className="sticky-anchor" aria-hidden="true" />
+          <section data-sticky-layer className="sticky-layer overlap-sheet overlap-sheet--paper">
+            <div className="sticky-layer-inner">
+              <div className="section-wrap">
+            <div className="section-head">
+              <span className="section-kicker">Orientação Pré-Procedimento</span>
+              <h2 className="section-title">Como funciona o preparo prévio em casa</h2>
+              <p className="section-desc">
+                Quando a rolha de cerúmen está ressecada, o preparo prévio com gotas ceruminolíticas ajuda a hidratar e
+                amolecer a cera antes da consulta.
+              </p>
+            </div>
+
+            <div className="grid-12">
+              <div className="col-span-4">
+                <div className="pillar-card">
+                  <div className="pillar-index">01</div>
+                  <h3>Contato pelo WhatsApp</h3>
+                  <p>Informe seus sintomas ao agendar pelo {DOCTOR_INFO.phone} para receber as orientações iniciais.</p>
+                </div>
+              </div>
+              <div className="col-span-4">
+                <div className="pillar-card">
+                  <div className="pillar-index">02</div>
+                  <h3>Preparo com Gotas</h3>
+                  <p>Quando recomendado, utilize as gotas ceruminolíticas nos dias que antecedem o atendimento.</p>
+                </div>
+              </div>
+              <div className="col-span-4">
+                <div className="pillar-card">
+                  <div className="pillar-index">03</div>
+                  <h3>Atendimento no Conjunto Tangará</h3>
+                  <p>Compareça no horário agendado na Clínica ELO para avaliação otoscópica e conduta adequada.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+            </div>
+          </section>
+
+          {/* Localização */}
+          <span id="localizacao" className="sticky-anchor" aria-hidden="true" />
+          <section data-sticky-layer className="sticky-layer overlap-sheet overlap-sheet--editorial">
+            <div className="sticky-layer-inner">
+              <div className="section-wrap text-center">
+            <span className="section-kicker">Localização em Rio Branco - AC</span>
+            <h2 className="section-title">Atendimento Presencial na Clínica ELO</h2>
+            <div className="max-w-xl mx-auto mt-6 bg-[#FAF7F0] border border-[#E5DEC9] rounded-2xl p-6 sm:p-8">
+              <img
+                src={DOCTOR_INFO.logoImage}
+                alt="Logotipo Clínica ELO — Medicina de Família e Comunidade"
+                width={96}
+                height={96}
+                loading="lazy"
+                className="w-24 h-24 mx-auto mb-4 rounded-full"
+              />
+              <p className="font-serif text-lg font-bold text-[#333D22] mb-1">{DOCTOR_INFO.clinicFullName}</p>
+              <p className="text-sm text-[#505842] mb-3">
+                {DOCTOR_INFO.fullName} — {DOCTOR_INFO.crm} | {DOCTOR_INFO.rqe}
+              </p>
+              <p className="text-base text-[#222818] font-semibold mb-2">
+                {DOCTOR_INFO.address}
+              </p>
+              <p className="text-sm text-[#505842] mb-6">
+                WhatsApp: <strong className="text-[#333D22]">{DOCTOR_INFO.phone}</strong> · {DOCTOR_INFO.schedulingNote}
+              </p>
+              <div className="flex flex-wrap gap-3 justify-center">
+                <a href={waBookingUrl} target="_blank" rel="noopener noreferrer" className="btn-gold">
+                  Agendar no WhatsApp
+                </a>
+                <a
+                  href={DOCTOR_INFO.googleMapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-outline-gold"
+                >
+                  Abrir Rota no Google Maps ↗
+                </a>
+              </div>
+            </div>
+          </div>
+            </div>
+          </section>
+
+          {/* FAQ */}
+          <span id="faq" className="sticky-anchor" aria-hidden="true" />
+          <section data-sticky-layer className="sticky-layer overlap-sheet overlap-sheet--deep">
+            <div className="sticky-layer-inner">
+              <div className="section-wrap">
+            <div className="section-head">
+              <span className="section-kicker">Dúvidas Frequentes</span>
+              <h2 className="section-title">Perguntas sobre Lavagem Otológica</h2>
+            </div>
+
+            <div className="faq-list">
+              {faqs.map((f, idx) => {
+                const isOpen = openFaq === idx;
+                return (
+                  <div key={idx} className={`faq-item ${isOpen ? 'active' : ''}`}>
+                    <button
+                      type="button"
+                      className="faq-question"
+                      onClick={() => setOpenFaq(isOpen ? null : idx)}
+                      aria-expanded={isOpen}
+                    >
+                      <span>{f.q}</span>
+                      <span className="faq-icon" aria-hidden="true">+</span>
+                    </button>
+                    <div className="faq-answer">
+                      <p>{f.a}</p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+            </div>
+          </section>
+        </main>
+
+        <footer className="site-footer overlap-footer-layer">
         <div className="footer-inner">
           <div className="footer-col">
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '1rem' }}>
-              <img 
-                src="/logo.png" 
-                alt="Logo Dra. Cibele Cristina" 
-                style={{ width: '40px', height: '40px', borderRadius: '10px', objectFit: 'contain', backgroundColor: '#FAF8F5', padding: '2px', border: '1px solid rgba(197, 160, 89, 0.4)' }}
+            <div className="flex items-center gap-3 mb-3">
+              <img
+                src={DOCTOR_INFO.logoImage}
+                alt="Logotipo Clínica ELO"
+                width={48}
+                height={48}
+                loading="lazy"
+                className="w-12 h-12 rounded-full bg-[#FCFBF6] p-0.5"
               />
-              <span style={{ fontFamily: 'var(--font-serif)', fontSize: '1.15rem', color: '#FFFFFF', fontWeight: 700 }}>
-                BOSQUE MEDICAL CENTER
-              </span>
+              <span className="font-serif text-base text-[#FAF7F0] font-bold">{DOCTOR_INFO.clinicName}</span>
             </div>
             <p>
-              <strong>{DOCTOR_INFO.name} — Médica de Família e Comunidade</strong><br />
+              <strong className="text-[#FAF7F0]">{DOCTOR_INFO.fullName}</strong>
+              <br />
               {DOCTOR_INFO.crm} | {DOCTOR_INFO.rqe}
             </p>
-            <p style={{ fontSize: '0.825rem', color: '#95ACA2', lineHeight: 1.5 }}>
-              <strong>Consultório Médico de Família e Comunidade</strong><br />
-              Dra. Cibele Cristina Cunha Brígido<br />
-              CRM-AC 1810 | RQE 1078
-            </p>
-            <p style={{ fontSize: '0.8rem', color: '#849E93', marginTop: '0.75rem' }}>
-              Tratamento de dados em conformidade com a LGPD e sigilo ético profissional.
-            </p>
+            <p className="text-xs text-[#C2BA9F]">{DOCTOR_INFO.schedulingNote}</p>
           </div>
 
           <div className="footer-col">
-            <h5>Navegação</h5>
-            <Link to="/">Página Inicial do Site</Link>
+            <p className="footer-col-heading">Navegação</p>
+            <Link to="/">Página Inicial da Clínica ELO</Link>
             <Link to="/#servicos">Todos os Serviços</Link>
-            <Link to="/#conteudos-saude">Blog de Saúde</Link>
+            <Link to="/#conteudos-saude">Conteúdos de Saúde</Link>
             <Link to="/privacidade">Política de Privacidade (LGPD)</Link>
           </div>
 
           <div className="footer-col">
-            <h5>Localização & Contato</h5>
+            <p className="footer-col-heading">Localização & Contato</p>
             <p>
-              <strong style={{ color: '#FFFFFF', display: 'block', marginBottom: '0.25rem', fontSize: '0.95rem' }}>
-                Bosque Medical Center
-              </strong>
-              <a 
-                href={DOCTOR_INFO.googleMapsUrl} 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                style={{ display: 'inline', color: '#FFFFFF', textDecoration: 'underline', textUnderlineOffset: '3px' }} 
-                title="Abrir no Google Maps"
+              <a
+                href={DOCTOR_INFO.googleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline text-[#FAF7F0]"
               >
-                Av. Getúlio Vargas, 1215<br />
-                Bairro Bosque — Rio Branco/AC<br />
-                CEP: 69900-466 ↗
+                Rua Maria da Conceição, nº 66
+                <br />
+                Conjunto Tangará — Rio Branco, Acre ↗
               </a>
             </p>
             <p>
-              <a 
-                href={waBookingUrl}
-                target="_blank" 
-                rel="noopener noreferrer" 
-                style={{ color: 'var(--accent-gold)', fontWeight: 600 }}
-                onClick={() => {
-                  trackWhatsAppClick({ location: 'lavagem_footer_phone', service: 'Lavagem Otológica', label: 'WhatsApp Rodapé Lavagem' });
-                  trackProcedureInteraction({ procedureName: 'Lavagem de Ouvido', source: 'lavagem_footer' });
-                }}
-              >
+              <a href={waBookingUrl} target="_blank" rel="noopener noreferrer" className="text-[#EFE5CE] font-semibold">
                 WhatsApp: {DOCTOR_INFO.phone}
               </a>
             </p>
@@ -447,10 +470,13 @@ export function LavagemOuvidoPage() {
         </div>
 
         <div className="footer-bottom">
-          <p>&copy; {new Date().getFullYear()} Dra. Cibele Cristina (CRM-AC 1810 | RQE 1078). Procedimento ambulatorial realizado com embasamento científico e observância às normas do CFM.</p>
+          <p>
+            &copy; {new Date().getFullYear()} {DOCTOR_INFO.clinicFullName} — {DOCTOR_INFO.fullName} ({DOCTOR_INFO.crm} |{' '}
+            {DOCTOR_INFO.rqe}). Informações em conformidade com o CFM e a LGPD.
+          </p>
         </div>
       </footer>
-
+      </div>
     </div>
   );
 }

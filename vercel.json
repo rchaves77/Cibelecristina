@@ -1,6 +1,18 @@
 {
   "buildCommand": "vite build",
   "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/lavagem-de-ouvido-rio-branco.html",
+      "destination": "/lavagem-de-ouvido-rio-branco",
+      "permanent": true
+    },
+    {
+      "source": "/privacidade.html",
+      "destination": "/privacidade",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/(.*)",

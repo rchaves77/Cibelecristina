@@ -1,179 +1,191 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
-import { DOCTOR_INFO } from '../data/medicinarteData';
+import { DOCTOR_INFO, buildClinicWhatsAppUrl } from '../data/medicinarteData';
+import { usePageSeo } from '../hooks/usePageSeo';
 
 export function PrivacidadePage() {
-  useEffect(() => {
-    document.title = "Política de Privacidade (LGPD) | Dra. Cibele Cristina";
-    window.scrollTo(0, 0);
+  usePageSeo({
+    title: 'Política de Privacidade (LGPD) | Clínica ELO',
+    description:
+      'Política de Privacidade e Proteção de Dados da Clínica ELO — Dra. Cibele Cristina (CRM-AC 1810 | RQE 1078) em conformidade com a LGPD e o CFM.',
+    canonicalPath: '/privacidade',
+    robots: 'index, follow',
+    ogType: 'website',
+  });
 
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) {
-      metaDesc.setAttribute('content', 'Política de Privacidade e Proteção de Dados da Dra. Cibele Cristina. Diretrizes de conformidade com a LGPD e Código de Ética Médica do CFM.');
-    }
-  }, []);
+  const waUrl = buildClinicWhatsAppUrl(
+    'Olá, Clínica ELO! Gostaria de falar sobre privacidade e proteção de dados (LGPD).'
+  );
 
   return (
-    <div className="landing-page" style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
-      
-      {/* Header */}
+    <div className="min-h-screen flex flex-col bg-[#FAF7F0] text-[#222818]">
       <header className="site-header">
         <div className="header-inner">
-          <Link to="/" className="header-brand" aria-label="Voltar para a página inicial">
-            <img 
-              src="/logo.png" 
-              alt="Logo Dra. Cibele Cristina" 
-              style={{ width: '42px', height: '42px', borderRadius: '12px', objectFit: 'contain', backgroundColor: '#FAF8F5', padding: '3px', border: '1px solid rgba(197, 160, 89, 0.4)' }}
+          <Link to="/" className="header-brand" aria-label="Voltar para a página inicial da Clínica ELO">
+            <img
+              src={DOCTOR_INFO.logoMarkImage}
+              alt="Símbolo oficial da Clínica ELO"
+              width={40}
+              height={40}
+              className="w-10 h-10 rounded-full shrink-0"
             />
-            <div className="brand-text">
-              <span className="brand-name">{DOCTOR_INFO.name}</span>
-              <span className="brand-subtitle">{DOCTOR_INFO.specialty} • {DOCTOR_INFO.crm}</span>
-            </div>
+            <span className="brand-name">{DOCTOR_INFO.clinicName}</span>
           </Link>
 
           <nav className="header-nav" aria-label="Navegação da Política">
-            <Link to="/" className="nav-link">← Voltar ao Início</Link>
+            <Link to="/" className="nav-link">← Início</Link>
             <Link to="/lavagem-de-ouvido-rio-branco" className="nav-link">Lavagem de Ouvido</Link>
             <a href="#contato-dpo" className="nav-link">Canal de Privacidade</a>
           </nav>
+
+          <div className="header-desktop-actions">
+            <a href={waUrl} target="_blank" rel="noopener noreferrer" className="btn-gold text-sm">
+              <span>Falar no WhatsApp</span>
+            </a>
+          </div>
         </div>
       </header>
 
-      {/* Conteúdo Principal da Política */}
-      <main style={{ flex: 1, padding: '3.5rem 1.5rem', background: '#FAF9F6' }}>
-        <article style={{ maxWidth: '820px', margin: '0 auto', background: '#FFFFFF', padding: 'clamp(1.5rem, 5vw, 3.5rem)', borderRadius: '20px', border: '1px solid var(--border)', boxShadow: '0 4px 20px rgba(0,0,0,0.04)' }}>
-          
-          <div style={{ marginBottom: '2rem', borderBottom: '1px solid var(--border)', pb: '1.5rem', paddingBottom: '1.5rem' }}>
-            <span style={{ fontSize: '0.85rem', color: 'var(--accent-gold-dark)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-              Transparência & Conformidade Regulatória
-            </span>
-            <h1 style={{ fontFamily: 'var(--font-serif)', fontSize: 'clamp(1.85rem, 3.5vw, 2.5rem)', color: 'var(--accent)', marginTop: '0.5rem', marginBottom: '0.5rem' }}>
+      <main className="flex-1 py-12 px-4 sm:px-6 bg-[#FAF7F0]">
+        <article className="max-w-3xl mx-auto bg-white p-6 sm:p-12 rounded-2xl border border-[#E5DEC9] shadow-sm">
+          <div className="mb-8 pb-6 border-b border-[#E5DEC9]">
+            <span className="section-kicker">Transparência & Conformidade Regulatória</span>
+            <h1 className="font-serif text-2xl sm:text-4xl font-bold text-[#333D22] mt-2 mb-3">
               Política de Privacidade e Proteção de Dados (LGPD)
             </h1>
-            <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)' }}>
-              Consultório Médico Dra. Cibele Cristina Cunha Brígido<br />
-              CRM-AC 1810 / RQE 1078<br />
-              Última atualização: Outubro de 2026
+            <p className="text-sm text-[#505842]">
+              {DOCTOR_INFO.clinicFullName}
+              <br />
+              Responsável Médica: {DOCTOR_INFO.fullName} — {DOCTOR_INFO.crm} | {DOCTOR_INFO.rqe}
+              <br />
+              Última atualização: Dezembro de 2026
             </p>
           </div>
 
-          <div style={{ color: '#2D3E38', fontSize: '0.975rem', lineHeight: 1.8 }} className="privacy-body">
-            
-            <section style={{ marginBottom: '2rem' }}>
-              <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.35rem', color: 'var(--accent)', marginBottom: '0.75rem' }}>
+          <div className="space-y-8 text-[#222818] text-base leading-relaxed">
+            <section>
+              <h2 className="font-serif text-xl font-bold text-[#333D22] mb-3">
                 1. Compromisso Ético e Enquadramento Legal
               </h2>
-              <p>
-                O consultório da médica especialista em Medicina de Família e Comunidade <strong>Dra. Cibele Cristina Cunha Brígido</strong> tem como pilar fundamental o respeito à dignidade humana, a confidencialidade das informações clínicas e a privacidade dos seus pacientes e usuários.
+              <p className="mb-3">
+                A <strong>{DOCTOR_INFO.clinicFullName}</strong>, sob atendimento da médica especialista em Medicina de
+                Família e Comunidade <strong>{DOCTOR_INFO.fullName}</strong>, tem como pilar fundamental o respeito à
+                dignidade humana, à confidencialidade clínica e à privacidade de seus pacientes.
               </p>
               <p>
-                Esta política foi elaborada em estrita conformidade com a <strong>Lei Geral de Proteção de Dados Pessoais (Lei Federal nº 13.709/2018 — LGPD)</strong>, o Marco Civil da Internet (Lei nº 12.965/2014) e as normas deontológicas emitidas pelo <strong>Conselho Federal de Medicina (CFM)</strong> e pelo Conselho Regional de Medicina do Estado do Acre (CRM-AC).
+                Esta política segue a <strong>Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018 — LGPD)</strong>,
+                o Marco Civil da Internet (Lei nº 12.965/2014) e as normas éticas do{' '}
+                <strong>Conselho Federal de Medicina (CFM)</strong> e do CRM-AC.
               </p>
             </section>
 
-            <section style={{ marginBottom: '2rem' }}>
-              <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.35rem', color: 'var(--accent)', marginBottom: '0.75rem' }}>
+            <section>
+              <h2 className="font-serif text-xl font-bold text-[#333D22] mb-3">
                 2. Dados Coletados e Finalidades do Tratamento
               </h2>
-              <p>
-                Em consonância com o princípio da necessidade e minimização de dados (Art. 6º, III da LGPD), coletamos apenas as informações estritamente indispensáveis para o agendamento e a prestação do cuidado em saúde:
+              <p className="mb-3">
+                Coletamos apenas as informações estritamente necessárias para o agendamento e a prestação do cuidado em
+                saúde:
               </p>
-              <ul style={{ paddingLeft: '1.5rem', margin: '0.75rem 0' }}>
+              <ul className="list-disc pl-6 space-y-2 text-[#505842]">
                 <li>
-                  <strong>Dados Cadastrais de Contato (Formulário e WhatsApp):</strong> Nome completo, número de telefone/WhatsApp e serviço de interesse. Finalidade: identificação inicial, contato receptivo, confirmação de horário de consulta e orientações de preparo pré-atendimento.
+                  <strong className="text-[#222818]">Dados Cadastrais de Contato (Formulário e WhatsApp):</strong> nome
+                  completo, telefone/WhatsApp e serviço de interesse para identificação inicial e agendamento com hora
+                  marcada.
                 </li>
                 <li>
-                  <strong>Dados Pessoais Sensíveis de Saúde (Consulta Médica):</strong> Histórico de saúde, queixas clínicas, exames complementares, diagnósticos e registros de prontuário. Finalidade: tutela da saúde, diagnóstico clínico, acompanhamento longitudinal e cumprimento de obrigação legal de manutenção de prontuário médico (Art. 7º, VIII e Art. 11, II, "f" da LGPD).
+                  <strong className="text-[#222818]">Dados Pessoais Sensíveis de Saúde (Consulta Médica):</strong>{' '}
+                  histórico clínico, queixas, exames, diagnósticos e registros de prontuário para tutela da saúde e
+                  cumprimento de obrigação legal (Art. 7º, VIII e Art. 11, II, &quot;f&quot; da LGPD).
                 </li>
               </ul>
             </section>
 
-            <section style={{ marginBottom: '2rem' }}>
-              <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.35rem', color: 'var(--accent)', marginBottom: '0.75rem' }}>
+            <section>
+              <h2 className="font-serif text-xl font-bold text-[#333D22] mb-3">
                 3. Sigilo Profissional e Segurança da Informação
               </h2>
-              <p>
-                Todos os dados de saúde encontram-se sob a proteção permanente do <strong>segredo médico</strong> (Art. 73 do Código de Ética Médica). Não prometemos "privacidade absoluta", uma vez que nenhum sistema digital é totalmente imune a imprevistos tecnológicos; no entanto, adotamos rigorosas salvaguardas técnicas e administrativas para assegurar a inviolabilidade de seus dados:
+              <p className="mb-3">
+                Todos os dados de saúde são protegidos pelo <strong>sigilo médico</strong> (Art. 73 do Código de Ética
+                Médica). Adotamos medidas técnicas e administrativas de controle de acesso, teleconsultas em conformidade
+                com a Resolução CFM nº 2.314/2022 e emissão de documentos digitais com certificação ICP-Brasil.
               </p>
-              <ul style={{ paddingLeft: '1.5rem', margin: '0.75rem 0' }}>
-                <li>Criptografia e controle restrito de acesso aos sistemas de prontuário eletrônico.</li>
-                <li>Teleconsultas realizadas por meio de plataformas que respeitam a Resolução CFM nº 2.314/2022.</li>
-                <li>Prescrições e atestados médicos digitais emitidos com assinatura eletrônica qualificada ICP-Brasil.</li>
-              </ul>
             </section>
 
-            <section style={{ marginBottom: '2rem' }}>
-              <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.35rem', color: 'var(--accent)', marginBottom: '0.75rem' }}>
+            <section>
+              <h2 className="font-serif text-xl font-bold text-[#333D22] mb-3">
                 4. Não Compartilhamento e Exceções Legais
               </h2>
-              <p>
-                O consultório médico da Dra. Cibele Cristina <strong>jamais vende, aluga ou compartilha dados pessoais com empresas de publicidade ou intermediários comerciais</strong>. O compartilhamento pontual ocorre exclusivamente nas seguintes hipóteses estritas:
+              <p className="mb-3">
+                A {DOCTOR_INFO.clinicName} <strong>não comercializa nem compartilha dados pessoais com fins publicitários</strong>.
+                Eventuais compartilhamentos ocorrem somente mediante apresentação de receita/pedido pelo paciente,
+                notificação sanitária obrigatória ou determinação judicial.
               </p>
-              <ul style={{ paddingLeft: '1.5rem', margin: '0.75rem 0' }}>
-                <li>Com farmácias ou laboratórios, estritamente quando o paciente apresenta a receita digital ou encaminhamento para validar o atendimento.</li>
-                <li>Por dever de notificação compulsória sanitária exigida por lei aos órgãos de vigilância em saúde.</li>
-                <li>Por expressa ordem judicial nos termos previstos na legislação brasileira.</li>
-              </ul>
             </section>
 
-            <section style={{ marginBottom: '2rem' }}>
-              <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.35rem', color: 'var(--accent)', marginBottom: '0.75rem' }}>
+            <section>
+              <h2 className="font-serif text-xl font-bold text-[#333D22] mb-3">
                 5. Guarda e Temporalidade do Prontuário Médico
               </h2>
               <p>
-                Em observância ao Art. 6º da Lei Federal nº 13.787/2018 e à Resolução CFM nº 1.821/2007, o prontuário do paciente em suporte eletrônico deve ser conservado pelo <strong>prazo mínimo de 20 (vinte) anos</strong> a partir do último registro médico, prevalecendo essa obrigação legal de guarda sobre eventuais solicitações de eliminação precoce.
+                Nos termos da Lei nº 13.787/2018 e da Resolução CFM nº 1.821/2007, o prontuário eletrônico deve ser
+                conservado pelo <strong>prazo mínimo de 20 (vinte) anos</strong> a partir do último registro.
               </p>
             </section>
 
-            <section style={{ marginBottom: '2rem' }}>
-              <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.35rem', color: 'var(--accent)', marginBottom: '0.75rem' }}>
+            <section>
+              <h2 className="font-serif text-xl font-bold text-[#333D22] mb-3">
                 6. Seus Direitos como Titular de Dados
               </h2>
-              <p>
-                De acordo com o Art. 18 da LGPD, você possui o direito de solicitar a qualquer momento:
-              </p>
-              <ul style={{ paddingLeft: '1.5rem', margin: '0.75rem 0' }}>
-                <li>Confirmação da existência de tratamento dos seus dados.</li>
-                <li>Acesso aos seus dados e cópia do seu prontuário médico.</li>
-                <li>Correção de dados incompletos, inexatos ou desatualizados.</li>
-                <li>Informações sobre eventuais compartilhamentos realizados para fins assistenciais.</li>
+              <p className="mb-2">Conforme o Art. 18 da LGPD, você pode solicitar:</p>
+              <ul className="list-disc pl-6 space-y-1 text-[#505842]">
+                <li>Confirmação da existência de tratamento dos seus dados;</li>
+                <li>Acesso aos seus dados e cópia do seu prontuário médico;</li>
+                <li>Correção de dados cadastrais incompletos ou desatualizados;</li>
+                <li>Esclarecimentos sobre o tratamento realizado para fins assistenciais.</li>
               </ul>
             </section>
 
-            <section id="contato-dpo" style={{ background: '#F8F9FA', padding: '1.5rem', borderRadius: '12px', border: '1px solid var(--border)' }}>
-              <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.25rem', color: 'var(--accent)', marginBottom: '0.5rem' }}>
-                7. Canal de Contato com o Consultório
+            <section id="contato-dpo" className="bg-[#F3EEE2] p-6 rounded-xl border border-[#E5DEC9]">
+              <h2 className="font-serif text-lg font-bold text-[#333D22] mb-2">
+                7. Canal de Contato — Clínica ELO
               </h2>
-              <p style={{ fontSize: '0.925rem', marginBottom: '0.75rem' }}>
-                Para exercer seus direitos de titular ou esclarecer qualquer dúvida sobre o tratamento de suas informações, você pode entrar em contato diretamente conosco:
+              <p className="text-sm text-[#505842] mb-3">
+                Para exercer seus direitos de titular ou esclarecer dúvidas sobre privacidade:
               </p>
-              <p style={{ fontSize: '0.9rem', lineHeight: 1.6 }}>
-                <strong style={{ fontSize: '1.05rem', color: 'var(--accent)' }}>Bosque Medical Center — Anexo ao Bosque Open Mall</strong><br />
-                <strong>Dra. Cibele Cristina — Médica de Família e Comunidade</strong><br />
-                📍 Av. Getúlio Vargas, 1215 — Bairro Bosque, Rio Branco/AC • CEP: 69900-466<br />
-                📱 WhatsApp: <strong>{DOCTOR_INFO.phone}</strong><br />
-                CRM-AC 1810 / RQE 1078
+              <p className="text-sm text-[#222818] leading-relaxed">
+                <strong className="text-[#333D22]">{DOCTOR_INFO.clinicFullName}</strong>
+                <br />
+                {DOCTOR_INFO.fullName} — {DOCTOR_INFO.crm} | {DOCTOR_INFO.rqe}
+                <br />
+                {DOCTOR_INFO.address}
+                <br />
+                WhatsApp:{' '}
+                <a href={waUrl} target="_blank" rel="noopener noreferrer" className="font-bold text-[#7A5B1F] underline">
+                  {DOCTOR_INFO.phone}
+                </a>
+                <br />
+                {DOCTOR_INFO.schedulingNote}
               </p>
             </section>
-
           </div>
 
-          <div style={{ marginTop: '2.5rem', textAlign: 'center' }}>
-            <Link to="/" className="btn-gold" style={{ display: 'inline-flex', padding: '0.8rem 1.75rem' }}>
+          <div className="mt-10 text-center">
+            <Link to="/" className="btn-gold">
               ← Voltar à Página Inicial
             </Link>
           </div>
-
         </article>
       </main>
 
-      {/* Footer */}
       <footer className="site-footer">
         <div className="footer-bottom">
-          <p>&copy; {new Date().getFullYear()} Dra. Cibele Cristina (CRM-AC 1810 | RQE 1078). Tratamento ético de dados em conformidade com a LGPD e o Código de Ética Médica.</p>
+          <p>
+            &copy; {new Date().getFullYear()} {DOCTOR_INFO.clinicFullName} — {DOCTOR_INFO.fullName} ({DOCTOR_INFO.crm} |{' '}
+            {DOCTOR_INFO.rqe}). Tratamento ético de dados em conformidade com a LGPD e o CFM.
+          </p>
         </div>
       </footer>
-
     </div>
   );
 }

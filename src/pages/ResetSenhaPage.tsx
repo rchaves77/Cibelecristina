@@ -16,6 +16,7 @@ import {
 import { clinicalDb } from '../services/clinicalDatabase';
 import { DOCTOR_INFO } from '../data/medicinarteData';
 import { supabase, syncCredentialsToSupabase } from '../services/supabaseClient';
+import { usePageSeo } from '../hooks/usePageSeo';
 
 export const ResetSenhaPage: React.FC = () => {
   const [searchParams] = useSearchParams();
@@ -31,8 +32,14 @@ export const ResetSenhaPage: React.FC = () => {
   const [perfilNome, setPerfilNome] = useState('');
   const [targetPerfil, setTargetPerfil] = useState<any>(null);
 
+  usePageSeo({
+    title: 'Redefinir Senha | Clínica ELO',
+    description: 'Redefinição de credenciais do sistema clínico da Clínica ELO.',
+    canonicalPath: '/reset-senha',
+    robots: 'noindex, nofollow',
+  });
+
   useEffect(() => {
-    document.title = "Redefinir Senha | Dra. Cibele Cristina";
     window.scrollTo(0, 0);
 
     const carregarPerfil = async () => {

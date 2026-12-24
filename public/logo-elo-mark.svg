@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="elo-mark-title">
+  <title id="elo-mark-title">Símbolo Clínica Elo</title>
+  <defs>
+    <radialGradient id="markBg" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#FCFBF6" />
+      <stop offset="100%" stop-color="#F2EEE0" />
+    </radialGradient>
+    <linearGradient id="markRim" x1="10%" y1="10%" x2="90%" y2="90%">
+      <stop offset="0%" stop-color="#D7BC7A" />
+      <stop offset="45%" stop-color="#9A7634" />
+      <stop offset="75%" stop-color="#E4CB8E" />
+      <stop offset="100%" stop-color="#8A6427" />
+    </linearGradient>
+    <linearGradient id="markOlive" x1="15%" y1="15%" x2="85%" y2="85%">
+      <stop offset="0%" stop-color="#4A5633" />
+      <stop offset="50%" stop-color="#283520" />
+      <stop offset="100%" stop-color="#58653F" />
+    </linearGradient>
+    <linearGradient id="markGold" x1="15%" y1="15%" x2="85%" y2="85%">
+      <stop offset="0%" stop-color="#DFBE74" />
+      <stop offset="50%" stop-color="#A67E38" />
+      <stop offset="100%" stop-color="#8B6426" />
+    </linearGradient>
+    <linearGradient id="markLeaf" x1="20%" y1="10%" x2="80%" y2="90%">
+      <stop offset="0%" stop-color="#ECEAD9" />
+      <stop offset="100%" stop-color="#CDD0B5" />
+    </linearGradient>
+  </defs>
+
+  <circle cx="60" cy="60" r="56" fill="url(#markBg)" stroke="url(#markRim)" stroke-width="3" />
+
+  <!-- Interseção central -->
+  <path d="M60 40 C70 49, 70 71, 60 80 C50 71, 50 49, 60 40 Z" fill="url(#markLeaf)" />
+
+  <!-- Anel Esquerdo Verde-Oliva -->
+  <circle cx="46" cy="60" r="24" fill="none" stroke="url(#markOlive)" stroke-width="5.2" />
+
+  <!-- Recorte de entrelaçamento -->
+  <path d="M58 39 C65 44, 69 51, 70 59" fill="none" stroke="#FAF8F1" stroke-width="7.5" stroke-linecap="round" />
+
+  <!-- Anel Direito Dourado -->
+  <circle cx="74" cy="60" r="24" fill="none" stroke="url(#markGold)" stroke-width="5.2" />
+
+  <!-- Sobreposição superior do elo verde -->
+  <path d="M54 37.5 C61 40, 66.5 46, 69 53" fill="none" stroke="url(#markOlive)" stroke-width="5.2" stroke-linecap="round" />
+</svg>

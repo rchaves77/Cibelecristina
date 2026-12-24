@@ -6,7 +6,6 @@ export interface ArticleData {
   category: string;
   badgeOverlay: string;
   title: string;
-  image: string;
   alt: string;
   summary: string;
   readTime: string;
@@ -19,13 +18,10 @@ export interface ArticleData {
 
 export interface FeaturedHighlight {
   id: string;
+  indexLabel: string;
   badge: string;
-  badgeClass: 'badge-checkup' | 'badge-procedure' | 'badge-family';
-  badgeOverlay: string;
   title: string;
   desc: string;
-  image: string;
-  alt: string;
   category: string;
   modalTitle: string;
   serviceKey: string;
@@ -39,6 +35,7 @@ export interface FeaturedHighlight {
 
 export interface ServiceItem {
   id: string;
+  indexLabel: string;
   tag: string;
   title: string;
   desc: string;
@@ -48,9 +45,16 @@ export interface ServiceItem {
 
 export interface PillarItem {
   id: string;
+  indexLabel: string;
   title: string;
   desc: string;
-  iconType: 'heart' | 'target' | 'users' | 'file';
+}
+
+export interface TimelineMilestone {
+  id: string;
+  period: string;
+  place: string;
+  summary: string;
 }
 
 export interface FAQItemData {
@@ -59,96 +63,157 @@ export interface FAQItemData {
   answer: string;
 }
 
+const CLINIC_WHATSAPP_NUMBER = '5568992089559';
+
+export function buildClinicWhatsAppUrl(message: string): string {
+  return `https://wa.me/${CLINIC_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}
+
 export const DOCTOR_INFO = {
-  name: 'Drª. Cibele Cristina',
-  prefix: 'Drª',
-  fullName: 'Drª. Cibele Cristina Cunha Brígido',
+  clinicName: 'Clínica ELO',
+  clinicFullName: 'Clínica ELO — Medicina de Família e Comunidade',
+  clinicSlogan: 'O cuidado que cria vínculos.',
+  clinicSubSlogan: 'Cuidando de você, da sua história e de quem você ama.',
+  name: 'Dra. Cibele Cristina',
+  prefix: 'Dra.',
+  fullName: 'Dra. Cibele Cristina Cunha Brígido',
   crm: 'CRM-AC 1810',
   rqe: 'RQE 1078',
   specialty: 'Medicina de Família e Comunidade',
-  clinicName: 'Bosque Medical Center - Anexo ao Bosque Open Mall',
-  clinicLegalName: 'Consultório Dra. Cibele Cristina',
+  clinicLegalName: 'Clínica ELO — Medicina de Família e Comunidade',
   clinicCrmPj: '',
-  technicalDirector: 'Drª. Cibele Cristina — CRM-AC 1810 / RQE 1078',
-  phone: '(68) 98103-4408',
-  whatsappNumber: '5568981034408',
-  address: 'Av. Getúlio Vargas, 1215 – Bosque, Rio Branco / AC, CEP: 69900-466',
-  googleMapsUrl: 'https://maps.google.com/?q=AVENIDA+GETULIO+VARGAS,+1215+-+Bosque,+Rio+Branco+-+AC,+69900-466',
-  logoImage: '/logo-atestado.png',
-  doctorImage: '/cibele.png',
-  doctorImageFallback: '/cibele.png'
+  technicalDirector: 'Dra. Cibele Cristina — CRM-AC 1810 / RQE 1078',
+  phone: '+55 68 99208-9559',
+  phoneShort: '(68) 99208-9559',
+  whatsappNumber: CLINIC_WHATSAPP_NUMBER,
+  address: 'Rua Maria da Conceição, nº 66 – Conjunto Tangará, Rio Branco, Acre',
+  addressShort: 'Rua Maria da Conceição, nº 66 — Conjunto Tangará, Rio Branco/AC',
+  schedulingNote: 'Atendimento com hora marcada.',
+  googleMapsUrl:
+    'https://maps.google.com/?q=Rua+Maria+da+Concei%C3%A7%C3%A3o,+66+-+Conjunto+Tangar%C3%A1,+Rio+Branco+-+AC',
+  logoImage: '/logo-clinica-elo.svg',
+  logoMarkImage: '/logo-elo-mark.svg',
+  doctorImage: '/dra-cibele-cristina-medica-familia-rio-branco.webp',
+  doctorImageFallback: '/dra-cibele-cristina-medica-familia-rio-branco.jpg',
 };
+
+export const DOCTOR_TIMELINE: TimelineMilestone[] = [
+  {
+    id: 't1',
+    period: 'Início da Formação',
+    place: 'Cuba',
+    summary: 'Cursou os dois primeiros anos da faculdade de Medicina, dando início à vocação para o cuidado próximo às pessoas.',
+  },
+  {
+    id: 't2',
+    period: '2008',
+    place: 'Espanha e Portugal',
+    summary: 'Graduou-se médica em Cádiz (Espanha) em 2008 e atuou profissionalmente na Espanha e em Portugal.',
+  },
+  {
+    id: 't3',
+    period: '2012 – 2013',
+    place: 'Retorno ao Brasil e SUS',
+    summary: 'Retornou ao Brasil em 2012, revalidou o diploma e iniciou em 2013 sua trajetória no SUS, construindo vínculos com famílias e comunidades em Rio Branco.',
+  },
+  {
+    id: 't4',
+    period: 'Atualidade',
+    place: 'Clínica ELO · Rio Branco, AC',
+    summary: 'Realidade consolidada em Medicina de Família e Comunidade, unindo o compromisso com o SUS a atendimentos médicos com hora marcada no Conjunto Tangará e visão contínua de crescimento.',
+  },
+];
+
+export const CLINIC_CONVENIOS: string[] = [
+  'Particular (com nota fiscal/recibo para reembolso)',
+  'Despachante Barros',
+  'Sintesac',
+  'Sintest',
+  'PP Saúde',
+  'Santa Juliana',
+  'Medprev',
+  'MedPop',
+  'OAB',
+  'Real',
+];
 
 export const PILLARS: PillarItem[] = [
   {
     id: 'p1',
-    iconType: 'heart',
+    indexLabel: '01',
     title: 'Cuidado Biopsicossocial',
-    desc: 'A saúde vai além do biológico. Analisamos seus hábitos, seu ambiente familiar, seu contexto emocional e profissional para orientar decisões terapêuticas.'
+    desc: 'A saúde vai além do biológico. Consideramos seus hábitos, seu ambiente familiar, sua rotina e seu contexto emocional ao orientar cada decisão clínica.',
   },
   {
     id: 'p2',
-    iconType: 'target',
-    title: 'Prevenção baseada em evidências',
-    desc: 'Solicitação prudente de exames e condutas com base científica sólida, protegendo você de excessos diagnósticos e intervenções desnecessárias.'
+    indexLabel: '02',
+    title: 'Prevenção Baseada em Evidências',
+    desc: 'Solicitação criteriosa de exames e condutas com respaldo científico, evitando excessos diagnósticos e intervenções sem indicação clínica.',
   },
   {
     id: 'p3',
-    iconType: 'users',
-    title: 'Longitudinalidade & Vínculo',
-    desc: 'Um médico que conhece a sua história ao longo dos anos coordena melhor o seu plano de saúde, tornando as decisões mais assertivas e acolhedoras.'
+    indexLabel: '03',
+    title: 'Longitudinalidade e Vínculo',
+    desc: 'O acompanhamento contínuo ao longo do tempo permite conhecer a sua história, ouvir com calma e coordenar seu cuidado com coerência.',
   },
   {
     id: 'p4',
-    iconType: 'file',
+    indexLabel: '04',
     title: 'Plano Individualizado',
-    desc: 'Metas pactuadas em conjunto. Você participa ativamente do planejamento do seu próprio bem-estar, com metas reais e sustentáveis no dia a dia.'
-  }
+    desc: 'Metas pactuadas em conjunto. Você participa ativamente das escolhas do seu cuidado, com orientações claras e sustentáveis no dia a dia.',
+  },
 ];
 
 export const SERVICES: ServiceItem[] = [
   {
     id: 'consulta',
-    tag: 'Presencial • Todas as Idades',
+    indexLabel: '01',
+    tag: 'Presencial · Hora Marcada',
     title: 'Consulta Médica',
-    desc: 'Atendimento presencial cuidadoso, acolhedor e resolutivo para toda a família em Rio Branco. Escuta ativa, exame físico detalhado e plano terapêutico individualizado.'
+    desc: 'Atendimento presencial na Clínica ELO com a Dra. Cibele Cristina para adultos e crianças em Rio Branco. Escuta ativa, exame físico detalhado e plano terapêutico individualizado.',
   },
   {
     id: 'checkup',
+    indexLabel: '02',
     tag: 'Prevenção Baseada em Evidências',
     title: 'Check-up Individualizado',
-    desc: 'Avaliação individualizada do seu estado de saúde, estilo de vida e histórico familiar, com solicitação consciente de exames fundamentados em evidências sólidas.'
+    desc: 'Avaliação individualizada do seu estado de saúde, estilo de vida e histórico familiar, com solicitação criteriosa de exames fundamentados em evidências científicas.',
   },
   {
     id: 'cronicos',
+    indexLabel: '03',
     tag: 'Cuidado Contínuo',
     title: 'Doenças Crônicas',
-    desc: 'Acompanhamento longitudinal e humanizado para hipertensão, diabetes, colesterol e outras condições, pactuando metas possíveis adaptadas à sua rotina real.'
+    desc: 'Acompanhamento longitudinal para hipertensão, diabetes, colesterol e outras condições crônicas, pactuando metas possíveis adaptadas à sua rotina real.',
   },
   {
     id: 'lavagem',
-    tag: '★ Procedimento em Destaque em Rio Branco - AC',
+    indexLabel: '04',
+    tag: 'Procedimento em Consultório · Rio Branco - AC',
     title: 'Lavagem de Ouvido em Rio Branco - AC',
-    desc: 'Avaliação médica do ouvido e, quando indicada, remoção segura do excesso de cerúmen no consultório no Bairro Bosque, com orientações de preparo prévio adequado.',
+    desc: 'Avaliação médica otoscópica e, quando indicada, remoção cuidadosa do excesso de cerúmen no Conjunto Tangará, com orientações de preparo prévio adequado.',
     isFeatured: true,
-    landingUrl: '/lavagem-de-ouvido-rio-branco'
+    landingUrl: '/lavagem-de-ouvido-rio-branco',
   },
   {
     id: 'teleconsulta',
-    tag: 'Online • Todo o Brasil',
+    indexLabel: '05',
+    tag: 'Online · Todo o Brasil',
     title: 'Teleconsulta',
-    desc: 'Atendimento acolhedor e resolutivo por vídeo onde você estiver, com envio imediato de prescrições e pedidos de exames digitais válidos em todo o país.'
+    desc: 'Atendimento médico por vídeo com a Dra. Cibele Cristina em conformidade com as normas do CFM, com emissão de receitas e pedidos de exames digitais válidos em todo o país.',
   },
   {
     id: 'domiciliar',
-    tag: 'No Conforto do Lar em Rio Branco',
+    indexLabel: '06',
+    tag: 'No Conforto do Lar · Rio Branco',
     title: 'Visita Domiciliar',
-    desc: 'Atendimento médico humanizado no seu lar em Rio Branco, especialmente voltado a idosos, pessoas acamadas ou com mobilidade reduzida que precisam de cuidado próximo.'
-  }
+    desc: 'Atendimento médico em domicílio em Rio Branco, voltado especialmente a idosos, pessoas acamadas ou com mobilidade reduzida que necessitam de cuidado próximo.',
+  },
 ];
 
 export interface OfficeProcedureItem {
   id: string;
+  indexLabel: string;
   title: string;
   badge: string;
   summary: string;
@@ -164,423 +229,504 @@ export interface OfficeProcedureItem {
 export const OFFICE_PROCEDURES: OfficeProcedureItem[] = [
   {
     id: 'lavagem-otologica',
+    indexLabel: '01',
     title: 'Lavagem Otológica (Remoção de Cerúmen)',
     badge: 'Saúde Auditiva',
-    summary: 'Avaliação otoscópica prévia e higienização segura com irrigação suave à temperatura corporal no consultório no Bairro Bosque.',
-    description: 'Indicada para pacientes com sensação de ouvido entupido, zumbido por tampão de cera ou diminuição da audição provocada por cerúmen impactado. Procedimento confortável, rápido e indolor.',
-    indications: ['Sensação de ouvido tampado ou abafado', 'Acúmulo comprovado de cerúmen no exame físico', 'Após preparo prévio com gotas quando recomendado'],
+    summary:
+      'Avaliação otoscópica prévia e higienização cuidadosa com irrigação suave à temperatura corporal no atendimento em Rio Branco.',
+    description:
+      'Indicada após avaliação médica para pacientes com sensação de ouvido entupido, zumbido relacionado a rolha de cera ou redução auditiva por cerúmen impactado.',
+    indications: [
+      'Sensação de ouvido tampado ou som abafado',
+      'Acúmulo comprovado de cerúmen no exame físico',
+      'Após preparo prévio com gotas quando recomendado',
+    ],
     requiresEvaluation: true,
     ctaText: 'Agendar Avaliação para Lavagem',
-    whatsappMessage: 'Olá, Dra. Cibele! Gostaria de agendar uma avaliação para Lavagem Otológica no consultório em Rio Branco.',
+    whatsappMessage:
+      'Olá, Clínica ELO! Gostaria de agendar uma avaliação com a Dra. Cibele Cristina para Lavagem Otológica.',
     externalLink: '/lavagem-de-ouvido-rio-branco',
-    externalLinkText: 'Ver página exclusiva sobre Lavagem de Ouvido em Rio Branco →'
+    externalLinkText: 'Ler guia informativo sobre Lavagem de Ouvido em Rio Branco →',
   },
   {
     id: 'artrocentese',
+    indexLabel: '02',
     title: 'Artrocentese Articular (Punção Diagnóstica e de Alívio)',
     badge: 'Cuidado Articular',
-    summary: 'Punção médica com agulha fina para aspiração e descompressão de derrame articular (acúmulo de líquido na articulação).',
-    description: 'Realizada no joelho e em articulações selecionadas sob rigorosa técnica asséptica. Promove alívio mecânico imediato da pressão articular e permite análise laboratorial do líquido sinovial quando clinicamente indicada.',
-    indications: ['Derrame articular com dor, edema ou restrição de mobilidade', 'Avaliação diagnóstica de artrites e sinovites agudas', 'Alívio mecânico da distensão articular'],
+    summary:
+      'Punção médica com agulha fina para aspiração e descompressão de derrame articular (acúmulo de líquido na articulação).',
+    description:
+      'Realizada no joelho e em articulações selecionadas sob técnica asséptica após avaliação clínica. Auxilia na redução da pressão articular e permite análise laboratorial do líquido sinovial quando indicada.',
+    indications: [
+      'Derrame articular com dor, edema ou restrição de mobilidade',
+      'Avaliação diagnóstica de artrites e sinovites agudas',
+      'Descompressão mecânica da distensão articular',
+    ],
     requiresEvaluation: true,
     ctaText: 'Agendar Avaliação para Artrocentese',
-    whatsappMessage: 'Olá, Dra. Cibele! Gostaria de agendar uma consulta para avaliação médica articular (Artrocentese).'
+    whatsappMessage:
+      'Olá, Clínica ELO! Gostaria de agendar uma consulta com a Dra. Cibele Cristina para avaliação articular (Artrocentese).',
   },
   {
     id: 'infiltracao-articular',
+    indexLabel: '03',
     title: 'Infiltração Articular e Periarticular',
     badge: 'Controle de Dor e Reabilitação',
-    summary: 'Aplicação médica precisa de substâncias terapêuticas na articulação, bursa ou tecidos periarticulares para controle álgico e inflamatório.',
-    description: 'Indicada para o controle direcionado de dor inflamatória persistente em condições como osteoartrite de joelho, bursite trocantérica, bursite de ombro e tendinopatias selecionadas, restaurando a mobilidade funcional.',
-    indications: ['Osteoartrite de joelho com dor inflamatória', 'Tendinopatias com indicação de controle inflamatório local'],
+    summary:
+      'Aplicação médica de substâncias terapêuticas na articulação, bursa ou tecidos periarticulares mediante indicação clínica.',
+    description:
+      'Indicada após avaliação médica para manejo de dor inflamatória em condições como osteoartrite de joelho, bursite trocantérica, bursite de ombro e tendinopatias selecionadas.',
+    indications: [
+      'Osteoartrite de joelho com dor inflamatória',
+      'Tendinopatias e bursites com indicação de controle inflamatório local',
+    ],
     requiresEvaluation: true,
     ctaText: 'Agendar Avaliação para Infiltração',
-    whatsappMessage: 'Olá, Dra. Cibele! Gostaria de agendar uma consulta para avaliação médica de Infiltração Articular.'
-  }
+    whatsappMessage:
+      'Olá, Clínica ELO! Gostaria de agendar uma consulta com a Dra. Cibele Cristina para avaliação de Infiltração Articular.',
+  },
 ];
 
 export const FEATURED_HIGHLIGHTS: FeaturedHighlight[] = [
   {
     id: 'destaque_checkup',
-    badge: 'Prevenção & Longevidade',
-    badgeClass: 'badge-checkup',
-    badgeOverlay: 'Prevenção & Check-up',
-    title: '🩺 Check-up: quais exames realmente preciso fazer?',
-    desc: 'Check-up não é fazer todos os exames. Descubra quais avaliações realmente fazem sentido para você e proteja sua saúde com clareza.',
-    image: 'https://img.usecurling.com/p/600/380?q=medical%20checkup%20doctor&color=green',
-    alt: 'Médica conversando atentamente sobre exames preventivos',
-    category: 'Check-up Individualizado • Prevenção',
-    modalTitle: '🩺 Check-up: quais exames realmente preciso fazer?',
+    indexLabel: 'Guia 01',
+    badge: 'Prevenção · Check-up Individualizado',
+    title: 'Check-up: quais exames realmente preciso fazer?',
+    desc: 'Check-up não significa pedir todos os exames. Entenda quais avaliações fazem sentido para o seu perfil de saúde com base em evidências.',
+    category: 'Check-up Individualizado · Prevenção',
+    modalTitle: 'Check-up: quais exames realmente preciso fazer?',
     serviceKey: 'Check-up',
     servicePrompt: 'Check-up Individualizado',
     whatsappCta: 'Agendar Check-up Individualizado',
-    whatsappText: 'Olá Dra. Cibele! Li o artigo sobre Check-up e gostaria de agendar uma avaliação individualizada.',
+    whatsappText:
+      'Olá, Clínica ELO! Li o artigo sobre Check-up e gostaria de agendar uma avaliação individualizada com a Dra. Cibele Cristina.',
     isPrimary: true,
-    fullHtml: '<p>É comum pensar que um &quot;bom check-up&quot; signifique pedir dezenas de exames de sangue aleatórios, ultrassons e tomografias sem critério.</p><p>A medicina baseada em evidências comprova que o excesso de exames pode encontrar alterações inofensivas que geram ansiedade, custos desnecessários e procedimentos invasivos sem benefício real.</p><p>Na consulta com a Médica de Família, seus exames são pensados de acordo com sua idade, seus antecedentes familiares, seu estilo de vida e seus riscos individuais. Cuidar de verdade é fazer o que é necessário para a sua proteção.</p><p><strong>Pronto para cuidar da sua saúde sem excessos? Agende seu Check-up Individualizado com a Dra. Cibele.</strong></p>'
+    fullHtml:
+      '<p>É comum pensar que um check-up completo signifique solicitar dezenas de exames de sangue, ultrassons e tomografias sem critério clínico.</p><p>A medicina baseada em evidências demonstra que o excesso de exames sem indicação pode identificar alterações sem repercussão clínica, gerando ansiedade, custos desnecessários e intervenções sem benefício comprovado.</p><p>Na Clínica ELO, em consulta com a Dra. Cibele Cristina, os exames são definidos conforme sua idade, histórico familiar, hábitos e riscos individuais.</p><p><strong>Deseja organizar sua prevenção com critério clínico? Agende seu Check-up Individualizado com hora marcada.</strong></p>',
   },
   {
     id: 'destaque_lavagem',
-    badge: 'Procedimento em Consultório',
-    badgeClass: 'badge-procedure',
-    badgeOverlay: 'Procedimento em Destaque',
-    title: '👂 Ouvido entupido por cera: quando é preciso fazer lavagem?',
-    desc: 'Sensação de ouvido tampado? Entenda quando o excesso de cerúmen pode ser a causa e como a remoção médica restaura seu bem-estar.',
-    image: 'https://img.usecurling.com/p/600/380?q=ear%20hearing%20examination&color=yellow',
-    alt: 'Avaliação médica cuidadosa do conduto auditivo',
-    category: 'Lavagem Otológica • Rio Branco',
-    modalTitle: '👂 Ouvido entupido por cera: quando é preciso fazer lavagem?',
+    indexLabel: 'Guia 02',
+    badge: 'Saúde Auditiva · Consultório',
+    title: 'Ouvido entupido por cera: quando é preciso fazer lavagem?',
+    desc: 'Sensação de ouvido tampado ou som abafado? Entenda quando o excesso de cerúmen pode ser a causa e como funciona a avaliação otoscópica.',
+    category: 'Lavagem Otológica · Rio Branco',
+    modalTitle: 'Ouvido entupido por cera: quando é preciso fazer lavagem?',
     serviceKey: 'Lavagem Otológica',
-    servicePrompt: 'Lavagem Otológica em Rio Branco',
+    servicePrompt: 'Lavagem Otológica na Clínica ELO',
     whatsappCta: 'Agendar Lavagem Otológica',
-    whatsappText: 'Olá Dra. Cibele! Li sobre ouvido entupido e gostaria de agendar uma avaliação para Lavagem Otológica.',
+    whatsappText:
+      'Olá, Clínica ELO! Li sobre ouvido entupido e gostaria de agendar uma avaliação para Lavagem Otológica com a Dra. Cibele Cristina.',
     isPrimary: true,
     procedureHighlight: true,
-    fullHtml: '<p>Aquela sensação incômoda de ouvido tampado, como se estivesse sob a água ou com som abafado, muitas vezes é provocada pelo acúmulo e compactação de cerúmen.</p><p>A cera tem função protetora, mas o uso de cotonetes, fones intra-auriculares ou a própria anatomia do conduto podem formar um tampão que bloqueia a audição.</p><p>No consultório no Bairro Bosque em Rio Branco, realizamos a avaliação médica completa com otoscópio e, quando indicada, a remoção cuidadosa e segura da rolha de cerúmen com água morna à temperatura corporal, devolvendo o conforto auditivo de forma imediata e indolor.</p><p><strong>Sentindo o ouvido tampado? Não use hastes flexíveis. Agende sua avaliação com a Dra. Cibele Cristina.</strong></p>'
+    fullHtml:
+      '<p>A sensação incômoda de ouvido tampado, som abafado ou eco da própria voz pode estar relacionada ao acúmulo e compactação de cerúmen no conduto auditivo.</p><p>A cera tem função protetora, mas o uso de hastes flexíveis (cotonetes), fones intra-auriculares ou características anatômicas podem favorecer a formação de rolha de cerúmen.</p><p>Na Clínica ELO, no Conjunto Tangará em Rio Branco, a Dra. Cibele Cristina realiza a avaliação completa com otoscópio e, quando clinicamente indicada, a remoção cuidadosa com água morna à temperatura corporal após preparo adequado.</p><p><strong>Está com o ouvido tampado? Evite usar hastes flexíveis e agende sua avaliação médica com hora marcada.</strong></p>',
   },
   {
     id: 'destaque_medico_familia',
-    badge: 'Medicina de Família',
-    badgeClass: 'badge-family',
-    badgeOverlay: 'Medicina de Família',
-    title: '👩‍⚕️ Médico de Família: o que ele trata?',
-    desc: 'Um médico para todas as fases da vida. Conheça a especialidade focada em cuidar da pessoa como um todo com acolhimento contínuo.',
-    image: 'https://img.usecurling.com/p/600/380?q=family%20doctor%20stethoscope&color=green',
-    alt: 'Médica de família em momento acolhedor com paciente',
-    category: 'Medicina de Família • Cuidado Integral',
-    modalTitle: '👩‍⚕️ Médico de Família: o que ele trata?',
+    indexLabel: 'Guia 03',
+    badge: 'Medicina de Família · Cuidado Integral',
+    title: 'Médico de Família: o que ele trata?',
+    desc: 'Um especialista preparado para acompanhar todas as fases da vida, olhando para a pessoa de forma integral e contínua.',
+    category: 'Medicina de Família · Cuidado Integral',
+    modalTitle: 'Médico de Família: o que ele trata?',
     serviceKey: 'Consulta Médica',
-    servicePrompt: 'Consulta Médica com Especialista em Medicina de Família',
+    servicePrompt: 'Consulta Médica em Medicina de Família',
     whatsappCta: 'Agendar com Médica de Família',
-    whatsappText: 'Olá Dra. Cibele! Gostaria de iniciar meu acompanhamento médico com você e agendar uma consulta.',
-    fullHtml: '<p>O Médico de Família e Comunidade é o especialista capacitado para cuidar da pessoa ao longo de todas as fases da vida: crianças, adultos, gestantes e idosos.</p><p>Ele não olha apenas para um órgão ou sintoma isolado: compreende seu contexto de vida, seu trabalho, sua família e suas prioridades, resolvendo cerca de 85% a 90% das queixas e coordenando o cuidado com outros especialistas quando estritamente necessário.</p><p>Ter um médico que conhece o seu histórico evita peregrinações desnecessárias por prontos-socorros e exames repetidos.</p><p><strong>Construa uma relação duradoura com a sua médica de confiança. Agende sua primeira consulta.</strong></p>'
-  }
+    whatsappText:
+      'Olá, Clínica ELO! Gostaria de agendar uma consulta de Medicina de Família com a Dra. Cibele Cristina.',
+    fullHtml:
+      '<p>O Médico de Família e Comunidade é o especialista capacitado para cuidar da pessoa ao longo de todas as fases da vida: crianças, adultos, gestantes e idosos.</p><p>Mais do que olhar para um sintoma isolado, compreende o seu contexto de vida, trabalho, família e prioridades, atuando na resolução de grande parte das queixas de saúde e coordenando o cuidado com outros especialistas quando há indicação clínica.</p><p>Manter vínculo contínuo com um médico que conhece o seu histórico evita exames repetidos e atendimentos fragmentados.</p><p><strong>Agende sua consulta com hora marcada na Clínica ELO e inicie seu acompanhamento longitudinal.</strong></p>',
+  },
 ];
 
 export const ARTICLES: ArticleData[] = [
   {
-    "id": "artigo_cronicas",
-    "categoryKey": "saude-adulto",
-    "category": "Saúde do Adulto • Doenças Crônicas",
-    "badgeOverlay": "Saúde do Adulto",
-    "title": "🍬 Diabetes e Hipertensão: acompanhamento contínuo em Rio Branco.",
-    "image": "https://img.usecurling.com/p/600/380?q=blood%20pressure%20check&color=green",
-    "alt": "Aferição de pressão arterial em Rio Branco",
-    "summary": "Pressão e glicose descompensadas agem em silêncio. Um plano de metas reais pactuado com sua médica de confiança protege seu coração, rins e visão.",
-    "readTime": "Leitura: 4 min",
-    "ctaBookText": "Agendar Acompanhamento &rarr;",
-    "ctaBookUrl": "https://wa.me/5568981034408?text=Ol%C3%A1%20Dra.%20Cibele!%20Gostaria%20de%20agendar%20acompanhamento%20de%20Hipertens%C3%A3o%20ou%20Diabetes.",
-    "serviceKey": "Doenças Crônicas",
-    "servicePrompt": "Acompanhamento de Doenças Crônicas",
-    "fullHtml": "<p>A pressão alta e as alterações na glicemia não costumam doer no dia a dia. É justamente esse silêncio que esconde riscos a longo prazo para o coração, rins, olhos e vasos sanguíneos.</p><p>Acompanhar essas condições não se resume a repetir receitas todo mês. Na medicina de família, pactuamos metas reais, adaptadas à sua alimentação habitual e ao seu trabalho, ajustando dosagens e prevenindo efeitos colaterais.</p><p>Com consultas regulares planejadas, você mantém sua qualidade de vida sem sustos silenciosos no futuro.</p><p><strong>Quer manter sua glicose e pressão sob controle com tranquilidade e apoio constante? Agende seu acompanhamento.</strong></p>"
+    id: 'artigo_cronicas',
+    categoryKey: 'saude-adulto',
+    category: 'Saúde do Adulto · Doenças Crônicas',
+    badgeOverlay: 'Saúde do Adulto',
+    title: 'Diabetes e Hipertensão: acompanhamento contínuo em Rio Branco',
+    alt: 'Acompanhamento de pressão arterial e diabetes na Clínica ELO',
+    summary:
+      'Pressão arterial e glicemia alteradas costumam evoluir de forma silenciosa. Um plano de metas reais pactuado em consulta auxilia na proteção cardiovascular e renal.',
+    readTime: '4 min de leitura',
+    ctaBookText: 'Agendar Acompanhamento →',
+    ctaBookUrl: buildClinicWhatsAppUrl(
+      'Olá, Clínica ELO! Gostaria de agendar acompanhamento de Hipertensão ou Diabetes com a Dra. Cibele Cristina.'
+    ),
+    serviceKey: 'Doenças Crônicas',
+    servicePrompt: 'Acompanhamento de Doenças Crônicas',
+    fullHtml:
+      '<p>A pressão alta e as alterações na glicemia muitas vezes não causam sintomas aparentes no dia a dia. Esse caráter silencioso exige monitoramento regular para reduzir riscos ao coração, rins, olhos e vasos sanguíneos.</p><p>Na Medicina de Família, acompanhar doenças crônicas vai além de renovar receitas: pactuamos metas possíveis, adaptadas à sua alimentação e rotina, revisando medicações e prevenindo efeitos adversos.</p><p><strong>Agende seu acompanhamento contínuo na Clínica ELO com hora marcada.</strong></p>',
   },
   {
-    "id": "artigo_ansiedade",
-    "categoryKey": "saude-adulto",
-    "category": "Saúde do Adulto • Saúde Mental",
-    "badgeOverlay": "Saúde do Adulto",
-    "title": "🧠 Ansiedade e Esgotamento: quando o corpo pede ajuda emocional.",
-    "image": "https://img.usecurling.com/p/600/380?q=mental%20peace%20wellbeing&color=green",
-    "alt": "Acolhimento médico para ansiedade",
-    "summary": "Aperto no peito, noites maldormidas e cansaço constante são sinais físicos de sobrecarga. Um acolhimento biopsicossocial ajuda a resgatar sua estabilidade.",
-    "readTime": "Leitura: 4 min",
-    "ctaBookText": "Agendar Consulta &rarr;",
-    "ctaBookUrl": "https://wa.me/5568981034408?text=Ol%C3%A1%20Dra.%20Cibele!%20Li%20sobre%20Ansiedade%20e%20Esgotamento%20e%20gostaria%20de%20agendar%20uma%20consulta.",
-    "serviceKey": "Consulta Médica",
-    "servicePrompt": "Consulta Médica para Ansiedade e Esgotamento",
-    "fullHtml": "<p>Noites maldormidas, dores de cabeça tensionais, palpitações e aperto no peito muitas vezes não vêm de doenças físicas graves, mas do esgotamento emocional que o corpo não consegue mais esconder.</p><p>A consulta com a médica de família proporciona um refúgio acolhedor e sem julgamentos. Descartamos alterações orgânicas (como problemas na tireoide ou carências nutricionais) e desenhamos juntos passos sustentáveis para diminuir a sobrecarga diária.</p><p>Cuidar da sua mente é cuidar do seu corpo por inteiro.</p><p><strong>Não carregue esse peso sozinho. Agende uma consulta com escuta atenta e plano terapêutico individualizado.</strong></p>"
+    id: 'artigo_ansiedade',
+    categoryKey: 'saude-adulto',
+    category: 'Saúde do Adulto · Saúde Mental',
+    badgeOverlay: 'Saúde do Adulto',
+    title: 'Ansiedade e Esgotamento: quando o corpo manifesta sobrecarga emocional',
+    alt: 'Acolhimento médico para avaliação de ansiedade e esgotamento',
+    summary:
+      'Aperto no peito, noites maldormidas e cansaço persistente podem ser sinais físicos de sobrecarga. Uma avaliação biopsicossocial ajuda a investigar causas e orientar o cuidado.',
+    readTime: '4 min de leitura',
+    ctaBookText: 'Agendar Consulta →',
+    ctaBookUrl: buildClinicWhatsAppUrl(
+      'Olá, Clínica ELO! Li sobre Ansiedade e Esgotamento e gostaria de agendar uma consulta com a Dra. Cibele Cristina.'
+    ),
+    serviceKey: 'Consulta Médica',
+    servicePrompt: 'Consulta Médica para Ansiedade e Esgotamento',
+    fullHtml:
+      '<p>Noites maldormidas, dores de cabeça tensionais, palpitações e sensação de aperto no peito podem refletir tanto questões orgânicas quanto esgotamento emocional.</p><p>Na consulta com a Dra. Cibele Cristina, investigamos possíveis causas clínicas (como alterações da tireoide ou carências nutricionais) e construímos um plano terapêutico individualizado e sem julgamentos.</p><p><strong>Agende sua consulta na Clínica ELO com escuta atenta e hora marcada.</strong></p>',
   },
   {
-    "id": "artigo_sono",
-    "categoryKey": "saude-adulto",
-    "category": "Saúde do Adulto • Sono & Energia",
-    "badgeOverlay": "Saúde do Adulto",
-    "title": "💤 Sono e Disposição: o impacto do descanso na sua produtividade.",
-    "image": "https://img.usecurling.com/p/600/380?q=restful%20sleep%20morning&color=blue",
-    "alt": "Qualidade do sono",
-    "summary": "Acordar cansado todos os dias não é normal. Investigue causas clínicas de fadiga crônica e recupere o vigor com apoio da sua médica de família.",
-    "readTime": "Leitura: 3 min",
-    "ctaBookText": "Agendar Consulta &rarr;",
-    "ctaBookUrl": "https://wa.me/5568981034408?text=Ol%C3%A1%20Dra.%20Cibele!%20Quero%20agendar%20uma%20avalia%C3%A7%C3%A3o%20m%C3%A9dica%20para%20sono%20e%20disposi%C3%A7%C3%A3o.",
-    "serviceKey": "Consulta Médica",
-    "servicePrompt": "Consulta Médica para Avaliação do Sono e Disposição",
-    "fullHtml": "<p>Passar o dia arrastando cansaço, precisando de doses infinitas de café para funcionar, não é normal e não deve ser naturalizado.</p><p>Distúrbios do sono afetam a imunidade, desregulam a pressão arterial, aumentam o apetite por carboidratos e prejudicam a concentração e o humor. Na consulta, investigamos causas como apneia obstrutiva, hábitos noturnos prejudiciais e alterações clínicas silenciosas.</p><p>Com ajustes simples de higiene do sono e intervenção médica precisa, você retoma o vigor e a alegria de produzir com energia.</p><p><strong>Recupere o prazer de acordar com real descanso. Agende uma consulta médica focada na sua rotina.</strong></p>"
+    id: 'artigo_sono',
+    categoryKey: 'saude-adulto',
+    category: 'Saúde do Adulto · Sono e Energia',
+    badgeOverlay: 'Saúde do Adulto',
+    title: 'Sono e Disposição: o impacto do descanso na sua saúde diária',
+    alt: 'Qualidade do sono e avaliação médica de cansaço persistente',
+    summary:
+      'Acordar cansado frequentemente merece atenção. Avalie possíveis causas clínicas de fadiga persistente e receba orientações baseadas em evidências.',
+    readTime: '3 min de leitura',
+    ctaBookText: 'Agendar Consulta →',
+    ctaBookUrl: buildClinicWhatsAppUrl(
+      'Olá, Clínica ELO! Quero agendar uma avaliação médica para sono e disposição com a Dra. Cibele Cristina.'
+    ),
+    serviceKey: 'Consulta Médica',
+    servicePrompt: 'Consulta Médica para Avaliação do Sono e Disposição',
+    fullHtml:
+      '<p>Sentir cansaço constante ao longo do dia não deve ser ignorado. Distúrbios do sono interferem na regulação da pressão arterial, no metabolismo, na concentração e no humor.</p><p>Em consulta, avaliamos hábitos noturnos, sinais de apneia do sono e alterações clínicas silenciosas para traçar medidas práticas de higiene do sono e conduta médica adequada.</p><p><strong>Agende sua avaliação na Clínica ELO com hora marcada.</strong></p>',
   },
   {
-    "id": "artigo_colesterol",
-    "categoryKey": "saude-adulto",
-    "category": "Saúde do Adulto • Proteção Cardiovascular",
-    "badgeOverlay": "Saúde do Adulto",
-    "title": "📉 Colesterol e Triglicerídeos: equilíbrio sem terrorismo nutricional.",
-    "image": "https://img.usecurling.com/p/600/380?q=healthy%20heart%20nutrition&color=red",
-    "alt": "Saúde cardiovascular e colesterol",
-    "summary": "Números alterados no exame exigem método, não pânico. Veja como ajustes possíveis na alimentação e acompanhamento reduzem riscos vasculares reais.",
-    "readTime": "Leitura: 4 min",
-    "ctaBookText": "Agendar Acompanhamento &rarr;",
-    "ctaBookUrl": "https://wa.me/5568981034408?text=Ol%C3%A1%20Dra.%20Cibele!%20Gostaria%20de%20agendar%20acompanhamento%20para%20colesterol%2Ftriglicer%C3%ADdeos.",
-    "serviceKey": "Doenças Crônicas",
-    "servicePrompt": "Acompanhamento de Colesterol e Triglicerídeos",
-    "fullHtml": "<p>Receber um exame de sangue com taxas de colesterol ou triglicerídeos elevadas costuma provocar susto e sensação de perda de controle.</p><p>A verdade é que esses lipídios respondem de forma muito favorável a intervenções estratégicas bem planejadas: desde a escolha das gorduras certas na cozinha até o ajuste farmacológico quando indicado por evidências.</p><p>Com acompanhamento médico contínuo, monitoramos a evolução das placas arteriais e reduzimos riscos vasculares sem impor restrições extremas e insustentáveis.</p><p><strong>Recebeu exames alterados e quer um plano seguro de controle? Agende seu acompanhamento crônico.</strong></p>"
+    id: 'artigo_colesterol',
+    categoryKey: 'saude-adulto',
+    category: 'Saúde do Adulto · Proteção Cardiovascular',
+    badgeOverlay: 'Saúde do Adulto',
+    title: 'Colesterol e Triglicerídeos: equilíbrio sem terrorismo nutricional',
+    alt: 'Cuidado cardiovascular e controle do perfil lipídico',
+    summary:
+      'Alterações no perfil lipídico exigem análise do risco cardiovascular global, e não pânico. Saiba como ajustes possíveis e acompanhamento contínuo orientam o tratamento.',
+    readTime: '4 min de leitura',
+    ctaBookText: 'Agendar Acompanhamento →',
+    ctaBookUrl: buildClinicWhatsAppUrl(
+      'Olá, Clínica ELO! Gostaria de agendar acompanhamento para colesterol e triglicerídeos com a Dra. Cibele Cristina.'
+    ),
+    serviceKey: 'Doenças Crônicas',
+    servicePrompt: 'Acompanhamento de Colesterol e Triglicerídeos',
+    fullHtml:
+      '<p>Receber um exame com colesterol ou triglicerídeos elevados costuma gerar preocupação. A interpretação correta depende da avaliação do risco cardiovascular global e não apenas de um número isolado.</p><p>Com acompanhamento médico contínuo na Clínica ELO, definimos ajustes alimentares sustentáveis, atividade física e tratamento medicamentoso quando houver indicação científica.</p><p><strong>Recebeu exames alterados? Agende sua avaliação com a Dra. Cibele Cristina.</strong></p>',
   },
   {
-    "id": "artigo_mulher_prevencao",
-    "categoryKey": "saude-mulher",
-    "category": "Saúde da Mulher • Rastreamento Consciente",
-    "badgeOverlay": "Saúde da Mulher",
-    "title": "🌸 Prevenção Ginecológica Racional: exames essenciais em cada fase.",
-    "image": "https://img.usecurling.com/p/600/380?q=woman%20health%20doctor&color=green",
-    "alt": "Cuidado preventivo na saúde da mulher",
-    "summary": "Papanicolau, mamografia e exames de sangue: saiba quando realizar cada investigação com embasamento científico e respeito à sua história clínica.",
-    "readTime": "Leitura: 3 min",
-    "ctaBookText": "Agendar Consulta da Mulher &rarr;",
-    "ctaBookUrl": "https://wa.me/5568981034408?text=Ol%C3%A1%20Dra.%20Cibele!%20Gostaria%20de%20agendar%20uma%20consulta%20de%20Sa%C3%BAde%20da%20Mulher.",
-    "serviceKey": "Consulta Médica",
-    "servicePrompt": "Consulta de Saúde da Mulher",
-    "fullHtml": "<p>O cuidado com a saúde da mulher na Medicina de Família vai muito além de repetir exames no automático. Avaliamos a idade, os fatores de risco individuais e os hábitos para indicar os rastreamentos recomendados cientificamente, como o preventivo de colo de útero e a mamografia no tempo certo.</p><p>Um atendimento delicado, acolhedor e focado no seu bem-estar completo em Rio Branco.</p><p><strong>Agende sua consulta para colocar a sua saúde em dia com serenidade.</strong></p>"
+    id: 'artigo_mulher_prevencao',
+    categoryKey: 'saude-mulher',
+    category: 'Saúde da Mulher · Rastreamento Consciente',
+    badgeOverlay: 'Saúde da Mulher',
+    title: 'Prevenção Ginecológica Racional: exames recomendados em cada fase',
+    alt: 'Rastreamento preventivo voltado à saúde da mulher',
+    summary:
+      'Preventivo, mamografia e exames laboratoriais: entenda a indicação de cada rastreamento conforme a faixa etária e o histórico clínico individual.',
+    readTime: '3 min de leitura',
+    ctaBookText: 'Agendar Consulta da Mulher →',
+    ctaBookUrl: buildClinicWhatsAppUrl(
+      'Olá, Clínica ELO! Gostaria de agendar uma consulta de Saúde da Mulher com a Dra. Cibele Cristina.'
+    ),
+    serviceKey: 'Consulta Médica',
+    servicePrompt: 'Consulta de Saúde da Mulher',
+    fullHtml:
+      '<p>O cuidado com a saúde da mulher na Medicina de Família avalia idade, fatores de risco individuais e hábitos para orientar rastreamentos com respaldo científico, como preventivo do colo do útero e mamografia no momento adequado.</p><p><strong>Agende sua consulta com hora marcada na Clínica ELO em Rio Branco.</strong></p>',
   },
   {
-    "id": "artigo_mulher_menopausa",
-    "categoryKey": "saude-mulher",
-    "category": "Saúde da Mulher • Climatério",
-    "badgeOverlay": "Saúde da Mulher",
-    "title": "🌷 Climatério e Menopausa: alívio de sintomas e longevidade feminina.",
-    "image": "https://img.usecurling.com/p/600/380?q=mature%20woman%20smiling&color=green",
-    "alt": "Mulher madura com saúde e bem-estar",
-    "summary": "Ondas de calor, alterações do humor e do sono podem ser manejados com segurança. Uma abordagem individualizada devolve o bem-estar e a disposição.",
-    "readTime": "Leitura: 4 min",
-    "ctaBookText": "Agendar Consulta &rarr;",
-    "ctaBookUrl": "https://wa.me/5568981034408?text=Ol%C3%A1%20Dra.%20Cibele!%20Gostaria%20de%20orienta%C3%A7%C3%A3o%20e%20atendimento%20para%20climat%C3%A9rio%2Fmenopausa.",
-    "serviceKey": "Consulta Médica",
-    "servicePrompt": "Consulta de Climatério e Menopausa",
-    "fullHtml": "<p>A transição para a menopausa não precisa ser vivida com sofrimento silencioso. Ondas de calor (fogachos), oscilações de humor, alterações no sono e ressecamento podem ser aliviados com abordagens terapêuticas seguras e individualizadas.</p><p>Discutimos alternativas com base em evidências para que essa fase seja vivida com leveza, energia e autonomia.</p><p><strong>Agende uma conversa detalhada sobre o climatério e viva essa etapa com bem-estar.</strong></p>"
+    id: 'artigo_mulher_menopausa',
+    categoryKey: 'saude-mulher',
+    category: 'Saúde da Mulher · Climatério',
+    badgeOverlay: 'Saúde da Mulher',
+    title: 'Climatério e Menopausa: acompanhamento dos sintomas e saúde óssea',
+    alt: 'Acompanhamento individualizado no climatério e menopausa',
+    summary:
+      'Ondas de calor, alterações de sono e oscilações de humor podem ser avaliadas em consulta para definir condutas seguras e individualizadas.',
+    readTime: '4 min de leitura',
+    ctaBookText: 'Agendar Consulta →',
+    ctaBookUrl: buildClinicWhatsAppUrl(
+      'Olá, Clínica ELO! Gostaria de agendar atendimento para climatério e menopausa com a Dra. Cibele Cristina.'
+    ),
+    serviceKey: 'Consulta Médica',
+    servicePrompt: 'Consulta de Climatério e Menopausa',
+    fullHtml:
+      '<p>A transição para a menopausa envolve mudanças hormonais que podem trazer ondas de calor, alterações no sono e mudanças de humor. Em consulta, avaliamos riscos, contraindicações e opções terapêuticas baseadas em evidências para cada mulher.</p><p><strong>Agende sua consulta na Clínica ELO para um acompanhamento individualizado.</strong></p>',
   },
   {
-    "id": "artigo_puericultura",
-    "categoryKey": "saude-crianca",
-    "category": "Saúde da Criança • Puericultura",
-    "badgeOverlay": "Saúde da Criança",
-    "title": "👶 Saúde da Criança: a importância de um acompanhamento longitudinal.",
-    "image": "https://img.usecurling.com/p/600/380?q=child%20doctor%20gentle&color=green",
-    "alt": "Acompanhamento da criança em Rio Branco",
-    "summary": "Crescimento, marcos do desenvolvimento, sono e vacinas: ter uma médica de família que conhece todo o histórico traz leveza e segurança duradoura.",
-    "readTime": "Leitura: 3 min",
-    "ctaBookText": "Agendar Consulta Infantil &rarr;",
-    "ctaBookUrl": "https://wa.me/5568981034408?text=Ol%C3%A1%20Dra.%20Cibele!%20Gostaria%20de%20agendar%20uma%20consulta%20de%20puericultura%20para%20meu%20filho.",
-    "serviceKey": "Consulta Médica",
-    "servicePrompt": "Consulta de Cuidado Familiar (Saúde da Criança)",
-    "fullHtml": "<p>O crescimento de uma criança é dinâmico. Ter a mesma médica acompanhando desde as primeiras semanas permite notar pequenas variações no desenvolvimento que passariam despercebidas em consultas pontuais de pronto-socorro.</p><p>Avaliamos marcos motores, fala, sono, introdução alimentar e calendário de vacinas, criando um espaço de diálogo onde pais podem tirar dúvidas sem culpa ou pressa.</p><p>E quando surgem febres ou resfriados, ser atendido por quem já conhece o jeitinho da criança transforma o momento em algo muito mais calmo e acolhedor.</p><p><strong>Proporcione à sua criança o carinho de um acompanhamento longitudinal. Agende sua consulta familiar.</strong></p>"
+    id: 'artigo_puericultura',
+    categoryKey: 'saude-crianca',
+    category: 'Saúde da Criança · Puericultura',
+    badgeOverlay: 'Saúde da Criança',
+    title: 'Saúde da Criança: a importância do acompanhamento longitudinal',
+    alt: 'Puericultura e acompanhamento do desenvolvimento infantil',
+    summary:
+      'Crescimento, marcos do desenvolvimento, sono, alimentação e calendário vacinal acompanhados de perto por uma médica que conhece a história da família.',
+    readTime: '3 min de leitura',
+    ctaBookText: 'Agendar Consulta Infantil →',
+    ctaBookUrl: buildClinicWhatsAppUrl(
+      'Olá, Clínica ELO! Gostaria de agendar uma consulta de puericultura para meu filho com a Dra. Cibele Cristina.'
+    ),
+    serviceKey: 'Consulta Médica',
+    servicePrompt: 'Consulta de Cuidado Familiar (Saúde da Criança)',
+    fullHtml:
+      '<p>O desenvolvimento infantil é dinâmico. Acompanhar a criança com regularidade permite observar marcos motores, fala, sono, introdução alimentar e vacinação com calma e espaço para esclarecer dúvidas dos pais.</p><p><strong>Agende a consulta infantil com hora marcada na Clínica ELO.</strong></p>',
   },
   {
-    "id": "artigo_crianca_febre",
-    "categoryKey": "saude-crianca",
-    "category": "Saúde da Criança • Dúvidas dos Pais",
-    "badgeOverlay": "Saúde da Criança",
-    "title": "🌡️ Febre na Criança: quando observar com calma e quando procurar avaliação?",
-    "image": "https://img.usecurling.com/p/600/380?q=child%20comfort%20care&color=green",
-    "alt": "Cuidado com febre infantil",
-    "summary": "A febre é uma resposta de defesa natural do organismo infantil. Aprenda a reconhecer sinais de alerta e saiba como agir com tranquilidade e suporte médico.",
-    "readTime": "Leitura: 3 min",
-    "ctaBookText": "Agendar Consulta &rarr;",
-    "ctaBookUrl": "https://wa.me/5568981034408?text=Ol%C3%A1%20Dra.%20Cibele!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20m%C3%A9dica%20para%20minha%20crian%C3%A7a.",
-    "serviceKey": "Consulta Médica",
-    "servicePrompt": "Consulta de Saúde da Criança",
-    "fullHtml": "<p>A febre na infância é um dos motivos que mais angustiam mães e pais. No entanto, ela é um mecanismo de defesa saudável do sistema imunológico da criança combatendo infecções comuns.</p><p>O mais importante é observar o estado geral da criança: ela brinca e se hidrata quando a febre baixa? Há sinais como prostração intensa ou manchas na pele? Acompanhar a infância com sua médica de família garante orientação firme e tranquilidade para toda a família.</p><p><strong>Conte com o apoio da Dra. Cibele para cuidar do seu filho com carinho e embasamento técnico.</strong></p>"
+    id: 'artigo_crianca_febre',
+    categoryKey: 'saude-crianca',
+    category: 'Saúde da Criança · Dúvidas dos Pais',
+    badgeOverlay: 'Saúde da Criança',
+    title: 'Febre na Criança: o que observar e quando buscar avaliação médica',
+    alt: 'Orientação médica sobre febre infantil e sinais de alerta',
+    summary:
+      'A febre é uma resposta de defesa do organismo. Saiba observar o estado geral da criança e identificar sinais de alerta que exigem avaliação médica.',
+    readTime: '3 min de leitura',
+    ctaBookText: 'Agendar Consulta →',
+    ctaBookUrl: buildClinicWhatsAppUrl(
+      'Olá, Clínica ELO! Gostaria de agendar uma avaliação médica infantil com a Dra. Cibele Cristina.'
+    ),
+    serviceKey: 'Consulta Médica',
+    servicePrompt: 'Consulta de Saúde da Criança',
+    fullHtml:
+      '<p>A febre na infância costuma preocupar pais e responsáveis, mas representa uma resposta natural do sistema imunológico frente a infecções comuns.</p><p>Observar o estado geral, hidratação, respiração e presença de sinais de alerta ajuda a decidir o momento adequado de avaliação médica.</p><p><strong>Conte com o acompanhamento da Dra. Cibele Cristina na Clínica ELO.</strong></p>',
   },
   {
-    "id": "artigo_longevidade",
-    "categoryKey": "saude-idoso",
-    "category": "Saúde do Idoso • Autonomia",
-    "badgeOverlay": "Saúde do Idoso",
-    "title": "👵 Longevidade com Qualidade: envelhecer com independência.",
-    "image": "https://img.usecurling.com/p/600/380?q=senior%20happy%20conversation&color=green",
-    "alt": "Idoso saudável e ativo",
-    "summary": "Revisão de medicamentos em excesso, avaliação do risco de quedas e estímulo cognitivo: pilares fundamentais para garantir dignidade e autonomia na maturidade.",
-    "readTime": "Leitura: 4 min",
-    "ctaBookText": "Agendar Consulta &rarr;",
-    "ctaBookUrl": "https://wa.me/5568981034408?text=Ol%C3%A1%20Dra.%20Cibele!%20Gostaria%20de%20agendar%20uma%20consulta%20de%20cuidado%20para%20idoso.",
-    "serviceKey": "Consulta Médica",
-    "servicePrompt": "Consulta de Cuidado Familiar (Longevidade do Idoso)",
-    "fullHtml": "<p>Viver mais anos só tem real valor quando acompanhado de independência, bom humor, mobilidade e clareza mental.</p><p>O acompanhamento voltado à maturidade foca em revisar a 'farmacinha' em casa (reduzindo interações perigosas entre remédios), avaliar o risco de quedas, preservar massa muscular e estimular a memória com metas práticas.</p><p>Com suporte médico cuidadoso, envelhecer se torna uma etapa de plenitude e tranquilidade para toda a família.</p><p><strong>Traga seus pais ou planeje seu próprio envelhecimento saudável. Agende uma avaliação de cuidado familiar.</strong></p>"
+    id: 'artigo_longevidade',
+    categoryKey: 'saude-idoso',
+    category: 'Saúde do Idoso · Autonomia',
+    badgeOverlay: 'Saúde do Idoso',
+    title: 'Longevidade com Qualidade: revisão de medicações e prevenção de quedas',
+    alt: 'Cuidado longitudinal voltado à autonomia da pessoa idosa',
+    summary:
+      'Revisão de polifarmácia, avaliação do risco de quedas e cuidado cognitivo são aspectos centrais para preservar a autonomia na maturidade.',
+    readTime: '4 min de leitura',
+    ctaBookText: 'Agendar Consulta →',
+    ctaBookUrl: buildClinicWhatsAppUrl(
+      'Olá, Clínica ELO! Gostaria de agendar uma consulta de cuidado para idoso com a Dra. Cibele Cristina.'
+    ),
+    serviceKey: 'Consulta Médica',
+    servicePrompt: 'Consulta de Cuidado Familiar (Saúde do Idoso)',
+    fullHtml:
+      '<p>O acompanhamento voltado à pessoa idosa prioriza funcionalidade, independência e segurança: revisamos a lista de medicamentos em uso (evitando interações desnecessárias), avaliamos risco de quedas, mobilidade e memória.</p><p><strong>Agende a consulta presencial ou domiciliar na Clínica ELO.</strong></p>',
   },
   {
-    "id": "artigo_visita_domiciliar",
-    "categoryKey": "saude-idoso",
-    "category": "Saúde do Idoso • Visita Domiciliar",
-    "badgeOverlay": "Saúde do Idoso",
-    "title": "🏡 Atendimento Domiciliar ao Idoso: conforto e segurança no lar.",
-    "image": "https://img.usecurling.com/p/600/380?q=home%20doctor%20elderly%20visit&color=green",
-    "alt": "Médica em visita domiciliar",
-    "summary": "Para pacientes com mobilidade reduzida ou idosos que se cansam em deslocamentos: uma consulta completa, humana e atenciosa no conforto de sua própria casa.",
-    "readTime": "Leitura: 3 min",
-    "ctaBookText": "Agendar Visita Domiciliar &rarr;",
-    "ctaBookUrl": "https://wa.me/5568981034408?text=Ol%C3%A1%20Dra.%20Cibele!%20Gostaria%20de%20agendar%20uma%20Visita%20Domiciliar%20em%20Rio%20Branco.",
-    "serviceKey": "Visita Domiciliar",
-    "servicePrompt": "Visita Domiciliar",
-    "fullHtml": "<p>Para pacientes idosos, pessoas convalescentes após cirurgias ou com mobilidade comprometida, a jornada até um consultório médico pode ser desgastante e dolorosa.</p><p>A visita médica domiciliar resgata a essência da medicina familiar: a médica vai até a sua residência, conversa no seu ambiente, observa a dinâmica da casa e realiza o exame físico com total tranquilidade e respeito.</p><p>Uma experiência de atendimento acolhedora, que poupa desgaste físico e emocional de quem você mais ama.</p><p><strong>Precisa de atendimento em domicílio em Rio Branco? Solicite o agendamento de uma Visita Domiciliar.</strong></p>"
+    id: 'artigo_visita_domiciliar',
+    categoryKey: 'saude-idoso',
+    category: 'Saúde do Idoso · Visita Domiciliar',
+    badgeOverlay: 'Saúde do Idoso',
+    title: 'Atendimento Domiciliar ao Idoso: consulta médica no ambiente do lar',
+    alt: 'Visita domiciliar médica em Rio Branco - AC',
+    summary:
+      'Para idosos ou pacientes com mobilidade reduzida em Rio Branco: avaliação clínica completa realizada no próprio domicílio.',
+    readTime: '3 min de leitura',
+    ctaBookText: 'Agendar Visita Domiciliar →',
+    ctaBookUrl: buildClinicWhatsAppUrl(
+      'Olá, Clínica ELO! Gostaria de solicitar informações sobre Visita Domiciliar em Rio Branco com a Dra. Cibele Cristina.'
+    ),
+    serviceKey: 'Visita Domiciliar',
+    servicePrompt: 'Visita Domiciliar',
+    fullHtml:
+      '<p>Para idosos, pessoas em recuperação pós-operatória ou com mobilidade reduzida, o deslocamento até o consultório pode gerar grande desgaste.</p><p>Na visita domiciliar em Rio Branco, a Dra. Cibele Cristina realiza anamnese, exame físico e orientações diretamente no lar, observando também o ambiente e a rotina de cuidados da família.</p><p><strong>Solicite disponibilidade de Visita Domiciliar pelo WhatsApp da Clínica ELO.</strong></p>',
   },
   {
-    "id": "destaque_checkup",
-    "categoryKey": "prevencao",
-    "category": "Prevenção • Check-up Individualizado",
-    "badgeOverlay": "Prevenção",
-    "title": "🩺 Check-up: quais exames você realmente precisa fazer?",
-    "image": "https://img.usecurling.com/p/600/380?q=medical%20checkup%20doctor&color=green",
-    "alt": "Check-up preventivo",
-    "summary": "Excesso de exames sem critério clínico gera alarmes falsos e ansiedade desnecessária. A medicina baseada em evidências foca no que verdadeiramente protege a sua vida.",
-    "readTime": "Leitura: 4 min",
-    "ctaBookText": "Agendar Check-up &rarr;",
-    "ctaBookUrl": "https://wa.me/5568981034408?text=Ol%C3%A1%20Dra.%20Cibele!%20Gostaria%20de%20agendar%20um%20Check-up%20Individualizado.",
-    "serviceKey": "Check-up",
-    "servicePrompt": "Check-up Individualizado",
-    "fullHtml": "<p>É comum pensar que um 'bom check-up' signifique pedir dezenas de exames de sangue aleatórios, ultrassons e tomografias sem critério.</p><p>A medicina baseada em evidências comprova que <strong>check-up não é fazer todos os exames</strong>. Fazer investigações em excesso sem necessidade clínica gera alarmes falsos, ansiedade, custos desnecessários e procedimentos invasivos que não trazem proteção real.</p><p>O check-up verdadeiro começa com uma consulta atenta e próxima com sua médica de família. Analisamos sua idade, hábitos, histórico familiar e estilo de vida para solicitar exclusivamente os exames fundamentados que protegem seu futuro.</p><p><strong>Pronto para fazer uma prevenção inteligente e personalizada? Agende seu check-up individualizado com a Dra. Cibele Cristina.</strong></p>"
+    id: 'artigo_checkup_prevencao',
+    categoryKey: 'prevencao',
+    category: 'Prevenção · Check-up Individualizado',
+    badgeOverlay: 'Prevenção',
+    title: 'Check-up Individualizado: prevenção baseada em evidências sem excessos',
+    alt: 'Planejamento individualizado de exames preventivos',
+    summary:
+      'Exames solicitados sem critério clínico podem gerar alarmes falsos. A prevenção baseada em evidências foca no que realmente tem benefício comprovado.',
+    readTime: '4 min de leitura',
+    ctaBookText: 'Agendar Check-up →',
+    ctaBookUrl: buildClinicWhatsAppUrl(
+      'Olá, Clínica ELO! Gostaria de agendar um Check-up Individualizado com a Dra. Cibele Cristina.'
+    ),
+    serviceKey: 'Check-up',
+    servicePrompt: 'Check-up Individualizado',
+    fullHtml:
+      '<p>O check-up começa com uma boa conversa e exame físico. Avaliamos idade, histórico familiar, vacinação e hábitos para solicitar exclusivamente os exames recomendados pelas diretrizes médicas atuais.</p><p><strong>Agende seu Check-up Individualizado com hora marcada na Clínica ELO.</strong></p>',
   },
   {
-    "id": "artigo_imunidade",
-    "categoryKey": "prevencao",
-    "category": "Prevenção • Defesas Naturais",
-    "badgeOverlay": "Prevenção",
-    "title": "🛡️ Imunidade e Prevenção no Clima Amazônico: proteja seu corpo.",
-    "image": "https://img.usecurling.com/p/600/380?q=healthy%20immune%20fresh%20fruits&color=orange",
-    "alt": "Fortalecimento de imunidade",
-    "summary": "A alternância de calor intenso e umidade favorece vírus respiratórios. Saiba o que a ciência comprova sobre manter a imunidade alta sem fórmulas mágicas.",
-    "readTime": "Leitura: 3 min",
-    "ctaBookText": "Agendar Consulta &rarr;",
-    "ctaBookUrl": "https://wa.me/5568981034408?text=Ol%C3%A1%20Dra.%20Cibele!%20Gostaria%20de%20agendar%20uma%20consulta%20preventiva.",
-    "serviceKey": "Check-up",
-    "servicePrompt": "Check-up Individualizado Preventivo (Imunidade)",
-    "fullHtml": "<p>Com a alternância de calor intenso, umidade e chuvas em nossa região, gripes e crises respiratórias encontram o terreno perfeito para se espalhar.</p><p>A verdadeira imunidade não vem de suplementos milagrosos comprados sem receita, mas da regularidade no sono, vacinação em dia, controle de estresse e rastreio de deficiências reais no organismo.</p><p>A prevenção baseada em evidências avalia suas vulnerabilidades biológicas e fornece orientações práticas para blindar a sua saúde antes que o clima te pegue de surpresa.</p><p><strong>Quer passar o ano com as defesas do corpo em alta? Agende sua avaliação preventiva com a Dra. Cibele.</strong></p>"
+    id: 'artigo_imunidade',
+    categoryKey: 'prevencao',
+    category: 'Prevenção · Defesas Naturais',
+    badgeOverlay: 'Prevenção',
+    title: 'Imunidade e Prevenção no Clima Amazônico: cuidados com base científica',
+    alt: 'Prevenção respiratória e cuidados no clima amazônico',
+    summary:
+      'Calor intenso e umidade favorecem quadros respiratórios. Entenda o que a ciência recomenda sobre vacinação, sono e rastreio de deficiências reais.',
+    readTime: '3 min de leitura',
+    ctaBookText: 'Agendar Consulta →',
+    ctaBookUrl: buildClinicWhatsAppUrl(
+      'Olá, Clínica ELO! Gostaria de agendar uma consulta preventiva com a Dra. Cibele Cristina.'
+    ),
+    serviceKey: 'Check-up',
+    servicePrompt: 'Consulta Preventiva',
+    fullHtml:
+      '<p>As variações de temperatura, chuva e umidade na região amazônica favorecem a circulação de vírus respiratórios.</p><p>Cuidar das defesas do organismo depende de sono regular, vacinação atualizada, alimentação equilibrada e investigação clínica de possíveis deficiências — sem fórmulas milagrosas.</p><p><strong>Agende sua avaliação preventiva na Clínica ELO.</strong></p>',
   },
   {
-    "id": "artigo_atividade_fisica",
-    "categoryKey": "prevencao",
-    "category": "Prevenção • Esporte & Vida Ativa",
-    "badgeOverlay": "Prevenção",
-    "title": "🏃 Atividade Física com Segurança: avaliação médica prévia.",
-    "image": "https://img.usecurling.com/p/600/380?q=running%20exercise%20fitness&color=green",
-    "alt": "Avaliação pré-exercício",
-    "summary": "Antes de iniciar treinos ou corridas, uma checagem cardiorrespiratória responsável garante que seu exercício traga apenas saúde e vitalidade.",
-    "readTime": "Leitura: 3 min",
-    "ctaBookText": "Agendar Avaliação &rarr;",
-    "ctaBookUrl": "https://wa.me/5568981034408?text=Ol%C3%A1%20Dra.%20Cibele!%20Quero%20agendar%20uma%20avalia%C3%A7%C3%A3o%20para%20atividade%20f%C3%ADsica.",
-    "serviceKey": "Check-up",
-    "servicePrompt": "Check-up e Avaliação para Atividade Física",
-    "fullHtml": "<p>Praticar esportes, musculação ou iniciar corridas é uma das melhores decisões que você pode tomar pela sua saúde. No entanto, o entusiasmo inicial precisa vir acompanhado de segurança cardiovascular.</p><p>Uma consulta médica pré-participação checa a pressão arterial, ausculta cardiopulmonar, avalia riscos hereditários e histórico de sintomas como tontura ou dor torácica aos esforços.</p><p>Liberar o corpo com segurança garante que o exercício seja apenas fonte de longevidade, sem riscos desnecessários.</p><p><strong>Pronto para se movimentar com proteção e acompanhamento? Agende sua avaliação de check-up.</strong></p>"
+    id: 'artigo_atividade_fisica',
+    categoryKey: 'prevencao',
+    category: 'Prevenção · Vida Ativa',
+    badgeOverlay: 'Prevenção',
+    title: 'Atividade Física com Segurança: avaliação médica pré-participação',
+    alt: 'Avaliação médica pré-participação para atividade física',
+    summary:
+      'Antes de iniciar treinos ou corridas, uma avaliação clínica responsável analisa pressão arterial, histórico familiar e sinais de alerta.',
+    readTime: '3 min de leitura',
+    ctaBookText: 'Agendar Avaliação →',
+    ctaBookUrl: buildClinicWhatsAppUrl(
+      'Olá, Clínica ELO! Quero agendar uma avaliação médica para iniciar atividade física com a Dra. Cibele Cristina.'
+    ),
+    serviceKey: 'Check-up',
+    servicePrompt: 'Avaliação Médica para Atividade Física',
+    fullHtml:
+      '<p>Iniciar musculação, caminhadas ou corridas é uma decisão importante para a saúde física e mental. A consulta pré-participação avalia pressão arterial, ausculta cardiopulmonar, histórico familiar e sintomas durante o esforço.</p><p><strong>Agende sua avaliação de check-up na Clínica ELO com hora marcada.</strong></p>',
   },
   {
-    "id": "artigo_plano_cuidado",
-    "categoryKey": "prevencao",
-    "category": "Prevenção • Cuidado Transparente",
-    "badgeOverlay": "Prevenção",
-    "title": "📋 Plano de Cuidado Escrito: saia da consulta sem nenhuma dúvida.",
-    "image": "https://img.usecurling.com/p/600/380?q=doctor%20writing%20care%20plan&color=green",
-    "alt": "Plano de cuidado por escrito",
-    "summary": "Receber todas as recomendações claras por escrito garante que você e seus familiares saibam exatamente o que fazer no tratamento domiciliar.",
-    "readTime": "Leitura: 3 min",
-    "ctaBookText": "Agendar Consulta &rarr;",
-    "ctaBookUrl": "https://wa.me/5568981034408?text=Ol%C3%A1%20Dra.%20Cibele!%20Gostaria%20de%20agendar%20uma%20consulta%20com%20plano%20de%20cuidado.",
-    "serviceKey": "Consulta Médica",
-    "servicePrompt": "Consulta Médica com Plano de Cuidado Escrito",
-    "fullHtml": "<p>Quantas vezes você já saiu de um consultório sem entender a letra da receita, sem saber que horas tomar o remédio ou o que fazer caso sinta algum efeito colateral?</p><p>Na consulta com a Dra. Cibele Cristina, o <strong>Plano de Cuidado Escrito</strong> é um dos maiores pilares de respeito ao paciente. Cada orientação, ajuste de hábito e prazo para reavaliação é entregue por escrito, em linguagem limpa e acessível.</p><p>Dessa forma, você e sua família se sentem amparados, seguros e confiantes em cada passo do seu tratamento.</p><p><strong>Experimente uma medicina transparente e acolhedora. Agende sua consulta médica presencial ou online.</strong></p>"
+    id: 'artigo_plano_cuidado',
+    categoryKey: 'prevencao',
+    category: 'Prevenção · Cuidado Transparente',
+    badgeOverlay: 'Prevenção',
+    title: 'Plano de Cuidado Escrito: orientações claras após a consulta',
+    alt: 'Plano de cuidado individualizado entregue após a consulta',
+    summary:
+      'Receber recomendações claras por escrito ajuda você e sua família a conduzir o tratamento domiciliar com segurança e clareza.',
+    readTime: '3 min de leitura',
+    ctaBookText: 'Agendar Consulta →',
+    ctaBookUrl: buildClinicWhatsAppUrl(
+      'Olá, Clínica ELO! Gostaria de agendar uma consulta com a Dra. Cibele Cristina.'
+    ),
+    serviceKey: 'Consulta Médica',
+    servicePrompt: 'Consulta Médica com Plano de Cuidado Escrito',
+    fullHtml:
+      '<p>Sair do consultório com dúvidas sobre horários de medicamentos ou próximos passos dificulta a adesão ao tratamento.</p><p>Na Clínica ELO, o <strong>Plano de Cuidado Escrito</strong> é um pilar de respeito ao paciente: cada orientação, ajuste de hábito e prazo de reavaliação é entregue em linguagem clara e acessível.</p><p><strong>Agende sua consulta presencial ou por teleconsulta com hora marcada.</strong></p>',
   },
   {
-    "id": "destaque_lavagem",
-    "categoryKey": "ouvido",
-    "category": "Ouvido / Lavagem Otológica • Rio Branco",
-    "badgeOverlay": "Ouvido / Lavagem",
-    "title": "👂 Ouvido entupido por cera: quando fazer a lavagem médica?",
-    "image": "https://img.usecurling.com/p/600/380?q=ear%20hearing%20examination&color=yellow",
-    "alt": "Lavagem de ouvido em Rio Branco AC",
-    "summary": "Sensação incômoda de som abafado ou ouvido tampado? A lavagem otológica com preparo amolecedor prévio remove a rolha de cerúmen de forma segura.",
-    "readTime": "Leitura: 3 min",
-    "ctaBookText": "Ver Página do Procedimento &rarr;",
-    "ctaBookUrl": "lavagem-de-ouvido-rio-branco.html",
-    "serviceKey": "Lavagem Otológica",
-    "servicePrompt": "Lavagem Otológica",
-    "fullHtml": "<p>A sensação incômoda de som abafado, zumbido leve ou eco da própria voz costuma ter uma causa simples: acúmulo de cerúmen.</p><p>A cera protege o canal do ouvido, mas quando se acumula em excesso — muitas vezes empurrada inadvertidamente por hastes flexíveis (cotonetes) — ela forma uma rolha que bloqueia a audição.</p><p><strong>Quando a lavagem é indicada?</strong> Quando há queixas de audição abafada ou desconforto mecânico e o exame cuidadoso com otoscópio confirma a presença de cerúmen com a membrana timpânica íntegra. Com orientações prévias de preparo amolecedor, o procedimento é seguro, suave e proporciona alívio imediato.</p><p><strong>Sentindo o ouvido pesado ou tampado? Agende sua avaliação otológica agora mesmo.</strong></p>"
+    id: 'artigo_lavagem_ouvido',
+    categoryKey: 'ouvido',
+    category: 'Ouvido · Lavagem Otológica em Rio Branco',
+    badgeOverlay: 'Ouvido / Lavagem',
+    title: 'Ouvido entupido por cera: quando fazer a lavagem otológica?',
+    alt: 'Avaliação otoscópica para cerúmen em Rio Branco - AC',
+    summary:
+      'Sensação de som abafado ou ouvido tampado? Entenda quando a avaliação otoscópica confirma a indicação de lavagem com preparo prévio.',
+    readTime: '3 min de leitura',
+    ctaBookText: 'Agendar Lavagem Otológica →',
+    ctaBookUrl: buildClinicWhatsAppUrl(
+      'Olá, Clínica ELO! Gostaria de agendar uma avaliação para Lavagem Otológica com a Dra. Cibele Cristina.'
+    ),
+    serviceKey: 'Lavagem Otológica',
+    servicePrompt: 'Lavagem Otológica',
+    fullHtml:
+      '<p>Som abafado, zumbido leve ou sensação de eco podem ocorrer quando o cerúmen forma uma rolha no canal auditivo.</p><p><strong>Quando a lavagem é indicada?</strong> Quando a otoscopia médica confirma o acúmulo de cerúmen com membrana timpânica íntegra e ausência de contraindicações. O preparo prévio com gotas amolecedoras facilita uma remoção cuidadosa e suave.</p><p><strong>Agende sua avaliação otológica na Clínica ELO com hora marcada.</strong></p>',
   },
   {
-    "id": "artigo_aviao",
-    "categoryKey": "ouvido",
-    "category": "Ouvido / Lavagem Otológica • Viagem",
-    "badgeOverlay": "Ouvido / Lavagem",
-    "title": "✈️ Ouvido tampado e viagem de avião: o que fazer antes do voo.",
-    "image": "https://img.usecurling.com/p/600/380?q=airplane%20travel%20passenger&color=blue",
-    "alt": "Ouvido tampado em viagem de avião",
-    "summary": "Alterações bruscas de pressão na cabine podem piorar a dor e o bloqueio quando há cera acumulada. Faça uma checagem otoscópica preventiva.",
-    "readTime": "Leitura: 3 min",
-    "ctaBookText": "Agendar Avaliação &rarr;",
-    "ctaBookUrl": "https://wa.me/5568981034408?text=Ol%C3%A1%20Dra.%20Cibele!%20Vou%20viajar%20e%20gostaria%20de%20avaliar%20meus%20ouvidos.",
-    "serviceKey": "Lavagem Otológica",
-    "servicePrompt": "Avaliação para Lavagem Otológica antes de Viagem",
-    "fullHtml": "<p>Ao voar, a pressão da cabine sofre variações durante a subida e a descida. Nossos ouvidos contam com a tuba auditiva para equilibrar essa pressão com o ambiente externo.</p><p>Se houver cerúmen impactado ou inflamação no canal auditivo, a equalização de pressão se torna dolorosa, podendo causar dor intensa, sensação de ouvido estalando e surdez temporária prolongada após o pouso.</p><p>Fazer uma checagem com otoscópio antes de viagens longas permite remover excessos com antecedência e viajar com total tranquilidade.</p><p><strong>Vai viajar em breve? Agende sua avaliação otológica antes do embarque.</strong></p>"
+    id: 'artigo_aviao',
+    categoryKey: 'ouvido',
+    category: 'Ouvido · Cuidados antes de Viagens',
+    badgeOverlay: 'Ouvido / Lavagem',
+    title: 'Ouvido tampado e viagem de avião: cuidados antes do voo',
+    alt: 'Cuidados preventivos com saúde auditiva antes de voar',
+    summary:
+      'Variações de pressão na cabine podem intensificar o desconforto quando há cerúmen impactado ou inflamação no conduto auditivo.',
+    readTime: '3 min de leitura',
+    ctaBookText: 'Agendar Avaliação →',
+    ctaBookUrl: buildClinicWhatsAppUrl(
+      'Olá, Clínica ELO! Vou viajar em breve e gostaria de agendar uma avaliação dos ouvidos com a Dra. Cibele Cristina.'
+    ),
+    serviceKey: 'Lavagem Otológica',
+    servicePrompt: 'Avaliação Otológica antes de Viagem',
+    fullHtml:
+      '<p>Durante subidas e descidas de voo, a variação de pressão na cabine exige bom funcionamento da tuba auditiva e conduto livre.</p><p>Quando há cerúmen impactado ou inflamação prévia, o desconforto pode se agravar. Uma avaliação otoscópica prévia orienta se há necessidade de remoção ou cuidado específico antes da viagem.</p><p><strong>Agende sua avaliação na Clínica ELO com hora marcada.</strong></p>',
   },
   {
-    "id": "artigo_mergulho",
-    "categoryKey": "ouvido",
-    "category": "Ouvido / Lavagem Otológica • Sintomas",
-    "badgeOverlay": "Ouvido / Lavagem",
-    "title": "🏊 Ouvido tampado após banho de rio ou piscina: como resolver?",
-    "image": "https://img.usecurling.com/p/600/380?q=swimming%20water%20ear&color=blue",
-    "alt": "Água no ouvido após mergulho",
-    "summary": "A água hidrata o cerúmen e expande a rolha, bloqueando o canal. Descubra como a remoção médica rápida evita o desenvolvimento de otite externa.",
-    "readTime": "Leitura: 3 min",
-    "ctaBookText": "Agendar Avaliação &rarr;",
-    "ctaBookUrl": "https://wa.me/5568981034408?text=Ol%C3%A1%20Dra.%20Cibele!%20Estou%20com%20ouvido%20tampado%20ap%C3%B3s%20entrar%20na%20%C3%A1gua.",
-    "serviceKey": "Lavagem Otológica",
-    "servicePrompt": "Avaliação para Lavagem Otológica pós Mergulho",
-    "fullHtml": "<p>Após banhos de rio, igarapé ou piscina, a água pode entrar no conduto e entrar em contato com um acúmulo de cera que já estava ali, fazendo-o inchar e obstruir o canal auditivo.</p><p>Se a sensação de entupimento não sumir em poucas horas ou começar a doer ao puxar a orelha, nunca utilize cotonetes, palitos ou álcool caseiro: isso pode perfurar o tímpano ou piorar a inflamação.</p><p>A avaliação médica com visualização direta indica se é caso de higienização ou de tratamento tópico com gotas prescritas.</p><p><strong>Ouvido incômodo após contato com água? Agende sua consulta para alívio seguro.</strong></p>"
+    id: 'artigo_mergulho',
+    categoryKey: 'ouvido',
+    category: 'Ouvido · Sintomas Pós-Banho',
+    badgeOverlay: 'Ouvido / Lavagem',
+    title: 'Ouvido tampado após banho de rio ou piscina: o que fazer?',
+    alt: 'Cuidados com ouvido tampado após contato com água',
+    summary:
+      'A água pode hidratar o cerúmen acumulado e expandir a rolha, obstruindo o canal. Evite hastes flexíveis e busque avaliação médica.',
+    readTime: '3 min de leitura',
+    ctaBookText: 'Agendar Avaliação →',
+    ctaBookUrl: buildClinicWhatsAppUrl(
+      'Olá, Clínica ELO! Estou com o ouvido tampado após contato com água e gostaria de agendar avaliação com a Dra. Cibele Cristina.'
+    ),
+    serviceKey: 'Lavagem Otológica',
+    servicePrompt: 'Avaliação Otológica pós-banho',
+    fullHtml:
+      '<p>Após banhos de rio, igarapé ou piscina, a água pode entrar em contato com cera já acumulada, fazendo-a expandir e obstruir o canal auditivo.</p><p>Se o desconforto persistir ou surgir dor ao tocar a orelha, evite cotonetes ou receitas caseiras. A otoscopia define se é caso de lavagem otológica ou tratamento clínico para otite externa.</p><p><strong>Agende sua avaliação médica na Clínica ELO.</strong></p>',
   },
   {
-    "id": "destaque_medico_familia",
-    "categoryKey": "saude-adulto",
-    "category": "Saúde do Adulto • Medicina de Família",
-    "badgeOverlay": "Saúde do Adulto",
-    "title": "👩‍⚕️ Médico de Família: cuidado integral para você e sua família.",
-    "image": "https://img.usecurling.com/p/600/380?q=family%20doctor%20stethoscope&color=green",
-    "alt": "Médica de Família em Rio Branco",
-    "summary": "Um médico que conhece sua história acompanha toda a sua vida com proximidade, construindo decisões compartilhadas e resolvendo a grande maioria dos problemas de saúde.",
-    "readTime": "Leitura: 3 min",
-    "ctaBookText": "Agendar Consulta &rarr;",
-    "ctaBookUrl": "https://wa.me/5568981034408?text=Ol%C3%A1%20Dra.%20Cibele!%20Gostaria%20de%20agendar%20uma%20consulta%20familiar.",
-    "serviceKey": "Consulta Médica",
-    "servicePrompt": "Consulta com a Médica de Família",
-    "fullHtml": "<p>O Médico de Família e Comunidade é o profissional preparado para acolher você e sua família em todas as fases da vida — desde bebês até a terceira idade.</p><p>Ele resolve a grande maioria das queixas de saúde: viroses, dores, alterações gastrointestinais, controle de hipertensão e diabetes, exames de rotina e saúde mental. Mais do que tratar sintomas isolados, ele constrói um vínculo ao longo dos anos, conhecendo sua rotina e orientando quando é realmente necessário acionar outro especialista focal.</p><p>É ter uma médica que escuta com calma, sem pressa e que é <em>gente como a gente</em>.</p><p><strong>Deseja um acompanhamento médico contínuo e acolhedor para você e quem você ama? Inicie sua jornada hoje.</strong></p>"
-  }
+    id: 'artigo_medico_familia_integral',
+    categoryKey: 'saude-adulto',
+    category: 'Saúde do Adulto · Medicina de Família',
+    badgeOverlay: 'Saúde do Adulto',
+    title: 'Medicina de Família na Clínica ELO: cuidado contínuo para todas as idades',
+    alt: 'Atendimento em Medicina de Família e Comunidade em Rio Branco - AC',
+    summary:
+      'Construa vínculo com uma médica que acompanha sua história ao longo do tempo, com decisões compartilhadas e foco no cuidado integral.',
+    readTime: '3 min de leitura',
+    ctaBookText: 'Agendar Consulta →',
+    ctaBookUrl: buildClinicWhatsAppUrl(
+      'Olá, Clínica ELO! Gostaria de agendar uma consulta familiar com a Dra. Cibele Cristina.'
+    ),
+    serviceKey: 'Consulta Médica',
+    servicePrompt: 'Consulta com a Médica de Família',
+    fullHtml:
+      '<p>O Médico de Família e Comunidade acompanha crianças, adultos e idosos em diferentes momentos da vida — da prevenção ao manejo de condições agudas e crônicas.</p><p>Na Clínica ELO, o objetivo é criar vínculo duradouro, oferecendo escuta atenta, plano de cuidado claro e coordenação clínica sempre que houver necessidade de outros especialistas.</p><p><strong>Agende sua consulta com hora marcada pelo WhatsApp da Clínica ELO.</strong></p>',
+  },
 ];
 
 export const FAQ_ITEMS: FAQItemData[] = [
   {
     id: 'faq1',
-    question: 'Qual é o tempo de duração da consulta?',
-    answer: 'A consulta é realizada com tempo adequado para escuta ativa, exame físico detalhado e construção compartilhada do plano de cuidado, garantindo que todas as suas queixas e dúvidas sejam acolhidas sem pressa.'
+    question: 'Como funcionam os atendimentos na Clínica ELO em Rio Branco?',
+    answer:
+      'A Clínica ELO realiza atendimentos médicos presenciais com a Dra. Cibele Cristina mediante agendamento prévio (hora marcada), na Rua Maria da Conceição, nº 66 — Conjunto Tangará, Rio Branco, Acre, além de teleconsultas para todo o Brasil e visitas domiciliares em Rio Branco.',
   },
   {
     id: 'faq2',
-    question: 'A Dra. Cibele atende convênios ou somente particular?',
-    answer: 'Os atendimentos são particulares e por meio dos seguintes convênios e parcerias: Despachante Barros, Sintesac, Sintest, PP Saúde, Santa Juliana, Medprev, MedPop, OAB e Real. Para atendimentos particulares, emitimos nota fiscal e recibo detalhados para que você possa solicitar o reembolso ao seu plano de saúde de acordo com a sua operadora.'
+    question: 'A Clínica ELO e a Dra. Cibele atendem convênios ou somente particular?',
+    answer:
+      'Os atendimentos são particulares e por meio dos seguintes convênios e parcerias: Despachante Barros, Sintesac, Sintest, PP Saúde, Santa Juliana, Medprev, MedPop, OAB e Real. Para atendimentos particulares, emitimos nota fiscal e recibo detalhados para que você possa solicitar o reembolso ao seu plano de saúde de acordo com a sua operadora.',
   },
   {
     id: 'faq3',
     question: 'Como funciona a lavagem de ouvido em Rio Branco?',
-    answer: 'O procedimento é realizado em consultório no Bairro Bosque com prévia avaliação otoscópica para confirmar a presença do cerúmen. Frequentemente recomendamos o preparo de 5 a 7 dias com gotas ceruminolíticas para amolecer a cera, tornando o procedimento 100% confortável e seguro.'
+    answer:
+      'O procedimento é realizado pela Dra. Cibele Cristina no Conjunto Tangará, sempre com prévia avaliação otoscópica para confirmar a presença de cerúmen e a integridade do tímpano. Frequentemente orientamos o preparo prévio de 3 a 5 dias com gotas ceruminolíticas para amolecer a cera e tornar a higienização mais suave e segura.',
   },
   {
     id: 'faq4',
     question: 'A teleconsulta tem a mesma validade de uma consulta presencial?',
-    answer: 'Sim! As teleconsultas seguem rigorosamente a regulamentação do Conselho Federal de Medicina (CFM). Durante o atendimento por vídeo seguro, são emitidas receitas digitais, pedidos de exames e atestados com assinatura digital certificada pela ICP-Brasil, válidos em farmácias e laboratórios de todo o Brasil.'
+    answer:
+      'Sim. As teleconsultas seguem a regulamentação do Conselho Federal de Medicina (CFM). Durante o atendimento por vídeo, receitas digitais, pedidos de exames e atestados podem ser emitidos com assinatura digital certificada pela ICP-Brasil, válidos em farmácias e laboratórios de todo o Brasil.',
   },
   {
     id: 'faq5',
     question: 'Como posso agendar minha consulta ou tirar dúvidas?',
-    answer: 'Basta clicar em qualquer um dos botões de WhatsApp do site ou enviar uma mensagem para (68) 98103-4408. Nossa equipe responderá prontamente com os horários disponíveis e as orientações para o seu atendimento.'
+    answer:
+      'O atendimento na Clínica ELO é realizado com hora marcada. Basta clicar em qualquer botão de WhatsApp do site ou enviar uma mensagem para +55 68 99208-9559 para consultar os horários disponíveis com a Dra. Cibele Cristina.',
   },
   {
     id: 'faq6',
     question: 'Como funciona a política de retorno para avaliação de exames?',
-    answer: 'Quando houver indicação clínica para avaliação de exames solicitados ou reavaliação de conduta terapêutica, os prazos, orientações e condições de retorno são combinados com total clareza e transparência diretamente com a Dra. Cibele durante o seu atendimento.'
+    answer:
+      'Quando houver indicação clínica para avaliação de exames solicitados ou reavaliação de conduta terapêutica, os prazos, orientações e condições de retorno são combinados com clareza diretamente com a Dra. Cibele Cristina durante o atendimento.',
   },
   {
     id: 'faq7',
     question: 'Quais procedimentos médicos são realizados em consultório?',
-    answer: 'Além da consulta clínica abrangente, realizamos em ambiente ambulatorial procedimentos como Lavagem Otológica (remoção segura de rolha de cerúmen) e, sempre mediante avaliação médica prévia e indicação precisa, Artrocentese articular e Infiltração articular/periarticular para alívio de dor e processos inflamatórios.'
-  }
+    answer:
+      'Além da consulta clínica abrangente, a Dra. Cibele Cristina realiza procedimentos ambulatoriais como Lavagem Otológica (remoção de rolha de cerúmen) e, sempre mediante avaliação médica prévia e indicação clínica, Artrocentese articular e Infiltração articular ou periarticular.',
+  },
 ];

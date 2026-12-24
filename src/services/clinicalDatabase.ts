@@ -219,7 +219,7 @@ const INITIAL_AUDITORIA_LOGS: AuditoriaLog[] = [
     acao: 'LOGIN',
     detalhes: 'Autenticação bem-sucedida na Área Restrita com verificação de segurança.',
     created_at: new Date(Date.now() - 2 * 3600000).toISOString(),
-    ip_ou_origem: 'Bosque, Rio Branco - AC (Sessão Segura)'
+    ip_ou_origem: 'Conjunto Tangará, Rio Branco - AC (Sessão Segura)'
   },
   {
     id: 'log-2',
@@ -1198,7 +1198,7 @@ class ClinicalDatabaseService {
     // Cria automaticamente
     return this.savePaciente({
       nome: cleanName,
-      telefone: telefone || '(68) 98103-4408',
+      telefone: telefone || '(68) 99208-9559',
       convenio: 'Particular',
       observacoes: 'Cadastrado automaticamente via agendamento'
     });
@@ -1409,8 +1409,8 @@ class ClinicalDatabaseService {
         const dataFormatada = d.toLocaleDateString('pt-BR');
         const horaFormatada = d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
         
-        // Mensagem cordial e elegante no padrão da Dra. Cibele
-        const mensagem = `Olá, ${a.paciente_nome}! Aqui é da equipe da Dra. Cibele Cristina. Confirmamos a sua consulta de ${a.servico_nome || 'Consulta Médica'} agendada para ${dataFormatada} às ${horaFormatada} no nosso consultório (Bosque, Rio Branco/AC). Por gentileza, responda com *1 para CONFIRMAR* ou envie uma mensagem caso precise reagendar. Muito obrigado!`;
+        // Mensagem cordial e elegante no padrão da Clínica ELO / Dra. Cibele
+        const mensagem = `Olá, ${a.paciente_nome}! Aqui é da Clínica ELO (Dra. Cibele Cristina). Confirmamos a sua consulta de ${a.servico_nome || 'Consulta Médica'} agendada para ${dataFormatada} às ${horaFormatada} na Rua Maria da Conceição, nº 66 — Conjunto Tangará, Rio Branco/AC. Por gentileza, responda com *1 para CONFIRMAR* ou envie uma mensagem caso precise reagendar. Muito obrigado!`;
         
         // Limpar telefone para padrão internacional
         const foneLimpo = a.paciente_telefone.replace(/\D/g, '');
@@ -1574,7 +1574,7 @@ class ClinicalDatabaseService {
       ...params,
       id: `log-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
       created_at: new Date().toISOString(),
-      ip_ou_origem: params.ip_ou_origem || 'Sessão Web Segura (Rio Branco / Bosque)'
+      ip_ou_origem: params.ip_ou_origem || 'Sessão Web Segura (Clínica ELO — Rio Branco/AC)'
     };
     logs.unshift(novo);
     // Mantém os últimos 500 logs locais

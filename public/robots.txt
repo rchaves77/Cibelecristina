@@ -1,7 +1,15 @@
-# robots.txt para Dra. Cibele Cristina - Médica de Família em Rio Branco - AC
+# robots.txt — Clínica Elo | Dra. Cibele Cristina (Rio Branco - AC)
 User-agent: *
 Allow: /
 Disallow: /sistema/
 Disallow: /login
+Disallow: /reset-senha
+Disallow: /painel
+Disallow: /painel-master
+Disallow: /painel-admin
+Disallow: /atendimento-medico
+Disallow: /validar
+Disallow: /validacao
+Disallow: /api/
 
 Sitemap: https://dracibelecristina.med.br/sitemap.xml
