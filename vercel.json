@@ -1,6 +1,20 @@
 {
   "buildCommand": "vite build",
   "outputDirectory": "dist",
+  "headers": [
+    {
+      "source": "/llms.txt",
+      "headers": [
+        { "key": "Content-Type", "value": "text/plain; charset=utf-8" }
+      ]
+    },
+    {
+      "source": "/.well-known/ard.json",
+      "headers": [
+        { "key": "Content-Type", "value": "application/json; charset=utf-8" }
+      ]
+    }
+  ],
   "redirects": [
     {
       "source": "/lavagem-de-ouvido-rio-branco.html",
@@ -15,7 +29,7 @@
   ],
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/((?!llms\\.txt|\\.well-known/.*|.*\\..*).*)",
       "destination": "/index.html"
     }
   ]

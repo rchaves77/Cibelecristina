@@ -122,6 +122,10 @@ textarea:focus-visible,
   gap: var(--space-3);
 }
 
+.grid-12 > * {
+  min-width: 0;
+}
+
 .col-span-12 { grid-column: span 12 / span 12; }
 .col-span-8  { grid-column: span 8 / span 8; }
 .col-span-7  { grid-column: span 7 / span 7; }
@@ -418,14 +422,18 @@ textarea:focus-visible,
   border: 1px solid var(--accent);
   padding: 12px 26px;
   min-height: 46px;
+  max-width: 100%;
   border-radius: 9999px;
   text-decoration: none;
+  text-align: center;
+  line-height: 1.3;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   white-space: nowrap;
   flex-shrink: 0;
+  touch-action: manipulation;
   transition: transform var(--duration-interactive) ease-out,
               background-color var(--duration-interactive) ease-out,
               box-shadow var(--duration-interactive) ease-out;
@@ -445,14 +453,18 @@ textarea:focus-visible,
   border: 1px solid var(--accent-gold);
   padding: 13px 28px;
   min-height: 48px;
+  max-width: 100%;
   border-radius: 9999px;
   text-decoration: none;
+  text-align: center;
+  line-height: 1.3;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   white-space: nowrap;
   flex-shrink: 0;
+  touch-action: manipulation;
   transition: transform var(--duration-interactive) ease-out,
               background-color var(--duration-interactive) ease-out,
               box-shadow var(--duration-interactive) ease-out;
@@ -472,15 +484,19 @@ textarea:focus-visible,
   border: 1px solid var(--border-strong);
   padding: 12px 24px;
   min-height: 46px;
+  max-width: 100%;
   border-radius: 9999px;
   font-weight: 600;
   text-decoration: none;
+  text-align: center;
+  line-height: 1.3;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   white-space: nowrap;
   flex-shrink: 0;
+  touch-action: manipulation;
   transition: background-color var(--duration-interactive) ease-out,
               border-color var(--duration-interactive) ease-out,
               color var(--duration-interactive) ease-out,
@@ -899,9 +915,10 @@ textarea:focus-visible,
 
 .service-meta {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 4px 8px;
   font-size: 0.8125rem;
   color: var(--accent-gold-dark);
   font-weight: 600;
@@ -928,6 +945,7 @@ textarea:focus-visible,
 }
 
 .service-link {
+  width: 100%;
   color: var(--text);
   font-weight: 700;
   font-size: 0.875rem;
@@ -939,6 +957,7 @@ textarea:focus-visible,
   padding-top: var(--space-2);
   min-height: 44px;
   border-top: 1px solid var(--border);
+  touch-action: manipulation;
   transition: color var(--duration-interactive) ease-out;
 }
 
@@ -1254,14 +1273,19 @@ textarea:focus-visible,
   color: #FAF7F0 !important;
   font-size: 0.875rem;
   font-weight: 600;
-  padding: 10px 18px;
+  padding: 11px 18px;
   min-height: 44px;
+  width: 100%;
+  max-width: 100%;
   border-radius: 9999px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
+  text-align: center;
+  line-height: 1.3;
   text-decoration: none;
+  touch-action: manipulation;
   transition: background-color var(--duration-interactive) ease-out,
               transform var(--duration-interactive) ease-out;
 }
@@ -1284,6 +1308,7 @@ textarea:focus-visible,
   gap: 6px;
   padding: 8px 0;
   min-height: 44px;
+  touch-action: manipulation;
   transition: color var(--duration-interactive) ease-out;
 }
 
@@ -1312,11 +1337,15 @@ textarea:focus-visible,
   color: var(--text);
   padding: 12px 28px;
   min-height: 46px;
+  max-width: 100%;
   border: 1.5px solid var(--text);
   border-radius: 9999px;
   background: var(--surface);
   cursor: pointer;
   font-family: inherit;
+  text-align: center;
+  line-height: 1.3;
+  touch-action: manipulation;
   transition: background-color var(--duration-interactive) ease-out,
               color var(--duration-interactive) ease-out,
               transform var(--duration-interactive) ease-out;
@@ -2059,18 +2088,32 @@ textarea:focus-visible,
 
   .fh-scope-nav {
     flex-direction: row;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    max-width: 100%;
     border-top: none;
     gap: 8px;
+    padding: 4px 0 8px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+  }
+
+  .fh-scope-nav::-webkit-scrollbar {
+    display: none;
   }
 
   .fh-scope-tab {
+    flex: 0 0 auto;
     width: auto;
+    white-space: nowrap;
     border: 1px solid var(--border);
     border-radius: 9999px;
-    padding: 8px 16px;
-    min-height: 40px;
+    padding: 9px 16px;
+    min-height: 42px;
     font-size: 0.8125rem;
+    scroll-snap-align: start;
+    touch-action: manipulation;
   }
 
   .fh-scope-tab.active {
@@ -2097,6 +2140,14 @@ textarea:focus-visible,
 }
 
 @media (max-width: 768px) {
+  .sticky-layer {
+    min-height: auto;
+  }
+
+  .sticky-layer-inner {
+    transform: scale(calc(1 - var(--overlap-progress, 0) * 0.02));
+  }
+
   .overlap-sheet,
   .overlap-footer-layer {
     border-radius: 22px 22px 0 0;
@@ -2112,15 +2163,37 @@ textarea:focus-visible,
   }
 
   .category-filter-bar {
-    border-radius: 16px;
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    width: 100%;
+    max-width: 100%;
+    justify-content: flex-start;
+    border-radius: 14px;
+    padding: 6px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .category-filter-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cat-filter-btn {
+    flex: 0 0 auto;
+    touch-action: manipulation;
   }
 
   .coverage-list {
     grid-template-columns: 1fr;
   }
 
+  .site-footer {
+    padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+  }
+
   .back-to-top-btn {
-    bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(20px + env(safe-area-inset-bottom, 0px));
     left: 16px;
     right: auto;
     width: 44px;
@@ -2128,10 +2201,128 @@ textarea:focus-visible,
   }
 
   .whatsapp-float-btn {
-    bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(20px + env(safe-area-inset-bottom, 0px));
     right: 16px;
     width: 52px;
     height: 52px;
+  }
+}
+
+@media (max-width: 640px) {
+  .header-inner {
+    padding: 10px var(--space-2);
+    gap: var(--space-2);
+  }
+
+  .brand-name {
+    font-size: 1.3125rem;
+  }
+
+  .hero-wrap,
+  .hero-section {
+    padding: var(--space-3) 0 var(--space-5);
+  }
+
+  .hero-title {
+    font-size: clamp(2.125rem, 9vw, 2.75rem);
+    line-height: 1.06;
+  }
+
+  .hero-affective-quote {
+    font-size: 1.1875rem;
+  }
+
+  .hero-sub {
+    font-size: 0.9375rem;
+    margin-bottom: var(--space-3);
+  }
+
+  .fh-hero-media {
+    min-height: 320px;
+    max-height: 380px;
+  }
+
+  .fh-hero-medallion {
+    width: 68px;
+    height: 68px;
+    top: 12px;
+    right: 12px;
+  }
+
+  .fh-hero-caption {
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
+  }
+
+  .fh-hero-caption strong {
+    font-size: 1.1875rem;
+  }
+
+  .section-wrap {
+    padding: var(--space-5) var(--space-2) var(--space-6);
+  }
+
+  .section-head {
+    margin-bottom: var(--space-4);
+  }
+
+  /* Contenção absoluta + ergonomia touch para todos os botões no mobile */
+  .btn-gold,
+  .btn-champagne,
+  .btn-outline-gold,
+  .btn-outline,
+  .featured-btn-wa,
+  .view-all-link {
+    white-space: normal;
+    overflow-wrap: break-word;
+    flex-shrink: 1;
+    padding: 12px 18px;
+    min-height: 48px;
+    font-size: 0.875rem;
+    max-width: 100%;
+  }
+
+  .hero-actions,
+  .lavagem-cta-group {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    gap: 10px;
+  }
+
+  .hero-actions > a,
+  .hero-actions > button,
+  .lavagem-cta-group > a,
+  .lavagem-cta-group > button,
+  .story-body .btn-champagne,
+  .featured-footer-cta .view-all-link,
+  .section-wrap .btn-outline-gold,
+  .procedure-card .btn-gold,
+  .coverage-panel .btn-outline-gold,
+  .contact-action-panel .btn-gold {
+    width: 100%;
+  }
+
+  .service-card,
+  .procedure-card,
+  .coverage-panel,
+  .story-medallion-frame {
+    padding: 20px 18px;
+  }
+
+  .contact-info-panel,
+  .contact-action-panel {
+    padding: 24px 18px;
+  }
+
+  .faq-question {
+    font-size: 1.125rem;
+    padding: 16px 0;
+  }
+
+  .modal-content-card {
+    padding: 22px 18px;
   }
 }
 

@@ -60,6 +60,27 @@ app.get('/favicon.ico', (_req, res) => {
   res.status(204).end();
 });
 
+app.get('/llms.txt', (_req, res) => {
+  const filePath = path.join(process.cwd(), 'public', 'llms.txt');
+  if (fs.existsSync(filePath)) {
+    res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+    return res.sendFile(filePath);
+  }
+  res.status(404).end();
+});
+
+app.get('/.well-known/ard.json', (_req, res) => {
+  const filePath = path.join(process.cwd(), 'public', '.well-known', 'ard.json');
+  if (fs.existsSync(filePath)) {
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    return res.sendFile(filePath);
+  }
+  res.status(404).end();
+});
+
 app.get('/lavagem-de-ouvido-rio-branco.html', (_req, res) => {
   res.redirect(301, '/lavagem-de-ouvido-rio-branco');
 });

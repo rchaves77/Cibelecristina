@@ -142,6 +142,13 @@ export function LavagemOuvidoPage() {
               <span>Agendar no WhatsApp</span>
             </a>
           </div>
+
+          <Link
+            to="/"
+            className="min-[1081px]:hidden inline-flex items-center gap-1.5 text-sm font-semibold text-[#1C2114] px-3 py-2 rounded-full border border-[#E2DAC6] bg-white whitespace-nowrap shrink-0"
+          >
+            <span>← Início</span>
+          </Link>
         </div>
       </header>
 
@@ -175,7 +182,7 @@ export function LavagemOuvidoPage() {
               Avaliação prévia com otoscópio · Irrigação suave à temperatura corporal · Orientação de preparo prévio
             </p>
 
-            <div className="flex flex-wrap gap-4 justify-center">
+            <div className="flex flex-wrap gap-3 justify-center lavagem-cta-group">
               <a
                 href={waBookingUrl}
                 target="_blank"
@@ -363,7 +370,7 @@ export function LavagemOuvidoPage() {
               <p className="text-sm text-[#505842] mb-6">
                 WhatsApp: <strong className="text-[#333D22]">{DOCTOR_INFO.phone}</strong> · {DOCTOR_INFO.schedulingNote}
               </p>
-              <div className="flex flex-wrap gap-3 justify-center">
+              <div className="flex flex-wrap gap-3 justify-center lavagem-cta-group">
                 <a href={waBookingUrl} target="_blank" rel="noopener noreferrer" className="btn-gold">
                   Agendar no WhatsApp
                 </a>
