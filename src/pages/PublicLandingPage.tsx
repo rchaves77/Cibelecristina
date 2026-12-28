@@ -535,6 +535,8 @@ export function PublicLandingPage() {
                     <p className="hero-eyebrow">
                       <span>{DOCTOR_INFO.clinicName}</span>
                       <span aria-hidden="true">·</span>
+                      <span>Clínica Geral</span>
+                      <span aria-hidden="true">·</span>
                       <span>{DOCTOR_INFO.specialty}</span>
                       <span aria-hidden="true">·</span>
                       <span>Rio Branco, Acre</span>
