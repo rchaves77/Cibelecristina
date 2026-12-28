@@ -54,6 +54,7 @@ export function usePageSeo({
     upsertCanonical(canonicalUrl);
 
     upsertMeta('meta[property="og:type"]', 'property', 'og:type', ogType);
+    upsertMeta('meta[property="og:site_name"]', 'property', 'og:site_name', 'Clínica Elo - O Cuidado que cria vínculos');
     upsertMeta('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
     upsertMeta('meta[property="og:title"]', 'property', 'og:title', title);
     upsertMeta('meta[property="og:description"]', 'property', 'og:description', description);

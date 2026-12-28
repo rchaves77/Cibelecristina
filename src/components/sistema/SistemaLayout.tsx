@@ -48,8 +48,8 @@ export const SistemaLayout: React.FC<SistemaLayoutProps> = ({ children }) => {
   const isCibeleAdm = currentUser.id === 'perfil-cibeleadm' || currentUser.usuario === 'cibeleadm' || (isCibele && currentUser.role === 'admin' && !isSuperUser);
 
   usePageSeo({
-    title: 'Sistema Clínico | Clínica ELO',
-    description: 'Área restrita de gestão clínica e atendimento da Clínica ELO.',
+    title: 'Sistema Clínico | Clínica Elo - O Cuidado que cria vínculos',
+    description: 'Área restrita de gestão clínica e atendimento da Clínica Elo - O Cuidado que cria vínculos.',
     canonicalPath: location.pathname,
     robots: 'noindex, nofollow',
   });

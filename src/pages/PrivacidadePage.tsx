@@ -5,9 +5,9 @@ import { usePageSeo } from '../hooks/usePageSeo';
 
 export function PrivacidadePage() {
   usePageSeo({
-    title: 'Política de Privacidade (LGPD) | Clínica ELO',
+    title: 'Política de Privacidade (LGPD) | Clínica Elo - O Cuidado que cria vínculos',
     description:
-      'Política de Privacidade e Proteção de Dados da Clínica ELO — Dra. Cibele Cristina (CRM-AC 1810 | RQE 1078) em conformidade com a LGPD e o CFM.',
+      'Política de Privacidade e Proteção de Dados da Clínica Elo - O Cuidado que cria vínculos — Dra. Cibele Cristina (CRM-AC 1810 | RQE 1078) em conformidade com a LGPD e o CFM.',
     canonicalPath: '/privacidade',
     robots: 'index, follow',
     ogType: 'website',

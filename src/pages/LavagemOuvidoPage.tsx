@@ -86,9 +86,9 @@ export function LavagemOuvidoPage() {
   );
 
   usePageSeo({
-    title: 'Lavagem de Ouvido em Rio Branco - AC | Clínica ELO',
+    title: 'Lavagem de Ouvido em Rio Branco - AC | Clínica Elo - O Cuidado que cria vínculos',
     description:
-      'Avaliação otoscópica e lavagem otológica em Rio Branco - AC na Clínica ELO, com a Dra. Cibele Cristina (CRM-AC 1810 | RQE 1078). Conjunto Tangará, hora marcada.',
+      'Avaliação otoscópica e lavagem otológica em Rio Branco - AC na Clínica Elo - O Cuidado que cria vínculos, com a Dra. Cibele Cristina (CRM-AC 1810 | RQE 1078). Conjunto Tangará, hora marcada.',
     canonicalPath: '/lavagem-de-ouvido-rio-branco',
     robots: 'index, follow',
     ogType: 'article',

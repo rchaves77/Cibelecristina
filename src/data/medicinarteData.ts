@@ -70,9 +70,10 @@ export function buildClinicWhatsAppUrl(message: string): string {
 }
 
 export const DOCTOR_INFO = {
-  clinicName: 'Clínica ELO',
-  clinicFullName: 'Clínica ELO — Medicina de Família e Comunidade',
-  clinicSlogan: 'O cuidado que cria vínculos.',
+  siteTitle: 'Clínica Elo - O Cuidado que cria vínculos',
+  clinicName: 'Clínica Elo',
+  clinicFullName: 'Clínica Elo - O Cuidado que cria vínculos',
+  clinicSlogan: 'O Cuidado que cria vínculos',
   clinicSubSlogan: 'Cuidando de você, da sua história e de quem você ama.',
   name: 'Dra. Cibele Cristina',
   prefix: 'Dra.',
@@ -80,7 +81,7 @@ export const DOCTOR_INFO = {
   crm: 'CRM-AC 1810',
   rqe: 'RQE 1078',
   specialty: 'Medicina de Família e Comunidade',
-  clinicLegalName: 'Clínica ELO — Medicina de Família e Comunidade',
+  clinicLegalName: 'Clínica Elo — Medicina de Família e Comunidade',
   clinicCrmPj: '',
   technicalDirector: 'Dra. Cibele Cristina — CRM-AC 1810 / RQE 1078',
   phone: '(68) 99208-9559',

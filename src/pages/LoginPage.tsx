@@ -48,8 +48,8 @@ export const LoginPage: React.FC = () => {
   const [showForgotModal, setShowForgotModal] = useState(false);
 
   usePageSeo({
-    title: 'Acesso Seguro ao Sistema Clínico | Clínica ELO',
-    description: 'Acesso restrito aos colaboradores da Clínica ELO — Medicina de Família e Comunidade.',
+    title: 'Acesso ao Sistema | Clínica Elo - O Cuidado que cria vínculos',
+    description: 'Acesso restrito aos colaboradores da Clínica Elo - O Cuidado que cria vínculos.',
     canonicalPath: '/login',
     robots: 'noindex, nofollow',
   });

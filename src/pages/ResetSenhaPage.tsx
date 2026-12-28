@@ -33,8 +33,8 @@ export const ResetSenhaPage: React.FC = () => {
   const [targetPerfil, setTargetPerfil] = useState<any>(null);
 
   usePageSeo({
-    title: 'Redefinir Senha | Clínica ELO',
-    description: 'Redefinição de credenciais do sistema clínico da Clínica ELO.',
+    title: 'Redefinir Senha | Clínica Elo - O Cuidado que cria vínculos',
+    description: 'Redefinição de credenciais do sistema clínico da Clínica Elo - O Cuidado que cria vínculos.',
     canonicalPath: '/reset-senha',
     robots: 'noindex, nofollow',
   });

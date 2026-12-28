@@ -78,9 +78,9 @@ export function PublicLandingPage() {
   );
 
   usePageSeo({
-    title: 'Clínica ELO — Medicina de Família e Comunidade | Rio Branco, AC',
+    title: 'Clínica Elo - O Cuidado que cria vínculos',
     description:
-      'Clínica ELO em Rio Branco - AC: Medicina de Família e Comunidade. Consultas, check-up individualizado, doenças crônicas e lavagem otológica com hora marcada.',
+      'Clínica Elo - O Cuidado que cria vínculos. Medicina de Família e Comunidade em Rio Branco - AC: consultas, check-up individualizado, doenças crônicas e lavagem otológica com hora marcada.',
     canonicalPath: '/',
     robots: 'index, follow',
     ogType: 'website',
@@ -541,7 +541,7 @@ export function PublicLandingPage() {
                     </p>
 
                     <h1 className="hero-title">
-                      O cuidado que cria <em>vínculos.</em>
+                      O Cuidado que cria <em>vínculos.</em>
                     </h1>
 
                     <p className="hero-affective-quote">
@@ -953,7 +953,7 @@ export function PublicLandingPage() {
                     <div className="story-medallion-frame">
                       <img
                         src={DOCTOR_INFO.logoImage}
-                        alt="Brasão oficial da Clínica ELO — O cuidado que cria vínculos"
+                        alt="Brasão oficial da Clínica Elo - O Cuidado que cria vínculos"
                         width={224}
                         height={224}
                         loading="lazy"

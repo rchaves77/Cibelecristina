@@ -1,6 +1,6 @@
-# Clínica ELO — Medicina de Família e Comunidade
+# Clínica Elo - O Cuidado que cria vínculos
 
-> Atendimento médico e Medicina de Família e Comunidade em Rio Branco, Acre (Clínica ELO — O cuidado que cria vínculos).
+> Atendimento médico e Medicina de Família e Comunidade em Rio Branco, Acre (Clínica Elo - O Cuidado que cria vínculos).
 
 - Domínio principal: https://dracibelecristina.med.br/
 - Deploy Vercel: https://cibelecristina.vercel.app/

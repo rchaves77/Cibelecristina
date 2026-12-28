@@ -5,8 +5,8 @@ import { usePageSeo } from '../hooks/usePageSeo';
 
 export function NotFoundPage() {
   usePageSeo({
-    title: 'Página não encontrada (404) | Clínica ELO',
-    description: 'A página solicitada não foi localizada no site da Clínica ELO — Medicina de Família e Comunidade em Rio Branco, AC.',
+    title: 'Página não encontrada (404) | Clínica Elo - O Cuidado que cria vínculos',
+    description: 'A página solicitada não foi localizada no site da Clínica Elo - O Cuidado que cria vínculos em Rio Branco, AC.',
     canonicalPath: '/404',
     robots: 'noindex, nofollow',
   });

@@ -149,8 +149,8 @@ export const ValidarAtestadoPage: React.FC = () => {
   };
 
   usePageSeo({
-    title: 'Validador de Documentos Médicos | Clínica ELO',
-    description: 'Validador oficial de autenticidade de documentos médicos emitidos pela Clínica ELO em Rio Branco - AC.',
+    title: 'Validador de Documentos Médicos | Clínica Elo - O Cuidado que cria vínculos',
+    description: 'Validador oficial de autenticidade de documentos médicos emitidos pela Clínica Elo - O Cuidado que cria vínculos em Rio Branco - AC.',
     canonicalPath: '/validar',
     robots: 'noindex, nofollow',
   });

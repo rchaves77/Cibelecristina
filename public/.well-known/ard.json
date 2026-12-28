@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0",
-  "name": "Clínica ELO — Medicina de Família e Comunidade",
-  "description": "Atendimento médico e Medicina de Família e Comunidade em Rio Branco, Acre (Clínica ELO).",
+  "name": "Clínica Elo - O Cuidado que cria vínculos",
+  "description": "Atendimento médico e Medicina de Família e Comunidade em Rio Branco, Acre (Clínica Elo - O Cuidado que cria vínculos).",
   "url": "https://dracibelecristina.med.br/",
   "provider": {
-    "name": "Clínica ELO",
+    "name": "Clínica Elo",
     "areaServed": "Rio Branco, Acre, Brazil"
   },
   "resources": [
