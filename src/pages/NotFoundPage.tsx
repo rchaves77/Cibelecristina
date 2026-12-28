@@ -22,10 +22,10 @@ export function NotFoundPage() {
           <Link to="/" className="brand-wrap" aria-label="Voltar à página inicial da Clínica ELO">
             <img
               src={DOCTOR_INFO.logoMarkImage}
-              alt="Símbolo da Clínica ELO"
+              alt="Logotipo da Clínica ELO"
               width={40}
               height={40}
-              className="w-10 h-10 rounded-full shrink-0"
+              className="w-10 h-10 rounded-full object-cover shrink-0 shadow-xs"
             />
             <span className="brand-name">{DOCTOR_INFO.clinicName}</span>
           </Link>
@@ -39,7 +39,7 @@ export function NotFoundPage() {
             alt="Logotipo oficial da Clínica ELO — Dra. Cibele Cristina"
             width={112}
             height={112}
-            className="w-28 h-28 mx-auto mb-6"
+            className="w-28 h-28 mx-auto mb-6 rounded-full object-cover shadow-sm"
           />
           <p className="section-kicker">Erro 404</p>
           <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[#333D22] mb-4">

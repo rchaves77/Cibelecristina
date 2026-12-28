@@ -91,8 +91,10 @@ export const DOCTOR_INFO = {
   schedulingNote: 'Atendimento com hora marcada.',
   googleMapsUrl:
     'https://maps.google.com/?q=Rua+Maria+da+Concei%C3%A7%C3%A3o,+66+-+Conjunto+Tangar%C3%A1,+Rio+Branco+-+AC',
-  logoImage: '/logo-clinica-elo.svg',
-  logoMarkImage: '/logo-elo-mark.svg',
+  logoImage:
+    '/assets/aistudio/__Cl_nica_Elo_Rio_Branco__Dra._Cibele_Cristina__M_dica_de_Fam_lia_Rio_Branco_AC__Conjunto_Tangar__Rio_Branco__Medicina_de_Fam_lia_e_Comunidade__check-up_Rio_Branco__lavagem_otol_gica_Rio_Branco_68250274.jpeg',
+  logoMarkImage:
+    '/assets/aistudio/__Cl_nica_Elo_Rio_Branco__Dra._Cibele_Cristina__M_dica_de_Fam_lia_Rio_Branco_AC__Conjunto_Tangar__Rio_Branco__Medicina_de_Fam_lia_e_Comunidade__check-up_Rio_Branco__lavagem_otol_gica_Rio_Branco_68250274.jpeg',
   doctorImage: '/dra-cibele-cristina-medica-familia-rio-branco.webp',
   doctorImageFallback: '/dra-cibele-cristina-medica-familia-rio-branco.jpg',
 };

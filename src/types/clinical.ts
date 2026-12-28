@@ -120,6 +120,7 @@ export interface ProntuarioRegistro {
   avaliacao?: string;
   plano?: string;
   diagnostico_cid?: string;
+  diagnosticos_cid?: string[];
   historico?: Record<string, any>;
   adendos?: AdendoEvolucao[]; // Imutabilidade CFM: histórico de retificações preservando o original
   created_at: string;

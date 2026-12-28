@@ -176,7 +176,7 @@ export const ValidarAtestadoPage: React.FC = () => {
           <img 
             src={DOCTOR_INFO.logoImage} 
             alt="Logotipo Clínica ELO" 
-            className="w-24 h-24 rounded-full object-contain mb-3 mx-auto shadow-sm"
+            className="w-24 h-24 rounded-full object-cover mb-3 mx-auto shadow-sm"
           />
           <h1 className="font-serif font-bold text-xl sm:text-2xl text-stone-900">
             {DOCTOR_INFO.clinicName}

@@ -181,7 +181,7 @@ export const SistemaLayout: React.FC<SistemaLayoutProps> = ({ children }) => {
           <img 
             src={DOCTOR_INFO.logoMarkImage} 
             alt="Logo Clínica ELO" 
-            className="w-10 h-10 rounded-full object-contain bg-[#FAF8F5] p-0.5 border border-[#C5A059]/60 shadow-md shrink-0"
+            className="w-10 h-10 rounded-full object-cover border border-[#C5A059]/60 shadow-md shrink-0"
           />
           <div className="min-w-0">
             <h1 className="font-serif font-semibold text-sm tracking-wide text-white truncate">
@@ -354,7 +354,7 @@ export const SistemaLayout: React.FC<SistemaLayoutProps> = ({ children }) => {
           <img 
             src={DOCTOR_INFO.logoMarkImage} 
             alt="Logo Clínica ELO" 
-            className="w-8 h-8 rounded-full object-contain bg-[#FAF8F5] p-0.5 border border-[#C5A059]/60 shrink-0"
+            className="w-8 h-8 rounded-full object-cover border border-[#C5A059]/60 shrink-0"
           />
           <div className="min-w-0">
             <h1 className="font-serif font-semibold text-xs text-white truncate">{DOCTOR_INFO.clinicName}</h1>
@@ -423,7 +423,7 @@ export const SistemaLayout: React.FC<SistemaLayoutProps> = ({ children }) => {
                 <img
                   src={DOCTOR_INFO.logoMarkImage}
                   alt="Logo Clínica ELO"
-                  className="w-7 h-7 rounded-full object-contain bg-[#FAF8F5] p-0.5 border border-[#C5A059]/60 shrink-0"
+                  className="w-7 h-7 rounded-full object-cover border border-[#C5A059]/60 shrink-0"
                 />
                 <span className="font-serif font-bold text-[#C5A059] truncate">{DOCTOR_INFO.clinicName}</span>
               </div>

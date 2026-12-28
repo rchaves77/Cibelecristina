@@ -18,9 +18,9 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAdmin, onOpenBooking, onOp
           <div className="space-y-4">
             <div className="flex items-center gap-3">
               <img 
-                src="/logo-elo-mark.svg" 
+                src="/assets/aistudio/__Cl_nica_Elo_Rio_Branco__Dra._Cibele_Cristina__M_dica_de_Fam_lia_Rio_Branco_AC__Conjunto_Tangar__Rio_Branco__Medicina_de_Fam_lia_e_Comunidade__check-up_Rio_Branco__lavagem_otol_gica_Rio_Branco_68250274.jpeg" 
                 alt="Logo Clínica ELO" 
-                className="w-11 h-11 rounded-full object-contain bg-[#FAF8F5] p-0.5 border border-[#C5A059]/60 shadow-xs"
+                className="w-11 h-11 rounded-full object-cover border border-[#C5A059]/60 shadow-xs"
               />
               <div>
                 <span className="block font-serif italic font-bold text-white text-base leading-tight">

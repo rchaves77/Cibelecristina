@@ -84,6 +84,7 @@ export const ProntuarioPage: React.FC = () => {
     plano: '',
     diagnostico_cid: ''
   });
+  const [cidsSelecionados, setCidsSelecionados] = useState<string[]>([]);
 
   // Modal de Adendo / Retificação de Evolução (Imutabilidade CFM)
   const [showAdendoModal, setShowAdendoModal] = useState(false);
@@ -215,11 +216,34 @@ export const ProntuarioPage: React.FC = () => {
     ? atestados.filter(at => at.paciente_nome.toLowerCase().includes(selectedPaciente.nome.toLowerCase()))
     : [];
 
+  const addCidToEvolucao = (rawCid: string) => {
+    const resolved = resolveCidString(rawCid).trim();
+    if (!resolved) return;
+    setCidsSelecionados((prev) => {
+      const normalizedNew = resolved.toLowerCase();
+      if (prev.some((item) => item.toLowerCase() === normalizedNew)) {
+        return prev;
+      }
+      return [...prev, resolved];
+    });
+    setNovaEvolucao((prev) => ({ ...prev, diagnostico_cid: '' }));
+  };
+
+  const removeCidFromEvolucao = (indexToRemove: number) => {
+    setCidsSelecionados((prev) => prev.filter((_, idx) => idx !== indexToRemove));
+  };
+
   const handleAddEvolucao = (e: React.FormEvent) => {
     e.preventDefault();
     if (!selectedPaciente || !canAccessSoap) return;
 
-    const resolvedCid = resolveCidString(novaEvolucao.diagnostico_cid);
+    const listaFinalCids = [...cidsSelecionados];
+    const pendente = resolveCidString(novaEvolucao.diagnostico_cid).trim();
+    if (pendente && !listaFinalCids.some((item) => item.toLowerCase() === pendente.toLowerCase())) {
+      listaFinalCids.push(pendente);
+    }
+
+    const diagnosticoUnificado = listaFinalCids.join(' ; ');
 
     clinicalDb.saveProntuario({
       paciente_id: selectedPaciente.id,
@@ -228,7 +252,8 @@ export const ProntuarioPage: React.FC = () => {
       objetivo: novaEvolucao.objetivo,
       avaliacao: novaEvolucao.avaliacao,
       plano: novaEvolucao.plano,
-      diagnostico_cid: resolvedCid
+      diagnostico_cid: diagnosticoUnificado,
+      diagnosticos_cid: listaFinalCids
     });
 
     setNovaEvolucao({
@@ -238,6 +263,7 @@ export const ProntuarioPage: React.FC = () => {
       plano: '',
       diagnostico_cid: ''
     });
+    setCidsSelecionados([]);
 
     setFeedback('Evolução clínica SOAP registrada com sucesso e preservada permanentemente!');
     reloadData();
@@ -730,21 +756,67 @@ export const ProntuarioPage: React.FC = () => {
             </div>
           </div>
 
-          {/* DIAGNÓSTICO CID-10 COM BUSCA INSTANTÂNEA */}
-          <div className="pt-2">
-            <div className="flex items-center justify-between mb-1.5">
+          {/* DIAGNÓSTICOS CID-10 (MÚLTIPLOS) COM BUSCA INSTANTÂNEA */}
+          <div className="pt-2 space-y-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <label className="text-xs font-bold text-stone-800 flex items-center gap-2">
-                <BookOpen size={14} className="text-[#1A3C34]" />
-                <span>Diagnóstico de Conclusão / Hipótese (CID-10)</span>
+                <BookOpen size={14} className="text-[#1A3C34] shrink-0" />
+                <span>Diagnósticos / Hipóteses (CID-10)</span>
               </label>
+              {cidsSelecionados.length > 0 && (
+                <span className="text-[11px] font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
+                  {cidsSelecionados.length} {cidsSelecionados.length === 1 ? 'CID adicionado' : 'CIDs adicionados'}
+                </span>
+              )}
             </div>
-            <CidAutocompleteInput
-              value={novaEvolucao.diagnostico_cid}
-              onChange={(val) => setNovaEvolucao({ ...novaEvolucao, diagnostico_cid: val })}
-              placeholder="Digite código sem ponto (ex: k041, j00) ou patologia (ex: gripe, cerume)..."
-            />
-            <p className="text-[11px] text-stone-400 mt-1">
-              Digite o código sem ponto (ex: k041) ou a doença para buscar.
+
+            <div className="flex flex-col sm:flex-row gap-2 items-stretch sm:items-start">
+              <div className="flex-1 min-w-0">
+                <CidAutocompleteInput
+                  value={novaEvolucao.diagnostico_cid}
+                  onChange={(val) => setNovaEvolucao((prev) => ({ ...prev, diagnostico_cid: val }))}
+                  onSelectCid={(item) => addCidToEvolucao(`${item.cid10} - ${item.nome}`)}
+                  placeholder="Busque e selecione quantos CIDs forem necessários (ex: i10, e11, j00)..."
+                />
+              </div>
+              <button
+                type="button"
+                onClick={() => addCidToEvolucao(novaEvolucao.diagnostico_cid)}
+                disabled={!novaEvolucao.diagnostico_cid.trim()}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#1A3C34] hover:bg-[#142E28] disabled:bg-stone-200 disabled:text-stone-400 text-white text-xs font-semibold transition-colors cursor-pointer disabled:cursor-not-allowed shrink-0"
+              >
+                <Plus size={14} />
+                <span>Adicionar CID</span>
+              </button>
+            </div>
+
+            {cidsSelecionados.length > 0 && (
+              <div className="flex flex-wrap gap-2 pt-1">
+                {cidsSelecionados.map((cidItem, idx) => (
+                  <div
+                    key={`${cidItem}-${idx}`}
+                    className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#C5A059]/15 border border-[#C5A059]/40 text-stone-900 text-xs max-w-full"
+                  >
+                    <span className="font-mono font-bold text-[10px] px-1.5 py-0.5 rounded bg-[#1A3C34] text-white shrink-0">
+                      {idx === 0 && cidsSelecionados.length > 1 ? 'Principal' : `#${idx + 1}`}
+                    </span>
+                    <span className="font-medium break-words min-w-0">{cidItem}</span>
+                    <button
+                      type="button"
+                      onClick={() => removeCidFromEvolucao(idx)}
+                      className="p-0.5 rounded-md text-stone-500 hover:text-red-700 hover:bg-red-100/80 transition-colors cursor-pointer shrink-0"
+                      title="Remover CID"
+                      aria-label={`Remover ${cidItem}`}
+                    >
+                      <X size={13} />
+                    </button>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            <p className="text-[11px] text-stone-400">
+              Você pode adicionar quantos CIDs forem necessários nesta evolução — basta selecionar na lista ou clicar em &ldquo;Adicionar CID&rdquo;.
             </p>
           </div>
 

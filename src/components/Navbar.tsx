@@ -79,9 +79,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking, onOpenAdmin, acti
           {/* Brand */}
           <a href="#" className="flex items-center gap-3.5 group">
             <img 
-              src="/logo-elo-mark.svg" 
+              src="/assets/aistudio/__Cl_nica_Elo_Rio_Branco__Dra._Cibele_Cristina__M_dica_de_Fam_lia_Rio_Branco_AC__Conjunto_Tangar__Rio_Branco__Medicina_de_Fam_lia_e_Comunidade__check-up_Rio_Branco__lavagem_otol_gica_Rio_Branco_68250274.jpeg" 
               alt="Logo Clínica ELO" 
-              className="w-11 h-11 rounded-full object-contain bg-[#FAF8F5] p-0.5 border border-[#C5A059]/60 shadow-xs group-hover:border-[#C5A059] transition-all"
+              className="w-11 h-11 rounded-full object-cover border border-[#C5A059]/60 shadow-xs group-hover:border-[#C5A059] transition-all"
             />
             <div className="flex flex-col">
               <span className="text-xl sm:text-2xl font-serif italic text-[#2D5A54] leading-none group-hover:text-[#1A3A36] transition-colors">

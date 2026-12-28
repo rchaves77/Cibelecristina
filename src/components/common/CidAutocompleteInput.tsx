@@ -254,6 +254,7 @@ export const CidAutocompleteInput: React.FC<CidAutocompleteInputProps> = ({
                   <div
                     key={item.id}
                     onMouseEnter={() => setHighlightedIndex(index)}
+                    onMouseDown={(e) => e.preventDefault()}
                     onClick={() => handleSelect(item)}
                     className={`p-3 rounded-xl cursor-pointer transition-colors flex items-start justify-between gap-3 ${
                       isExactCode

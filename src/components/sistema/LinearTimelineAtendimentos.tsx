@@ -261,15 +261,34 @@ export const LinearTimelineAtendimentos: React.FC<LinearTimelineAtendimentosProp
                   {/* 1. EVOLUÇÃO SOAP */}
                   {ev.tipo === 'evolucao' && (
                     <div className="space-y-3">
-                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-stone-600">
+                      <div className="flex flex-wrap items-start justify-between gap-2 text-xs text-stone-600">
                         <span className="font-semibold text-stone-800">
                           Responsável: {ev.dados.profissional_nome || DOCTOR_INFO.fullName}
                         </span>
-                        {ev.dados.diagnostico_cid && (
-                          <span className="px-2 py-0.5 rounded-lg bg-[#C5A059]/20 text-[#8F7030] font-bold font-mono max-w-full break-words">
-                            CID-10: {ev.dados.diagnostico_cid}
-                          </span>
-                        )}
+                        {(() => {
+                          const cidsList: string[] =
+                            Array.isArray(ev.dados.diagnosticos_cid) && ev.dados.diagnosticos_cid.length > 0
+                              ? ev.dados.diagnosticos_cid
+                              : ev.dados.diagnostico_cid
+                              ? String(ev.dados.diagnostico_cid)
+                                  .split(/\s*;\s*|\s*\|\s*/)
+                                  .map((s: string) => s.trim())
+                                  .filter(Boolean)
+                              : [];
+                          if (cidsList.length === 0) return null;
+                          return (
+                            <div className="flex flex-wrap items-center gap-1.5 max-w-full">
+                              {cidsList.map((cidText, idx) => (
+                                <span
+                                  key={`${cidText}-${idx}`}
+                                  className="px-2 py-0.5 rounded-lg bg-[#C5A059]/20 text-[#8F7030] font-bold font-mono max-w-full break-words"
+                                >
+                                  CID-10: {cidText}
+                                </span>
+                              ))}
+                            </div>
+                          );
+                        })()}
                       </div>
 
                       {canAccessSoap ? (

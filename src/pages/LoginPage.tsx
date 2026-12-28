@@ -297,7 +297,7 @@ export const LoginPage: React.FC = () => {
             <img 
               src={DOCTOR_INFO.logoMarkImage} 
               alt="Logo Clínica ELO" 
-              className="w-10 h-10 rounded-full object-contain bg-[#FAF8F5] p-0.5 border border-[#C5A059]/70 shadow-xs shrink-0" 
+              className="w-10 h-10 rounded-full object-cover border border-[#C5A059]/70 shadow-xs shrink-0" 
             />
             <div className="min-w-0">
               <span className="font-serif font-semibold text-sm text-white block leading-tight truncate">
@@ -329,7 +329,7 @@ export const LoginPage: React.FC = () => {
             <img 
               src={DOCTOR_INFO.logoImage} 
               alt="Logotipo Clínica ELO" 
-              className="w-20 h-20 rounded-full object-contain mx-auto mb-2 shadow-md" 
+              className="w-24 h-24 rounded-full object-cover mx-auto mb-2 shadow-md" 
             />
             <h1 className="font-serif font-bold text-xl sm:text-2xl text-white">
               {etapa === 'login' ? 'Acessar Sistema' : 'Primeiro Acesso'}

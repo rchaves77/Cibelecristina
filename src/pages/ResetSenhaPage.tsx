@@ -199,7 +199,7 @@ export const ResetSenhaPage: React.FC = () => {
             <img 
               src={DOCTOR_INFO.logoMarkImage} 
               alt="Logo Clínica ELO" 
-              className="w-10 h-10 rounded-full object-contain bg-[#FAF8F5] p-0.5 border border-[#C5A059] shadow-xs shrink-0" 
+              className="w-10 h-10 rounded-full object-cover border border-[#C5A059] shadow-xs shrink-0" 
             />
             <div className="min-w-0">
               <span className="font-serif font-bold text-base text-white block truncate">
@@ -230,7 +230,7 @@ export const ResetSenhaPage: React.FC = () => {
             <img
               src={DOCTOR_INFO.logoImage}
               alt="Logotipo Clínica ELO"
-              className="w-16 h-16 rounded-full object-contain mx-auto mb-3 shadow-lg"
+              className="w-20 h-20 rounded-full object-cover mx-auto mb-3 shadow-lg"
             />
             <h1 className="font-serif font-bold text-2xl text-white">
               Nova Senha de Acesso

@@ -24,10 +24,10 @@ export function PrivacidadePage() {
           <Link to="/" className="header-brand" aria-label="Voltar para a página inicial da Clínica ELO">
             <img
               src={DOCTOR_INFO.logoMarkImage}
-              alt="Símbolo oficial da Clínica ELO"
+              alt="Logotipo oficial da Clínica ELO"
               width={40}
               height={40}
-              className="w-10 h-10 rounded-full shrink-0"
+              className="w-10 h-10 rounded-full object-cover shrink-0 shadow-xs"
             />
             <span className="brand-name">{DOCTOR_INFO.clinicName}</span>
           </Link>

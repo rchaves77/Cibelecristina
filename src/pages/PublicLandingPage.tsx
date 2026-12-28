@@ -320,10 +320,10 @@ export function PublicLandingPage() {
           <a href="#inicio" className="brand-wrap" aria-label="Página Inicial — Clínica ELO">
             <img
               src={DOCTOR_INFO.logoMarkImage}
-              alt="Símbolo oficial da Clínica ELO"
-              width={38}
-              height={38}
-              className="w-9 h-9 rounded-full shrink-0"
+              alt="Logotipo oficial da Clínica ELO"
+              width={40}
+              height={40}
+              className="w-10 h-10 rounded-full object-cover shrink-0 shadow-xs"
             />
             <span className="brand-name">{DOCTOR_INFO.clinicName}</span>
           </a>
@@ -397,9 +397,9 @@ export function PublicLandingPage() {
             <img
               src={DOCTOR_INFO.logoMarkImage}
               alt="Logo Clínica ELO"
-              width={40}
-              height={40}
-              className="w-10 h-10 rounded-full shrink-0"
+              width={44}
+              height={44}
+              className="w-11 h-11 rounded-full object-cover shrink-0 shadow-xs"
             />
             <div>
               <div className="font-serif font-bold text-lg text-[#1C2114] leading-tight">
@@ -599,10 +599,10 @@ export function PublicLandingPage() {
                         <img
                           src={DOCTOR_INFO.logoImage}
                           alt="Logotipo oficial da Clínica ELO — Medicina de Família e Comunidade — Dra. Cibele Cristina"
-                          width={92}
-                          height={92}
+                          width={96}
+                          height={96}
                           loading="eager"
-                          className="w-full h-full object-contain rounded-full"
+                          className="w-full h-full object-cover rounded-full"
                         />
                       </div>
 
@@ -954,11 +954,11 @@ export function PublicLandingPage() {
                       <img
                         src={DOCTOR_INFO.logoImage}
                         alt="Brasão oficial da Clínica ELO — O cuidado que cria vínculos"
-                        width={220}
-                        height={220}
+                        width={224}
+                        height={224}
                         loading="lazy"
                         decoding="async"
-                        className="w-52 h-52 sm:w-56 sm:h-56 rounded-full"
+                        className="w-52 h-52 sm:w-56 sm:h-56 rounded-full object-cover shadow-lg"
                       />
                       <p className="story-quote-block">“{DOCTOR_INFO.clinicSlogan}”</p>
                       <p className="text-sm text-[#DFD8C6] max-w-xs leading-relaxed">
@@ -1389,11 +1389,11 @@ export function PublicLandingPage() {
                           <div className="flex items-center gap-3 mb-5">
                             <img
                               src={DOCTOR_INFO.logoMarkImage}
-                              alt="Símbolo Clínica ELO"
-                              width={44}
-                              height={44}
+                              alt="Logotipo Clínica ELO"
+                              width={48}
+                              height={48}
                               loading="lazy"
-                              className="w-11 h-11 rounded-full shrink-0"
+                              className="w-12 h-12 rounded-full object-cover shrink-0 shadow-xs"
                             />
                             <div>
                               <div className="font-serif text-xl font-bold text-[#FAF7F0] leading-tight">
@@ -1558,7 +1558,7 @@ export function PublicLandingPage() {
                   width={56}
                   height={56}
                   loading="lazy"
-                  className="w-14 h-14 rounded-full bg-[#FCFBF6] p-0.5 shrink-0"
+                  className="w-14 h-14 rounded-full object-cover shrink-0 shadow-sm"
                 />
                 <div>
                   <div className="font-serif text-lg font-bold text-[#FAF7F0] leading-tight">

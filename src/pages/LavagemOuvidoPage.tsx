@@ -106,10 +106,10 @@ export function LavagemOuvidoPage() {
           <Link to="/" className="header-brand" aria-label="Voltar para a página inicial da Clínica ELO">
             <img
               src={DOCTOR_INFO.logoMarkImage}
-              alt="Símbolo oficial da Clínica ELO"
+              alt="Logotipo oficial da Clínica ELO"
               width={40}
               height={40}
-              className="w-10 h-10 rounded-full shrink-0"
+              className="w-10 h-10 rounded-full object-cover shrink-0 shadow-xs"
             />
             <span className="brand-name">{DOCTOR_INFO.clinicName}</span>
           </Link>
@@ -355,10 +355,10 @@ export function LavagemOuvidoPage() {
               <img
                 src={DOCTOR_INFO.logoImage}
                 alt="Logotipo Clínica ELO — Medicina de Família e Comunidade"
-                width={96}
-                height={96}
+                width={112}
+                height={112}
                 loading="lazy"
-                className="w-24 h-24 mx-auto mb-4 rounded-full"
+                className="w-28 h-28 mx-auto mb-4 rounded-full object-cover shadow-sm"
               />
               <p className="font-serif text-lg font-bold text-[#333D22] mb-1">{DOCTOR_INFO.clinicFullName}</p>
               <p className="text-sm text-[#505842] mb-3">
@@ -434,7 +434,7 @@ export function LavagemOuvidoPage() {
                 width={48}
                 height={48}
                 loading="lazy"
-                className="w-12 h-12 rounded-full bg-[#FCFBF6] p-0.5"
+                className="w-12 h-12 rounded-full object-cover shrink-0 shadow-xs"
               />
               <span className="font-serif text-base text-[#FAF7F0] font-bold">{DOCTOR_INFO.clinicName}</span>
             </div>
