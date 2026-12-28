@@ -184,10 +184,10 @@ export const ValidarAtestadoPage: React.FC = () => {
           <p className="text-xs text-stone-500 mt-1">
             {DOCTOR_INFO.specialty} • Rio Branco - AC
           </p>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 mt-2.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-semibold max-w-full">
+          <p className="inline-flex items-center justify-center gap-1.5 mt-2 text-xs font-semibold text-emerald-800">
             <ShieldCheck size={14} className="text-emerald-700 shrink-0" />
-            <span>Validador Oficial de Documentos Médicos</span>
-          </div>
+            <span>Validador Oficial de Atestados e Documentos</span>
+          </p>
         </div>
 
         {/* CAMPO DE CONSULTA / DIGITAÇÃO DE CÓDIGO */}
@@ -244,28 +244,28 @@ export const ValidarAtestadoPage: React.FC = () => {
 
                 {/* DADOS DO DOCUMENTO */}
                 <div className="space-y-3 divide-y divide-stone-100 text-xs">
-                  <div className="pt-1 flex items-center justify-between">
+                  <div className="pt-1 flex flex-wrap items-center justify-between gap-2">
                     <span className="text-stone-500 font-medium">Tipo de Documento:</span>
                     <span className="font-bold text-stone-900 text-sm">
                       {validacao.tipo_documento}
                     </span>
                   </div>
 
-                  <div className="pt-2.5 flex items-center justify-between">
+                  <div className="pt-2.5 flex flex-wrap items-center justify-between gap-2">
                     <span className="text-stone-500 font-medium">Nome do(a) Paciente:</span>
-                    <span className="font-bold text-stone-900 text-sm">
+                    <span className="font-bold text-stone-900 text-sm break-words">
                       {validacao.paciente_nome}
                     </span>
                   </div>
 
-                  <div className="pt-2.5 flex items-center justify-between">
+                  <div className="pt-2.5 flex flex-wrap items-center justify-between gap-2">
                     <span className="text-stone-500 font-medium">Profissional Emissor(a):</span>
-                    <span className="font-semibold text-stone-800 text-right">
+                    <span className="font-semibold text-stone-800 sm:text-right break-words">
                       {validacao.profissional_nome}
                     </span>
                   </div>
 
-                  <div className="pt-2.5 flex items-center justify-between">
+                  <div className="pt-2.5 flex flex-wrap items-center justify-between gap-2">
                     <span className="text-stone-500 font-medium">Data e Hora de Emissão:</span>
                     <span className="font-medium text-stone-800">
                       {new Date(validacao.created_at).toLocaleDateString('pt-BR')} às{' '}
@@ -274,7 +274,7 @@ export const ValidarAtestadoPage: React.FC = () => {
                   </div>
 
                   {validacao.dias_afastamento !== undefined && validacao.dias_afastamento > 0 && (
-                    <div className="pt-2.5 flex items-center justify-between">
+                    <div className="pt-2.5 flex flex-wrap items-center justify-between gap-2">
                       <span className="text-stone-500 font-medium">Período de Afastamento:</span>
                       <span className="font-bold text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-lg border border-emerald-200">
                         {validacao.dias_afastamento} dia(s)
@@ -283,7 +283,7 @@ export const ValidarAtestadoPage: React.FC = () => {
                   )}
 
                   {validacao.cid && (
-                    <div className="pt-2.5 flex items-center justify-between">
+                    <div className="pt-2.5 flex flex-wrap items-center justify-between gap-2">
                       <span className="text-stone-500 font-medium">CID-10 Registrado:</span>
                       <span className="font-mono font-semibold text-stone-800 bg-stone-100 px-2 py-0.5 rounded">
                         {validacao.cid}
@@ -291,9 +291,9 @@ export const ValidarAtestadoPage: React.FC = () => {
                     </div>
                   )}
 
-                  <div className="pt-2.5 flex items-center justify-between">
+                  <div className="pt-2.5 flex flex-wrap items-center justify-between gap-2">
                     <span className="text-stone-500 font-medium">Código de Autenticação:</span>
-                    <span className="font-mono font-bold text-[#1A3C34] bg-stone-100 px-2 py-0.5 rounded">
+                    <span className="font-mono font-bold text-[#1A3C34] bg-stone-100 px-2 py-0.5 rounded break-all">
                       {validacao.hash_autenticidade}
                     </span>
                   </div>
@@ -328,7 +328,7 @@ export const ValidarAtestadoPage: React.FC = () => {
                   Documento Não Localizado
                 </h3>
                 <p className="text-xs text-stone-500 max-w-md mx-auto leading-relaxed">
-                  O código <code>{codigoInput}</code> não consta nos registros oficiais da Clínica ELO. Verifique se o código ou link foi digitado corretamente ou contate a Clínica ELO.
+                  O código <code className="break-all">{codigoInput}</code> não consta nos registros oficiais da Clínica ELO. Verifique se o código ou link foi digitado corretamente ou contate a Clínica ELO.
                 </p>
               </div>
             )}

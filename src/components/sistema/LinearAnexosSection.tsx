@@ -159,24 +159,19 @@ export const LinearAnexosSection: React.FC<LinearAnexosSectionProps> = ({
   };
 
   return (
-    <div id="secao-anexos" className="bg-white rounded-3xl border border-stone-200 p-6 shadow-2xs space-y-6">
+    <div id="secao-anexos" className="bg-white rounded-2xl sm:rounded-3xl border border-stone-200 p-4 sm:p-6 shadow-2xs space-y-6">
       {/* CABEÇALHO */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-stone-100 pb-4 gap-3">
-        <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-2xl bg-[#1A3C34] text-white flex items-center justify-center font-bold shadow-xs">
+        <div className="flex items-center gap-3 min-w-0">
+          <div className="w-9 h-9 rounded-2xl bg-[#1A3C34] text-white flex items-center justify-center font-bold shadow-xs shrink-0">
             <Paperclip size={18} />
           </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="text-[11px] font-bold text-[#C5A059] uppercase tracking-wider">
-                Passo 4 do Atendimento
-              </span>
-            </div>
+          <div className="min-w-0">
             <h2 className="font-serif font-bold text-lg text-stone-900 leading-tight">
-              ANEXOS DE EXAMES, LAUDOS E FOTOS CLÍNICAS ({anexos.length})
+              Anexos e Exames ({anexos.length})
             </h2>
             <p className="text-xs text-stone-500">
-              Arraste e solte arquivos PDF, JPG ou PNG para enriquecer o prontuário do paciente
+              Envie arquivos PDF, JPG ou PNG para anexar ao prontuário.
             </p>
           </div>
         </div>
@@ -189,10 +184,10 @@ export const LinearAnexosSection: React.FC<LinearAnexosSectionProps> = ({
               fileInputRef.current?.click();
             }
           }}
-          className="px-4 py-2 rounded-xl bg-[#1A3C34] hover:bg-[#142E28] text-white text-xs font-bold flex items-center gap-2 cursor-pointer shadow-xs transition-all shrink-0"
+          className="w-full sm:w-auto px-4 py-2.5 sm:py-2 rounded-xl bg-[#1A3C34] hover:bg-[#142E28] text-white text-xs font-bold inline-flex items-center justify-center gap-2 cursor-pointer shadow-xs transition-all shrink-0"
         >
-          <Upload size={14} />
-          <span>+ Anexar Novo Arquivo</span>
+          <Upload size={14} className="shrink-0" />
+          <span>Anexar Arquivo</span>
         </button>
       </div>
 
@@ -238,16 +233,16 @@ export const LinearAnexosSection: React.FC<LinearAnexosSectionProps> = ({
 
       {/* FORMULÁRIO DE CATEGORIZAÇÃO NO ENVIO */}
       {isFormOpen && novoAnexo.arquivoNome && (
-        <form onSubmit={handleSalvarAnexo} className="p-5 bg-stone-50 rounded-2xl border border-stone-200 space-y-4 animate-in fade-in">
-          <div className="flex items-center justify-between border-b border-stone-200/80 pb-3">
-            <span className="text-xs font-bold text-stone-900 flex items-center gap-1.5">
-              <Sparkles size={14} className="text-[#C5A059]" />
-              Categorização do Arquivo: {novoAnexo.arquivoNome} ({novoAnexo.tamanhoFormatado})
+        <form onSubmit={handleSalvarAnexo} className="p-4 sm:p-5 bg-stone-50 rounded-2xl border border-stone-200 space-y-4 animate-in fade-in">
+          <div className="flex items-start justify-between gap-2 border-b border-stone-200/80 pb-3">
+            <span className="text-xs font-bold text-stone-900 flex items-center gap-1.5 min-w-0 break-all">
+              <Sparkles size={14} className="text-[#C5A059] shrink-0" />
+              <span>Arquivo: {novoAnexo.arquivoNome} ({novoAnexo.tamanhoFormatado})</span>
             </span>
             <button
               type="button"
               onClick={() => setIsFormOpen(false)}
-              className="p-1 text-stone-400 hover:text-stone-700"
+              className="p-1 text-stone-400 hover:text-stone-700 shrink-0"
             >
               <X size={16} />
             </button>
@@ -315,17 +310,17 @@ export const LinearAnexosSection: React.FC<LinearAnexosSectionProps> = ({
             />
           </div>
 
-          <div className="flex justify-end gap-2 pt-2 border-t border-stone-200/80">
+          <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2 pt-2 border-t border-stone-200/80">
             <button
               type="button"
               onClick={() => setIsFormOpen(false)}
-              className="px-3.5 py-1.5 rounded-xl text-xs text-stone-600 hover:bg-stone-200"
+              className="w-full sm:w-auto px-3.5 py-2 sm:py-1.5 rounded-xl text-xs text-stone-600 hover:bg-stone-200 text-center"
             >
               Cancelar
             </button>
             <button
               type="submit"
-              className="px-5 py-2 rounded-xl bg-[#1A3C34] text-white text-xs font-bold shadow-xs hover:bg-[#142E28]"
+              className="w-full sm:w-auto px-5 py-2.5 sm:py-2 rounded-xl bg-[#1A3C34] text-white text-xs font-bold shadow-xs hover:bg-[#142E28] text-center"
             >
               Salvar Anexo no Prontuário
             </button>
@@ -362,7 +357,7 @@ export const LinearAnexosSection: React.FC<LinearAnexosSectionProps> = ({
                     </div>
 
                     <div className="min-w-0 flex-1">
-                      <h4 className="font-bold text-xs text-stone-900 truncate" title={anx.nome_arquivo}>
+                      <h4 className="font-bold text-xs text-stone-900 break-all" title={anx.nome_arquivo}>
                         {anx.nome_arquivo}
                       </h4>
                       <div className="flex items-center gap-1.5 mt-1 flex-wrap">
@@ -381,7 +376,7 @@ export const LinearAnexosSection: React.FC<LinearAnexosSectionProps> = ({
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between text-[11px] text-stone-400 pt-2 border-t border-stone-200/60">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-stone-400 pt-2 border-t border-stone-200/60">
                     <span className="flex items-center gap-1 text-[10px]">
                       <Calendar size={11} /> {new Date(anx.data_upload).toLocaleDateString('pt-BR')}
                     </span>

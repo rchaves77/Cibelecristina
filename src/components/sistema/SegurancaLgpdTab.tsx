@@ -225,36 +225,25 @@ Todos os anexos contam com visualizador integrado, histórico de quem anexou e d
   return (
     <div className="space-y-6">
       {/* BANNER PRINCIPAL COM BOTÃO DE COPIAR RESPOSTA PARA DRA. CIBELE */}
-      <div className="bg-gradient-to-r from-[#142E28] via-[#1A3C34] to-[#142E28] text-white p-6 sm:p-8 rounded-3xl border border-[#27574B] shadow-xl relative overflow-hidden">
+      <div className="bg-gradient-to-r from-[#142E28] via-[#1A3C34] to-[#142E28] text-white p-5 sm:p-8 rounded-3xl border border-[#27574B] shadow-xl relative overflow-hidden">
         <div className="relative z-10 max-w-3xl space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#C5A059]/20 border border-[#C5A059]/40 text-[#C5A059] text-xs font-semibold">
-            <ShieldCheck size={14} />
-            <span>Segurança, LGPD & Prontuário CFM</span>
-          </div>
-
-          <h2 className="font-serif font-bold text-2xl sm:text-3xl text-white tracking-tight">
-            Dossiê de Segurança, LGPD & Prontuário Eletrônico
+          <h2 className="font-serif font-bold text-xl sm:text-2xl text-white tracking-tight">
+            Segurança e LGPD
           </h2>
 
           <p className="text-xs sm:text-sm text-stone-200 leading-relaxed font-light">
-            Respostas técnicas, operacionais e jurídicas para as 10 perguntas da Dra. Cibele Cristina, 
-            atestando a conformidade com as Resoluções CFM nº 1.821/2007, CFM nº 2.217/2018 (Código de Ética Médica) 
-            e a Lei Geral de Proteção de Dados (LGPD - Lei nº 13.709/2018).
+            Informações técnicas sobre armazenamento em nuvem, criptografia, backups, controle de acesso e conformidade com as normas do CFM e da LGPD.
           </p>
 
           <div className="pt-2 flex flex-wrap items-center gap-3">
             <button
               type="button"
               onClick={handleCopy}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-[#C5A059] to-[#9E7B36] hover:brightness-110 text-[#0E231E] text-xs font-bold shadow-md transition-all cursor-pointer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-[#C5A059] to-[#9E7B36] hover:brightness-110 text-[#0E231E] text-xs font-bold shadow-md transition-all cursor-pointer"
             >
               <Copy size={16} />
-              <span>{copiedDossie ? '✓ Resposta Completa Copiada!' : 'Copiar Resposta Completa para a Dra. Cibele'}</span>
+              <span>{copiedDossie ? 'Resumo Copiado!' : 'Copiar Resumo Técnico'}</span>
             </button>
-
-            <span className="text-[11px] text-stone-300">
-              Pronto para colar no WhatsApp ou enviar por e-mail à médica.
-            </span>
           </div>
         </div>
       </div>
@@ -310,14 +299,14 @@ Todos os anexos contam com visualizador integrado, histórico de quem anexou e d
       </div>
 
       {/* ACCORDION DAS 10 QUESTÕES DETALHADAS */}
-      <div className="bg-white rounded-2xl border border-stone-200 shadow-sm p-6 space-y-4">
+      <div className="bg-white rounded-2xl border border-stone-200 shadow-sm p-4 sm:p-6 space-y-4">
         <div className="flex items-center justify-between border-b border-stone-100 pb-3">
           <div>
             <h3 className="font-serif font-bold text-base text-stone-900">
-              Perguntas e Respostas Detalhadas (Dossiê Completo)
+              Perguntas Frequentes sobre Segurança e LGPD
             </h3>
             <p className="text-xs text-stone-500 mt-0.5">
-              Clique em cada pergunta para expandir os detalhes técnicos, operacionais e de conformidade legal.
+              Toque em cada pergunta para ver os detalhes técnicos e legais.
             </p>
           </div>
         </div>
@@ -370,18 +359,18 @@ Todos os anexos contam com visualizador integrado, histórico de quem anexou e d
       </div>
 
       {/* BOX DO TEXTO PRONTO PARA CÓPIA RÁPIDA */}
-      <div className="bg-stone-50 rounded-2xl border border-stone-200 p-6 space-y-3">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <FileText size={16} className="text-[#1A3C34]" />
+      <div className="bg-stone-50 rounded-2xl border border-stone-200 p-4 sm:p-6 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2 min-w-0">
+            <FileText size={16} className="text-[#1A3C34] shrink-0" />
             <h4 className="font-serif font-bold text-xs uppercase tracking-wider text-stone-800">
-              Texto Formatado para o WhatsApp / E-mail da Dra. Cibele
+              Resumo Técnico para Envio
             </h4>
           </div>
           <button
             type="button"
             onClick={handleCopy}
-            className="text-xs font-semibold text-[#1A3C34] hover:underline flex items-center gap-1 cursor-pointer"
+            className="text-xs font-semibold text-[#1A3C34] hover:underline flex items-center gap-1 cursor-pointer shrink-0"
           >
             <Copy size={13} />
             <span>{copiedDossie ? 'Copiado!' : 'Copiar Texto'}</span>

@@ -297,12 +297,20 @@ export function PublicLandingPage() {
               {DOCTOR_INFO.specialty} · {DOCTOR_INFO.schedulingNote}
             </span>
           </div>
-          <Link
-            to="/login"
-            className="text-[#EFE4CA] hover:text-white underline underline-offset-4 whitespace-nowrap hidden sm:inline"
-          >
-            Área Restrita
-          </Link>
+          <div className="flex items-center gap-3 sm:gap-4 shrink-0">
+            <Link
+              to="/validar"
+              className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#C5A059]/20 hover:bg-[#C5A059]/30 border border-[#C5A059]/50 text-[#FAF7F0] font-semibold transition-colors whitespace-nowrap"
+            >
+              Validar Atestado
+            </Link>
+            <Link
+              to="/login"
+              className="text-[#EFE4CA] hover:text-white underline underline-offset-4 whitespace-nowrap hidden sm:inline"
+            >
+              Área Restrita
+            </Link>
+          </div>
         </div>
       </div>
 
@@ -480,6 +488,13 @@ export function PublicLandingPage() {
               <span>Agendar Teleconsulta</span>
             </a>
             <Link
+              to="/validar"
+              className="btn-outline-gold"
+              onClick={() => setIsMobileMenuOpen(false)}
+            >
+              <span>Validar Atestado</span>
+            </Link>
+            <Link
               to="/login"
               className="btn-outline-gold"
               onClick={() => setIsMobileMenuOpen(false)}
@@ -567,9 +582,8 @@ export function PublicLandingPage() {
                   <div className="col-span-5">
                     <div className="fh-hero-media">
                       <picture>
-                        <source srcSet={DOCTOR_INFO.doctorImage} type="image/webp" />
                         <img
-                          src={DOCTOR_INFO.doctorImageFallback}
+                          src="/assets/aistudio/dra-cibele-cristina-medica-familia-rio-branco_a1661a84.jpg"
                           alt="Dra. Cibele Cristina — Médica especialista em Medicina de Família e Comunidade na Clínica ELO em Rio Branco, Acre"
                           width={800}
                           height={1000}
@@ -616,7 +630,7 @@ export function PublicLandingPage() {
                   </div>
                   <div className="fh-fact-cell">
                     <span className="fh-fact-label">Particular e Convênios</span>
-                    <span className="fh-fact-desc">Nota fiscal para reembolso e 9 convênios parceiros</span>
+                    <span className="fh-fact-desc">Atendimento particular e 9 convênios parceiros</span>
                   </div>
                   <div className="fh-fact-cell">
                     <span className="fh-fact-label">Conjunto Tangará</span>
@@ -916,8 +930,9 @@ export function PublicLandingPage() {
 
                 <div className="procedure-ethical-banner reveal-block" data-reveal>
                   <strong className="text-[#1C2114]">Critério Clínico e Ética Médica (CFM):</strong> Nenhum procedimento
-                  é realizado sem avaliação médica prévia. A realização de lavagem otológica, artrocentese ou
-                  infiltração articular depende de exame físico e indicação clínica definidos pela {DOCTOR_INFO.name}.
+                  é realizado sem avaliação médica prévia. A realização de lavagem otológica, artrocentese articular em
+                  joelhos ou infiltração articular depende de exame físico e indicação clínica definidos pela{' '}
+                  {DOCTOR_INFO.name}.
                 </div>
               </div>
             </div>
@@ -1288,8 +1303,7 @@ export function PublicLandingPage() {
                     <div className="coverage-panel">
                       <span className="section-kicker">Particular & Parcerias Aceitas</span>
                       <p className="text-sm text-[#525946] leading-relaxed">
-                        Atendimento particular com emissão de nota fiscal e recibo para solicitação de reembolso, além
-                        dos convênios e parcerias abaixo:
+                        Atendimento particular e pelos convênios e parcerias abaixo:
                       </p>
 
                       <ul className="coverage-list" aria-label="Lista de convênios e modalidades atendidas">
@@ -1493,8 +1507,8 @@ export function PublicLandingPage() {
                               <option value="Avaliação para Lavagem Otológica">
                                 Lavagem de Ouvido (Lavagem Otológica)
                               </option>
-                              <option value="Avaliação para Artrocentese ou Infiltração">
-                                Procedimento Articular (Artrocentese / Infiltração)
+                              <option value="Avaliação para Artrocentese Articular em Joelhos ou Infiltração">
+                                Procedimento Articular (Artrocentese em Joelhos / Infiltração)
                               </option>
                               <option value="Teleconsulta">Teleconsulta Online</option>
                               <option value="Visita Domiciliar">Visita Domiciliar em Rio Branco</option>
@@ -1575,7 +1589,7 @@ export function PublicLandingPage() {
             <div className="footer-col">
               <p className="footer-col-heading">Institucional</p>
               <Link to="/privacidade">Política de Privacidade (LGPD)</Link>
-              <Link to="/validar">Validar Documento Médico</Link>
+              <Link to="/validar">Validar Atestado</Link>
               <Link to="/login">Área Restrita da Equipe</Link>
             </div>
 

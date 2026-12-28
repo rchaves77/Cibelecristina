@@ -174,36 +174,32 @@ export const PrescricoesPage: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* CABEÇALHO */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-2xl border border-stone-200 shadow-sm">
-        <div>
-          <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#C5A059]/15 text-[#8F7030]">
-              Prescrição Inteligente & Padrões
-            </span>
-            <span className="text-xs text-stone-400">•</span>
-            <span className="text-xs text-stone-500">Agilidade no atendimento diário</span>
-          </div>
-          <h2 className="font-serif font-bold text-xl text-stone-900 mt-1">
-            Prescrições, Pedidos de Exames & Protocolos
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-4 sm:p-5 rounded-2xl border border-stone-200 shadow-sm">
+        <div className="min-w-0">
+          <h2 className="font-serif font-bold text-xl text-stone-900">
+            Prescrições e Exames
           </h2>
+          <p className="text-xs text-stone-500 mt-0.5">
+            Receitas médicas, pedidos de exames e modelos salvos.
+          </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full sm:w-auto">
           <button
             type="button"
             onClick={() => setShowSaveTemplateModal(true)}
-            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-semibold transition-colors border border-stone-200"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-3.5 py-2.5 sm:py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-semibold transition-colors border border-stone-200"
           >
-            <BookmarkPlus size={15} className="text-[#C5A059]" />
+            <BookmarkPlus size={15} className="text-[#C5A059] shrink-0" />
             <span>Salvar como Novo Padrão</span>
           </button>
 
           <button
             type="button"
             onClick={handleGeneratePdf}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#1A3C34] hover:bg-[#142E28] text-white text-xs font-semibold shadow-sm transition-all"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 sm:py-2 rounded-xl bg-[#1A3C34] hover:bg-[#142E28] text-white text-xs font-semibold shadow-sm transition-all"
           >
-            <Download size={15} />
+            <Download size={15} className="shrink-0" />
             <span>Baixar Receita PDF</span>
           </button>
         </div>
@@ -216,17 +212,17 @@ export const PrescricoesPage: React.FC = () => {
         </div>
       )}
 
-      {/* BIBLIOTECA DE MODELOS PREDEFINIDOS DA DRA. CIBELE */}
-      <div className="bg-white p-5 rounded-2xl border border-stone-200 shadow-sm">
-        <div className="flex items-center justify-between mb-3">
+      {/* BIBLIOTECA DE MODELOS PREDEFINIDOS */}
+      <div className="bg-white p-4 sm:p-5 rounded-2xl border border-stone-200 shadow-sm">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div className="flex items-center gap-2">
-            <Sparkles size={16} className="text-[#C5A059]" />
+            <Sparkles size={16} className="text-[#C5A059] shrink-0" />
             <h3 className="font-serif font-bold text-sm text-stone-800">
-              Padrões de Preenchimento — Clínica ELO (1 Clique para Carregar)
+              Modelos Salvos
             </h3>
           </div>
           <span className="text-[11px] text-stone-400">
-            {templates.length} modelo(s) salvos
+            {templates.length} modelo(s)
           </span>
         </div>
 
@@ -307,7 +303,7 @@ export const PrescricoesPage: React.FC = () => {
                 <option value={0}>-- Selecionar ou digitar abaixo --</option>
                 {pacientes.map((p) => (
                   <option key={p.id} value={p.id}>
-                    {p.nome} ({p.telefone})
+                    {p.nome} — {p.telefone}
                   </option>
                 ))}
               </select>
@@ -354,34 +350,37 @@ export const PrescricoesPage: React.FC = () => {
         </div>
 
         {/* COLUNA DIREITA: ITENS DA PRESCRIÇÃO */}
-        <div className="lg:col-span-2 space-y-4">
-          <div className="bg-white p-5 rounded-2xl border border-stone-200 shadow-sm space-y-4">
-            <div className="flex items-center justify-between border-b border-stone-100 pb-3">
+        <div className="lg:col-span-2 space-y-4 min-w-0">
+          <div className="bg-white p-4 sm:p-5 rounded-2xl border border-stone-200 shadow-sm space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-stone-100 pb-3">
               <h3 className="font-serif font-bold text-base text-stone-900">
                 Itens da Prescrição ({itens.length})
               </h3>
 
-              <div className="flex items-center gap-1.5">
+              <div className="flex flex-wrap items-center gap-1.5">
                 <button
                   type="button"
                   onClick={() => handleAddItem('medicamento')}
-                  className="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-[#1A3C34] hover:text-white text-stone-700 text-xs font-medium transition-all flex items-center gap-1"
+                  className="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-[#1A3C34] hover:text-white text-stone-700 text-xs font-medium transition-all inline-flex items-center gap-1"
                 >
-                  <Plus size={13} /> + Medicamento
+                  <Plus size={13} />
+                  <span>Medicamento</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => handleAddItem('exame')}
-                  className="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-[#1A3C34] hover:text-white text-stone-700 text-xs font-medium transition-all flex items-center gap-1"
+                  className="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-[#1A3C34] hover:text-white text-stone-700 text-xs font-medium transition-all inline-flex items-center gap-1"
                 >
-                  <Plus size={13} /> + Exame
+                  <Plus size={13} />
+                  <span>Exame</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => handleAddItem('orientacao')}
-                  className="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-[#1A3C34] hover:text-white text-stone-700 text-xs font-medium transition-all flex items-center gap-1"
+                  className="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-[#1A3C34] hover:text-white text-stone-700 text-xs font-medium transition-all inline-flex items-center gap-1"
                 >
-                  <Plus size={13} /> + Orientação
+                  <Plus size={13} />
+                  <span>Orientação</span>
                 </button>
               </div>
             </div>
@@ -391,50 +390,61 @@ export const PrescricoesPage: React.FC = () => {
               {itens.map((item, idx) => (
                 <div
                   key={item.id}
-                  className="p-4 bg-stone-50/80 rounded-xl border border-stone-200 space-y-2 relative group"
+                  className="p-3 sm:p-4 bg-stone-50/80 rounded-xl border border-stone-200 space-y-2 relative group"
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="w-6 h-6 rounded-full bg-stone-200 text-stone-700 text-xs font-bold flex items-center justify-center shrink-0">
-                      {idx + 1}
-                    </span>
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-2">
+                    <div className="flex items-center gap-2 w-full sm:flex-1 min-w-0">
+                      <span className="w-6 h-6 rounded-full bg-stone-200 text-stone-700 text-xs font-bold flex items-center justify-center shrink-0">
+                        {idx + 1}
+                      </span>
 
-                    <input
-                      type="text"
-                      value={item.nome}
-                      onChange={(e) => handleUpdateItem(item.id, 'nome', e.target.value)}
-                      placeholder="Nome do medicamento ou exame..."
-                      className="flex-1 text-xs font-semibold p-2 bg-white rounded-lg border border-stone-300 focus:ring-1 focus:ring-[#1A3C34]"
-                    />
-
-                    {item.tipo === 'medicamento' && (
                       <input
                         type="text"
-                        value={item.quantidade || ''}
-                        onChange={(e) => handleUpdateItem(item.id, 'quantidade', e.target.value)}
-                        placeholder="Qtd (ex: 1 caixa)"
-                        className="w-28 text-xs p-2 bg-white rounded-lg border border-stone-300 focus:ring-1 focus:ring-[#1A3C34]"
+                        value={item.nome}
+                        onChange={(e) => handleUpdateItem(item.id, 'nome', e.target.value)}
+                        placeholder="Nome do medicamento ou exame..."
+                        className="flex-1 min-w-0 text-xs font-semibold p-2 bg-white rounded-lg border border-stone-300 focus:ring-1 focus:ring-[#1A3C34]"
                       />
-                    )}
+
+                      <button
+                        type="button"
+                        onClick={() => handleRemoveItem(item.id)}
+                        className="sm:hidden p-1.5 text-stone-400 hover:text-rose-600 rounded-lg transition-colors shrink-0"
+                        title="Remover item"
+                      >
+                        <Trash2 size={15} />
+                      </button>
+                    </div>
 
                     {item.tipo === 'medicamento' && (
-                      <select
-                        value={item.via || 'Oral'}
-                        onChange={(e) => handleUpdateItem(item.id, 'via', e.target.value)}
-                        className="w-24 text-xs p-2 bg-white rounded-lg border border-stone-300 focus:ring-1 focus:ring-[#1A3C34]"
-                      >
-                        <option value="Oral">Oral</option>
-                        <option value="Otológica">Otológica</option>
-                        <option value="Tópica">Tópica</option>
-                        <option value="Nasal">Nasal</option>
-                        <option value="Inalatória">Inalatória</option>
-                        <option value="Oftálmica">Oftálmica</option>
-                      </select>
+                      <div className="grid grid-cols-2 sm:flex items-center gap-2 w-full sm:w-auto">
+                        <input
+                          type="text"
+                          value={item.quantidade || ''}
+                          onChange={(e) => handleUpdateItem(item.id, 'quantidade', e.target.value)}
+                          placeholder="Qtd (ex: 1 caixa)"
+                          className="w-full sm:w-28 text-xs p-2 bg-white rounded-lg border border-stone-300 focus:ring-1 focus:ring-[#1A3C34]"
+                        />
+
+                        <select
+                          value={item.via || 'Oral'}
+                          onChange={(e) => handleUpdateItem(item.id, 'via', e.target.value)}
+                          className="w-full sm:w-28 text-xs p-2 bg-white rounded-lg border border-stone-300 focus:ring-1 focus:ring-[#1A3C34]"
+                        >
+                          <option value="Oral">Oral</option>
+                          <option value="Otológica">Otológica</option>
+                          <option value="Tópica">Tópica</option>
+                          <option value="Nasal">Nasal</option>
+                          <option value="Inalatória">Inalatória</option>
+                          <option value="Oftálmica">Oftálmica</option>
+                        </select>
+                      </div>
                     )}
 
                     <button
                       type="button"
                       onClick={() => handleRemoveItem(item.id)}
-                      className="p-1.5 text-stone-400 hover:text-rose-600 rounded-lg transition-colors"
+                      className="hidden sm:inline-flex p-1.5 text-stone-400 hover:text-rose-600 rounded-lg transition-colors shrink-0"
                       title="Remover item"
                     >
                       <Trash2 size={15} />
@@ -474,12 +484,12 @@ export const PrescricoesPage: React.FC = () => {
       {/* MODAL SALVAR COMO NOVO PADRÃO */}
       {showSaveTemplateModal && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-stone-200">
+          <div className="bg-white rounded-2xl max-w-md w-full p-4 sm:p-6 shadow-2xl border border-stone-200">
             <h3 className="font-serif font-bold text-base text-stone-900 mb-3">
               Salvar como Padrão de Preenchimento
             </h3>
             <p className="text-xs text-stone-500 mb-4">
-              Este padrão ficará salvo para você carregar com apenas 1 clique em qualquer atendimento futuro.
+              Este padrão ficará salvo para reutilização em atendimentos futuros.
             </p>
 
             <div className="space-y-3">
@@ -514,18 +524,18 @@ export const PrescricoesPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="mt-5 flex items-center justify-end gap-2">
+            <div className="mt-5 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setShowSaveTemplateModal(false)}
-                className="px-3.5 py-2 text-xs font-medium text-stone-600 hover:bg-stone-100 rounded-xl"
+                className="w-full sm:w-auto px-3.5 py-2.5 sm:py-2 text-xs font-medium text-stone-600 hover:bg-stone-100 rounded-xl text-center"
               >
                 Cancelar
               </button>
               <button
                 type="button"
                 onClick={handleSaveAsTemplate}
-                className="px-4 py-2 text-xs font-semibold bg-[#1A3C34] hover:bg-[#142E28] text-white rounded-xl shadow-sm"
+                className="w-full sm:w-auto px-4 py-2.5 sm:py-2 text-xs font-semibold bg-[#1A3C34] hover:bg-[#142E28] text-white rounded-xl shadow-sm text-center"
               >
                 Salvar Padrão
               </button>

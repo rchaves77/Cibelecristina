@@ -111,37 +111,32 @@ export const LinearTimelineAtendimentos: React.FC<LinearTimelineAtendimentosProp
   }, [timelineEvents, filtro]);
 
   return (
-    <div id="secao-historico" className="bg-white rounded-3xl border border-stone-200 p-6 shadow-2xs space-y-6">
+    <div id="secao-historico" className="bg-white rounded-2xl sm:rounded-3xl border border-stone-200 p-4 sm:p-6 shadow-2xs space-y-6">
       {/* CABEÇALHO */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-stone-100 pb-4 gap-3">
-        <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-2xl bg-[#1A3C34] text-white flex items-center justify-center font-bold shadow-xs">
+        <div className="flex items-center gap-3 min-w-0">
+          <div className="w-9 h-9 rounded-2xl bg-[#1A3C34] text-white flex items-center justify-center font-bold shadow-xs shrink-0">
             <History size={18} />
           </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="text-[11px] font-bold text-[#C5A059] uppercase tracking-wider">
-                Passo 5 do Atendimento
-              </span>
-            </div>
+          <div className="min-w-0">
             <h2 className="font-serif font-bold text-lg text-stone-900 leading-tight">
-              HISTÓRICO INTEGRADO DE ATENDIMENTOS PASSADOS (TIMELINE VERTICAL)
+              Histórico de Atendimentos
             </h2>
             <p className="text-xs text-stone-500">
-              Linha do tempo cronológica com evoluções SOAP, receitas emitidas, atestados e exames anexados
+              Evoluções SOAP, receitas emitidas, atestados e exames anexados.
             </p>
           </div>
         </div>
 
-        <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-800 bg-emerald-50 px-3 py-1.5 rounded-full border border-emerald-200 shrink-0">
-          <ShieldCheck size={14} /> Imutabilidade CFM Res. 1.821
+        <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-800 bg-emerald-50 px-3 py-1.5 rounded-full border border-emerald-200 shrink-0 self-start sm:self-auto">
+          <ShieldCheck size={14} className="shrink-0" /> Imutabilidade CFM Res. 1.821
         </span>
       </div>
 
       {/* FILTROS DA TIMELINE */}
       <div className="flex items-center justify-between flex-wrap gap-2 pt-1">
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs">
-          <span className="font-bold text-stone-500 text-[11px] mr-1 flex items-center gap-1">
+        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs max-w-full">
+          <span className="font-bold text-stone-500 text-[11px] mr-1 flex items-center gap-1 shrink-0">
             <Filter size={12} /> Filtrar:
           </span>
           {[
@@ -155,7 +150,7 @@ export const LinearTimelineAtendimentos: React.FC<LinearTimelineAtendimentosProp
               key={tab.key}
               type="button"
               onClick={() => setFiltro(tab.key as TimelineFilter)}
-              className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+              className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                 filtro === tab.key
                   ? 'bg-[#1A3C34] text-white shadow-2xs'
                   : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
@@ -211,7 +206,7 @@ export const LinearTimelineAtendimentos: React.FC<LinearTimelineAtendimentosProp
                 </div>
 
                 {/* CARD DO EVENTO */}
-                <div className="bg-stone-50 rounded-2xl border border-stone-200 p-4 sm:p-5 space-y-3 hover:border-stone-300 transition-all shadow-2xs">
+                <div className="bg-stone-50 rounded-2xl border border-stone-200 p-3.5 sm:p-5 space-y-3 hover:border-stone-300 transition-all shadow-2xs min-w-0 overflow-hidden">
                   {/* CABEÇALHO DO CARD */}
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-stone-200/60 pb-3">
                     <div className="flex items-center gap-2 flex-wrap">
@@ -266,12 +261,12 @@ export const LinearTimelineAtendimentos: React.FC<LinearTimelineAtendimentosProp
                   {/* 1. EVOLUÇÃO SOAP */}
                   {ev.tipo === 'evolucao' && (
                     <div className="space-y-3">
-                      <div className="flex items-center justify-between text-xs text-stone-600">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-stone-600">
                         <span className="font-semibold text-stone-800">
                           Responsável: {ev.dados.profissional_nome || DOCTOR_INFO.fullName}
                         </span>
                         {ev.dados.diagnostico_cid && (
-                          <span className="px-2 py-0.5 rounded-lg bg-[#C5A059]/20 text-[#8F7030] font-bold font-mono">
+                          <span className="px-2 py-0.5 rounded-lg bg-[#C5A059]/20 text-[#8F7030] font-bold font-mono max-w-full break-words">
                             CID-10: {ev.dados.diagnostico_cid}
                           </span>
                         )}
@@ -335,11 +330,11 @@ export const LinearTimelineAtendimentos: React.FC<LinearTimelineAtendimentosProp
                   {/* 2. RECEITA MÉDICA */}
                   {ev.tipo === 'prescricao' && (
                     <div className="space-y-3">
-                      <div className="flex items-center justify-between text-xs">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                         <span className="font-bold text-stone-800">
                           {ev.dados.tipo} ({ev.dados.itens?.length || 0} itens)
                         </span>
-                        <div className="flex items-center gap-2">
+                        <div className="flex flex-wrap items-center gap-2">
                           {onRepetirPrescricao && (
                             <button
                               type="button"
@@ -388,11 +383,11 @@ export const LinearTimelineAtendimentos: React.FC<LinearTimelineAtendimentosProp
                   {/* 3. ATESTADO */}
                   {ev.tipo === 'atestado' && (
                     <div className="space-y-3">
-                      <div className="flex items-center justify-between text-xs">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                         <span className="font-bold text-stone-800">
                           {ev.dados.tipo_documento}
                         </span>
-                        <div className="flex items-center gap-2">
+                        <div className="flex flex-wrap items-center gap-2">
                           <a
                             href={`/validar/${ev.dados.id}`}
                             target="_blank"
@@ -426,11 +421,11 @@ export const LinearTimelineAtendimentos: React.FC<LinearTimelineAtendimentosProp
 
                   {/* 4. ANEXO */}
                   {ev.tipo === 'anexo' && (
-                    <div className="space-y-2">
-                      <div className="flex items-center justify-between text-xs">
-                        <div className="flex items-center gap-2">
-                          <span className="font-bold text-stone-900">{ev.dados.nome_arquivo}</span>
-                          <span className="px-2 py-0.5 rounded text-[10px] bg-stone-200 text-stone-700 font-semibold">
+                    <div className="space-y-2 min-w-0">
+                      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 text-xs min-w-0">
+                        <div className="flex flex-wrap items-center gap-2 min-w-0">
+                          <span className="font-bold text-stone-900 break-all">{ev.dados.nome_arquivo}</span>
+                          <span className="px-2 py-0.5 rounded text-[10px] bg-stone-200 text-stone-700 font-semibold max-w-full break-words shrink-0">
                             {ev.dados.categoria}
                           </span>
                         </div>
@@ -439,7 +434,7 @@ export const LinearTimelineAtendimentos: React.FC<LinearTimelineAtendimentosProp
                           <button
                             type="button"
                             onClick={() => onViewAnexo(ev.dados)}
-                            className="inline-flex items-center gap-1 text-xs font-bold text-[#1A3C34] hover:underline cursor-pointer"
+                            className="inline-flex items-center gap-1 text-xs font-bold text-[#1A3C34] hover:underline cursor-pointer self-start shrink-0"
                           >
                             <Eye size={12} /> Ver Anexo
                           </button>

@@ -2327,6 +2327,40 @@ textarea:focus-visible,
 }
 
 /* ==========================================================================
+   SISTEMA CLÍNICO: CONTENÇÃO MOBILE CONTRA VAZAMENTO HORIZONTAL
+   ========================================================================== */
+@media (max-width: 640px) {
+  .sistema-shell main {
+    max-width: 100vw;
+    overflow-x: hidden;
+  }
+
+  .sistema-shell main > div {
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .sistema-shell input,
+  .sistema-shell select,
+  .sistema-shell textarea {
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .sistema-shell button {
+    max-width: 100%;
+  }
+
+  .sistema-shell h1,
+  .sistema-shell h2,
+  .sistema-shell h3,
+  .sistema-shell h4,
+  .sistema-shell p {
+    overflow-wrap: break-word;
+  }
+}
+
+/* ==========================================================================
    PREFERS-REDUCED-MOTION: DESLIGA TODO MOVIMENTO, MANTENDO APENAS OPACIDADE
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {

@@ -120,31 +120,27 @@ export const AtestadosPage: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* CABEÇALHO */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-2xl border border-stone-200 shadow-sm">
-        <div>
-          <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800">
-              Assinatura Touchscreen & QR Code
-            </span>
-            <span className="text-xs text-stone-400">•</span>
-            <span className="text-xs text-stone-500">Validação Pública Antifraude</span>
-          </div>
-          <h2 className="font-serif font-bold text-xl text-stone-900 mt-1">
-            Emissão de Atestados Médicos, Acompanhante e Laudos
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-4 sm:p-5 rounded-2xl border border-stone-200 shadow-sm">
+        <div className="min-w-0">
+          <h2 className="font-serif font-bold text-xl text-stone-900">
+            Atestados e Declarações
           </h2>
+          <p className="text-xs text-stone-500 mt-0.5">
+            Atestados médicos, declarações de comparecimento, acompanhante e laudos com QR Code.
+          </p>
         </div>
 
         {ultimoEmitido && (
-          <div className="inline-flex items-center gap-2 p-2 px-3 bg-emerald-50 border border-emerald-200 rounded-xl text-xs text-emerald-800 font-medium">
-            <CheckCircle2 size={16} className="text-emerald-600" />
-            <span>Último emitido: <strong>{ultimoEmitido.hash_autenticidade}</strong></span>
+          <div className="inline-flex items-center gap-2 p-2 px-3 bg-emerald-50 border border-emerald-200 rounded-xl text-xs text-emerald-800 font-medium self-start sm:self-auto">
+            <CheckCircle2 size={16} className="text-emerald-600 shrink-0" />
+            <span className="break-all">Último emitido: <strong>{ultimoEmitido.hash_autenticidade}</strong></span>
           </div>
         )}
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* FORMULÁRIO PRINCIPAL DE EMISSÃO */}
-        <div className="lg:col-span-8 bg-white p-6 rounded-2xl border border-stone-200 shadow-sm">
+        <div className="lg:col-span-8 bg-white p-4 sm:p-6 rounded-2xl border border-stone-200 shadow-sm">
           <form onSubmit={handleEmitirAtestado} className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
@@ -189,7 +185,7 @@ export const AtestadosPage: React.FC = () => {
                   <option value={0}>-- Ou digitar paciente avulso abaixo --</option>
                   {pacientes.map((p) => (
                     <option key={p.id} value={p.id}>
-                      {p.nome} ({p.telefone})
+                      {p.nome} — {p.telefone}
                     </option>
                   ))}
                 </select>
@@ -212,9 +208,9 @@ export const AtestadosPage: React.FC = () => {
             {/* SEÇÃO DEDICADA DO ACOMPANHANTE */}
             {isAcompanhante && (
               <div className="p-4 bg-emerald-50/60 border border-emerald-200 rounded-2xl space-y-3">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-xs font-bold text-emerald-950 uppercase tracking-wider flex items-center gap-1.5">
-                    👥 Dados do Acompanhante (Resguardado pela CLT Art. 473)
+                    Dados do Acompanhante (CLT Art. 473)
                   </span>
                   <span className="text-[11px] text-emerald-700 bg-white px-2 py-0.5 rounded-full border border-emerald-200">
                     {isAcompAfastamento ? 'Afastamento Laboral' : 'Horas de Consulta'}
@@ -349,7 +345,7 @@ export const AtestadosPage: React.FC = () => {
 
             {/* COMPARECIMENTO NORMAL DO PACIENTE */}
             {tipoDocumento === 'Declaração de Comparecimento' && (
-              <div className="grid grid-cols-2 gap-4 p-3 bg-stone-50 rounded-xl border border-stone-200">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-3 bg-stone-50 rounded-xl border border-stone-200">
                 <div>
                   <label className="text-[11px] font-semibold text-stone-700 block mb-1">
                     Horário de Chegada
@@ -376,7 +372,7 @@ export const AtestadosPage: React.FC = () => {
             )}
 
             <div>
-              <div className="flex items-center justify-between mb-1">
+              <div className="flex flex-wrap items-center justify-between gap-1.5 mb-1">
                 <label className="text-xs font-semibold text-stone-700 block">
                   Texto Declaratório do Documento
                 </label>
@@ -385,7 +381,7 @@ export const AtestadosPage: React.FC = () => {
                   onClick={() => setConteudoTexto(gerarTextoPadrao())}
                   className="text-[11px] text-[#1A3C34] hover:underline font-semibold flex items-center gap-1"
                 >
-                  <span>⚡ Carregar texto padrão oficial</span>
+                  <span>Carregar texto padrão</span>
                 </button>
               </div>
               <textarea
@@ -396,14 +392,14 @@ export const AtestadosPage: React.FC = () => {
                 className="w-full text-xs p-2.5 rounded-xl border border-stone-300 focus:ring-1 focus:ring-[#1A3C34]"
               />
               <span className="text-[10px] text-stone-500 block mt-0.5">
-                * Se mantido em branco, o texto padrão gerado automaticamente acima será utilizado na impressão do PDF oficial.
+                * Se mantido em branco, o texto padrão acima será utilizado na emissão do PDF.
               </span>
             </div>
 
             {/* ASSINATURA DIGITAL TOUCHSCREEN / MOUSE */}
             <div className="pt-2">
               <SignatureCanvas
-                label="Assinatura da Médica (Touchscreen / Mouse)"
+                label="Assinatura da Médica"
                 onSave={(dataUrl) => setSignatureDataUrl(dataUrl)}
               />
             </div>
@@ -412,9 +408,9 @@ export const AtestadosPage: React.FC = () => {
               <button
                 type="submit"
                 disabled={emitindo}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#1A3C34] hover:bg-[#142E28] text-white text-xs font-semibold shadow-md transition-all disabled:opacity-50"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#1A3C34] hover:bg-[#142E28] text-white text-xs font-semibold shadow-md transition-all disabled:opacity-50"
               >
-                <Download size={16} />
+                <Download size={16} className="shrink-0" />
                 <span>{emitindo ? 'Gerando Documento e QR Code...' : 'Emitir Documento com QR Code (PDF)'}</span>
               </button>
             </div>

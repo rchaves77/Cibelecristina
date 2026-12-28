@@ -80,24 +80,20 @@ export const TaxasPage: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* CABEÇALHO */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-2xl border border-stone-200 shadow-sm">
-        <div>
-          <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#1A3C34]/10 text-[#1A3C34]">
-              Módulo Financeiro Inteligente
-            </span>
-            <span className="text-xs text-stone-400">•</span>
-            <span className="text-xs text-stone-500">Gestão de Maquininha & Gateway</span>
-          </div>
-          <h2 className="font-serif font-bold text-xl text-stone-900 mt-1">
-            Simulador de Repasse e Absorção de Taxas
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-4 sm:p-5 rounded-2xl border border-stone-200 shadow-sm">
+        <div className="min-w-0">
+          <h2 className="font-serif font-bold text-xl text-stone-900">
+            Simulador de Taxas
           </h2>
+          <p className="text-xs text-stone-500 mt-0.5">
+            Calcule o repasse ou a absorção das taxas de cartão e Pix.
+          </p>
         </div>
 
         <button
           type="button"
           onClick={handleCopySummary}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1A3C34] hover:bg-[#142E28] text-white text-xs font-semibold shadow-sm transition-all"
+          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#1A3C34] hover:bg-[#142E28] text-white text-xs font-semibold shadow-sm transition-all cursor-pointer"
         >
           {copied ? <CheckCircle2 size={15} /> : <Copy size={15} />}
           <span>{copied ? 'Copiado p/ WhatsApp!' : 'Copiar Simulação'}</span>
@@ -132,7 +128,7 @@ export const TaxasPage: React.FC = () => {
           <label className="text-xs font-bold uppercase tracking-wider text-stone-500 block">
             Estratégia de Cobrança
           </label>
-          <div className="grid grid-cols-2 gap-3 pt-1">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
             <button
               type="button"
               onClick={() => setEstrategia('repassar')}
@@ -172,7 +168,7 @@ export const TaxasPage: React.FC = () => {
 
       {/* TABELA DE SIMULAÇÃO INTELIGENTE */}
       <div className="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden">
-        <div className="px-5 py-4 border-b border-stone-100 flex items-center justify-between">
+        <div className="px-4 sm:px-5 py-4 border-b border-stone-100 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <Calculator size={18} className="text-[#C5A059]" />
             <h3 className="font-serif font-bold text-base text-stone-800">

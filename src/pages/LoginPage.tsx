@@ -441,7 +441,7 @@ export const LoginPage: React.FC = () => {
               </div>
 
               {/* Opções abaixo dos campos de login: Lembrar e Esqueceu-se da palavra-passe */}
-              <div className="flex items-center justify-between pt-1">
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
                 <label className="flex items-center gap-2 cursor-pointer text-xs text-stone-300">
                   <input
                     type="checkbox"

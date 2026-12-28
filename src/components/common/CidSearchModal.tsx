@@ -59,14 +59,14 @@ export const CidSearchModal: React.FC<CidSearchModalProps> = ({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs animate-in fade-in duration-150">
       <div className="w-full max-w-3xl bg-white rounded-3xl shadow-2xl border border-stone-200 overflow-hidden flex flex-col max-h-[90vh]">
         {/* CABEÇALHO DO MODAL */}
-        <div className="p-5 border-b border-stone-100 flex items-center justify-between bg-stone-50/70">
-          <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-[#1A3C34] text-white flex items-center justify-center">
+        <div className="p-4 sm:p-5 border-b border-stone-100 flex items-center justify-between gap-2 bg-stone-50/70">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="w-9 h-9 rounded-xl bg-[#1A3C34] text-white flex items-center justify-center shrink-0">
               <BookOpen size={18} />
             </div>
-            <div>
+            <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <h3 className="font-serif font-bold text-base text-stone-900">
+                <h3 className="font-serif font-bold text-sm sm:text-base text-stone-900">
                   Classificação Internacional de Doenças (CID-10)
                 </h3>
               </div>
@@ -79,7 +79,7 @@ export const CidSearchModal: React.FC<CidSearchModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="p-2 rounded-xl text-stone-400 hover:text-stone-700 hover:bg-stone-200 transition-colors"
+            className="p-2 rounded-xl text-stone-400 hover:text-stone-700 hover:bg-stone-200 transition-colors shrink-0"
           >
             <X size={18} />
           </button>
@@ -177,7 +177,7 @@ export const CidSearchModal: React.FC<CidSearchModalProps> = ({
                   )}
                 </div>
 
-                <div className="flex items-center gap-1.5 shrink-0">
+                <div className="flex flex-wrap items-center gap-1.5 shrink-0">
                   <button
                     type="button"
                     onClick={() => handleCopy(`CID-10: ${item.cid10} - ${item.nome}`, item.id)}
@@ -216,14 +216,14 @@ export const CidSearchModal: React.FC<CidSearchModalProps> = ({
         </div>
 
         {/* RODAPÉ */}
-        <div className="p-3 bg-stone-50 border-t border-stone-100 flex items-center justify-between text-[11px] text-stone-500 px-5">
+        <div className="p-3 bg-stone-50 border-t border-stone-100 flex flex-wrap items-center justify-between gap-2 text-[11px] text-stone-500 px-4 sm:px-5">
           <span>
             {results.length} diagnósticos disponíveis para prescrições, atestados e prontuário
           </span>
           <button
             type="button"
             onClick={onClose}
-            className="text-stone-600 hover:text-stone-900 font-semibold"
+            className="text-stone-600 hover:text-stone-900 font-semibold shrink-0"
           >
             Fechar
           </button>

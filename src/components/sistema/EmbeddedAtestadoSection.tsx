@@ -241,24 +241,19 @@ export const EmbeddedAtestadoSection: React.FC<EmbeddedAtestadoSectionProps> = (
   };
 
   return (
-    <div id="secao-atestados" className="bg-white rounded-3xl border border-stone-200 p-6 shadow-2xs space-y-6">
+    <div id="secao-atestados" className="bg-white rounded-2xl sm:rounded-3xl border border-stone-200 p-4 sm:p-6 shadow-2xs space-y-6">
       {/* CABEÇALHO DA SEÇÃO */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-stone-100 pb-4 gap-3">
-        <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-2xl bg-[#C5A059] text-[#0E231E] flex items-center justify-center font-bold shadow-xs">
+        <div className="flex items-center gap-3 min-w-0">
+          <div className="w-9 h-9 rounded-2xl bg-[#C5A059] text-[#0E231E] flex items-center justify-center font-bold shadow-xs shrink-0">
             <Award size={20} />
           </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="text-[11px] font-bold text-[#C5A059] uppercase tracking-wider">
-                Passo 3 do Atendimento
-              </span>
-            </div>
+          <div className="min-w-0">
             <h2 className="font-serif font-bold text-lg text-stone-900 leading-tight">
-              ATESTADOS MÉDICOS, DECLARAÇÕES & LAUDOS (COM VALIDAÇÃO QR CODE)
+              Atestados e Declarações
             </h2>
             <p className="text-xs text-stone-500">
-              Emissão rápida com modelos oficiais (Afastamento, Comparecimento e Aptidão Física)
+              Afastamento, comparecimento, acompanhante, aptidão física e laudos com QR Code.
             </p>
           </div>
         </div>
@@ -267,9 +262,9 @@ export const EmbeddedAtestadoSection: React.FC<EmbeddedAtestadoSectionProps> = (
           <button
             type="button"
             onClick={() => setIsFormOpen(!isFormOpen)}
-            className="px-3.5 py-1.5 rounded-xl border border-stone-200 bg-stone-50 hover:bg-stone-100 text-stone-700 text-xs font-semibold cursor-pointer transition-colors"
+            className="w-full sm:w-auto px-3.5 py-2 sm:py-1.5 rounded-xl border border-stone-200 bg-stone-50 hover:bg-stone-100 text-stone-700 text-xs font-semibold cursor-pointer transition-colors"
           >
-            {isFormOpen ? 'Ocultar / Recolher' : '+ Abrir Gerador'}
+            {isFormOpen ? 'Recolher' : 'Abrir Gerador'}
           </button>
         </div>
       </div>
@@ -283,7 +278,7 @@ export const EmbeddedAtestadoSection: React.FC<EmbeddedAtestadoSectionProps> = (
 
       {/* FORMULÁRIO DE EMISSÃO DIRETA NO ATENDIMENTO */}
       {isFormOpen && canIssueCertificates && (
-        <div className="space-y-5 bg-stone-50/80 p-5 rounded-2xl border border-stone-200">
+        <div className="space-y-5 bg-stone-50/80 p-3.5 sm:p-5 rounded-2xl border border-stone-200">
           {/* SELETOR DE MODELOS */}
           <div className="space-y-1.5">
             <label className="block text-xs font-bold text-stone-800">
@@ -332,7 +327,7 @@ export const EmbeddedAtestadoSection: React.FC<EmbeddedAtestadoSectionProps> = (
                     <label className="block text-xs font-bold text-stone-800 mb-1">
                       Quantidade de Dias:
                     </label>
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex flex-wrap items-center gap-1.5">
                       <input
                         type="number"
                         min={1}
@@ -344,7 +339,7 @@ export const EmbeddedAtestadoSection: React.FC<EmbeddedAtestadoSectionProps> = (
                         }}
                         className="w-20 px-3 py-2 bg-stone-50 border border-stone-200 rounded-xl text-xs text-stone-900 font-bold text-center focus:outline-none focus:ring-1 focus:ring-[#1A3C34]"
                       />
-                      <div className="flex items-center gap-1">
+                      <div className="flex flex-wrap items-center gap-1">
                         {[1, 2, 3, 5, 7, 14].map((d) => (
                           <button
                             key={d}
@@ -485,20 +480,20 @@ export const EmbeddedAtestadoSection: React.FC<EmbeddedAtestadoSectionProps> = (
             {/* MODELO: ATESTADO MÉDICO PARA O ACOMPANHANTE */}
             {modelo === 'Atestado Médico para Acompanhante' && (
               <div className="space-y-4">
-                <div className="flex flex-wrap items-center gap-2 p-1.5 bg-stone-100 rounded-xl">
+                <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2 p-1.5 bg-stone-100 rounded-xl">
                   <button
                     type="button"
                     onClick={() => {
                       setSubtipoAcompanhante('afastamento');
                       setUserHasEditedPreview(false);
                     }}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                    className={`w-full sm:w-auto text-left sm:text-center px-3 py-2 sm:py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                       subtipoAcompanhante === 'afastamento'
                         ? 'bg-[#1A3C34] text-white shadow-xs'
                         : 'text-stone-600 hover:text-stone-900'
                     }`}
                   >
-                    Afastamento do Trabalho (Licença / Art. 473 CLT)
+                    Afastamento do Trabalho (Art. 473 CLT)
                   </button>
                   <button
                     type="button"
@@ -506,7 +501,7 @@ export const EmbeddedAtestadoSection: React.FC<EmbeddedAtestadoSectionProps> = (
                       setSubtipoAcompanhante('comparecimento');
                       setUserHasEditedPreview(false);
                     }}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                    className={`w-full sm:w-auto text-left sm:text-center px-3 py-2 sm:py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                       subtipoAcompanhante === 'comparecimento'
                         ? 'bg-[#1A3C34] text-white shadow-xs'
                         : 'text-stone-600 hover:text-stone-900'
@@ -573,7 +568,7 @@ export const EmbeddedAtestadoSection: React.FC<EmbeddedAtestadoSectionProps> = (
                       <label className="block text-xs font-bold text-stone-800 mb-1">
                         Dias de Afastamento para o Acompanhante:
                       </label>
-                      <div className="flex items-center gap-2">
+                      <div className="flex flex-wrap items-center gap-2">
                         <input
                           type="number"
                           min={1}
@@ -585,7 +580,7 @@ export const EmbeddedAtestadoSection: React.FC<EmbeddedAtestadoSectionProps> = (
                           }}
                           className="w-20 px-3 py-2 bg-stone-50 border border-stone-200 rounded-xl text-xs text-stone-900 font-bold text-center focus:outline-none focus:ring-1 focus:ring-[#1A3C34]"
                         />
-                        <div className="flex items-center gap-1">
+                        <div className="flex flex-wrap items-center gap-1">
                           {[1, 2, 3, 5, 7].map((d) => (
                             <button
                               key={d}
@@ -691,12 +686,11 @@ export const EmbeddedAtestadoSection: React.FC<EmbeddedAtestadoSectionProps> = (
             )}
           </div>
 
-          {/* PREVIEW EM TEMPO REAL EDITÁVEL */}
+          {/* TEXTO EDITÁVEL */}
           <div className="space-y-2">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <label className="text-xs font-bold text-stone-800 flex items-center gap-1.5">
-                <Sparkles size={14} className="text-[#C5A059]" />
-                <span>Preview em Tempo Real (Texto Oficial do Documento - Editável):</span>
+                <span>Texto do Documento (editável):</span>
               </label>
 
               {userHasEditedPreview && (
@@ -705,7 +699,7 @@ export const EmbeddedAtestadoSection: React.FC<EmbeddedAtestadoSectionProps> = (
                   onClick={() => setUserHasEditedPreview(false)}
                   className="text-[11px] text-[#1A3C34] hover:underline font-semibold"
                 >
-                  Restaurar Texto Padrão Automático
+                  Restaurar Texto Padrão
                 </button>
               )}
             </div>
@@ -758,7 +752,7 @@ export const EmbeddedAtestadoSection: React.FC<EmbeddedAtestadoSectionProps> = (
               type="button"
               onClick={() => handleEmitirAtestado()}
               disabled={isEmitindo}
-              className="px-6 py-2.5 rounded-2xl bg-[#C5A059] hover:bg-[#b08e4c] text-[#0E231E] text-xs font-bold flex items-center gap-2 cursor-pointer shadow-md transition-all active:scale-98 disabled:opacity-75"
+              className="w-full sm:w-auto px-6 py-2.5 rounded-2xl bg-[#C5A059] hover:bg-[#b08e4c] text-[#0E231E] text-xs font-bold inline-flex items-center justify-center gap-2 cursor-pointer shadow-md transition-all active:scale-98 disabled:opacity-75"
             >
               {isEmitindo ? (
                 <>
@@ -767,7 +761,7 @@ export const EmbeddedAtestadoSection: React.FC<EmbeddedAtestadoSectionProps> = (
                 </>
               ) : (
                 <>
-                  <Printer size={16} />
+                  <Printer size={16} className="shrink-0" />
                   <span>Gerar PDF / Imprimir Documento</span>
                 </>
               )}
@@ -790,8 +784,8 @@ export const EmbeddedAtestadoSection: React.FC<EmbeddedAtestadoSectionProps> = (
                 key={at.id}
                 className="p-3.5 bg-stone-50 rounded-2xl border border-stone-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:border-stone-300 transition-all"
               >
-                <div>
-                  <div className="flex items-center gap-2">
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
                     <span className="font-bold text-xs text-stone-900">
                       {at.tipo_documento}
                     </span>
@@ -808,12 +802,12 @@ export const EmbeddedAtestadoSection: React.FC<EmbeddedAtestadoSectionProps> = (
                   </p>
                 </div>
 
-                <div className="flex items-center gap-2 shrink-0">
+                <div className="flex flex-wrap items-center gap-2 shrink-0">
                   <a
                     href={`/validar/${at.id}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-2.5 py-1 rounded-xl bg-white border border-stone-200 hover:bg-stone-100 text-stone-700 text-xs font-semibold flex items-center gap-1 transition-colors shadow-2xs"
+                    className="px-2.5 py-1.5 rounded-xl bg-white border border-stone-200 hover:bg-stone-100 text-stone-700 text-xs font-semibold inline-flex items-center gap-1 transition-colors shadow-2xs"
                     title="Verificar autenticidade na página do validador"
                   >
                     <ExternalLink size={12} />
@@ -823,7 +817,7 @@ export const EmbeddedAtestadoSection: React.FC<EmbeddedAtestadoSectionProps> = (
                   <button
                     type="button"
                     onClick={() => handleReimprimirPdf(at)}
-                    className="px-3 py-1 rounded-xl bg-[#1A3C34] hover:bg-[#122b25] text-white text-xs font-bold flex items-center gap-1 cursor-pointer transition-colors shadow-2xs"
+                    className="px-3 py-1.5 rounded-xl bg-[#1A3C34] hover:bg-[#122b25] text-white text-xs font-bold inline-flex items-center gap-1 cursor-pointer transition-colors shadow-2xs"
                     title="Baixar PDF do atestado"
                   >
                     <Download size={12} />

@@ -93,20 +93,13 @@ export const AuditoriaTab: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* BANNER PRINCIPAL DE AUDITORIA */}
-      <div className="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#1A3C34]/10 text-[#1A3C34]">
-              Segurança e Rastreabilidade CFM & LGPD
-            </span>
-            <span className="text-xs text-stone-400">•</span>
-            <span className="text-xs text-stone-500 font-mono">Art. 37 LGPD / Res. CFM 1.821</span>
-          </div>
-          <h2 className="font-serif font-bold text-xl text-stone-900 mt-1">
-            Trilha de Auditoria & Logs de Acesso ao Prontuário
+      <div className="bg-white p-4 sm:p-6 rounded-2xl border border-stone-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="min-w-0">
+          <h2 className="font-serif font-bold text-xl text-stone-900">
+            Auditoria e Logs
           </h2>
           <p className="text-xs text-stone-500 mt-0.5">
-            Registro cronológico inalterável de todos os acessos, evoluções SOAP, inclusões de adendos, uploads de exames e sessões ativas.
+            Registro cronológico de acessos, evoluções, anexos e autenticações (LGPD e CFM).
           </p>
         </div>
 
@@ -114,7 +107,7 @@ export const AuditoriaTab: React.FC = () => {
           <button
             type="button"
             onClick={reloadLogs}
-            className="p-2 rounded-xl border border-stone-200 text-stone-600 hover:bg-stone-50 text-xs transition-colors cursor-pointer"
+            className="p-2 rounded-xl border border-stone-200 text-stone-600 hover:bg-stone-50 text-xs transition-colors cursor-pointer shrink-0"
             title="Atualizar registros de auditoria"
           >
             <RefreshCw size={15} />
@@ -123,10 +116,10 @@ export const AuditoriaTab: React.FC = () => {
           <button
             type="button"
             onClick={handleExportCsv}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#1A3C34] hover:bg-[#142E28] text-white text-xs font-semibold shadow-xs transition-all cursor-pointer"
+            className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-[#1A3C34] hover:bg-[#142E28] text-white text-xs font-semibold shadow-xs transition-all cursor-pointer"
           >
             <Download size={14} />
-            <span>Exportar Trilha (CSV)</span>
+            <span>Exportar CSV</span>
           </button>
         </div>
       </div>
@@ -151,12 +144,12 @@ export const AuditoriaTab: React.FC = () => {
           />
         </div>
 
-        <div className="flex items-center gap-2 shrink-0">
-          <Filter size={14} className="text-stone-400" />
+        <div className="flex items-center gap-2 w-full sm:w-auto min-w-0">
+          <Filter size={14} className="text-stone-400 shrink-0" />
           <select
             value={filtroAcao}
             onChange={(e) => setFiltroAcao(e.target.value)}
-            className="text-xs bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 text-stone-700 focus:outline-none focus:ring-1 focus:ring-[#1A3C34] cursor-pointer"
+            className="w-full sm:w-auto max-w-full min-w-0 text-xs bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 text-stone-700 focus:outline-none focus:ring-1 focus:ring-[#1A3C34] cursor-pointer"
           >
             <option value="TODAS">Todas as Operações ({logs.length})</option>
             <option value="ACESSO_PRONTUARIO">Acesso ao Prontuário</option>

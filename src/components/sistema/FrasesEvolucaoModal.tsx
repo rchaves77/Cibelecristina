@@ -357,22 +357,22 @@ export const FrasesEvolucaoModal: React.FC<FrasesEvolucaoModalProps> = ({
         onClick={(e) => e.stopPropagation()}
       >
         {/* CABEÇALHO DO MODAL */}
-        <div className="px-6 py-4 bg-[#1A3C34] text-white flex items-center justify-between border-b border-[#2A5247]">
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-[#C5A059] text-[#0E231E] flex items-center justify-center font-bold shadow-sm">
+        <div className="px-4 sm:px-6 py-4 bg-[#1A3C34] text-white flex items-center justify-between gap-2 border-b border-[#2A5247]">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-9 h-9 rounded-xl bg-[#C5A059] text-[#0E231E] flex items-center justify-center font-bold shadow-sm shrink-0">
               <Sparkles size={20} />
             </div>
-            <div>
-              <div className="flex items-center gap-2">
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2">
                 <h3 className="font-serif font-bold text-base sm:text-lg text-white">
-                  MODELOS & FRASES RÁPIDAS DE EVOLUÇÃO
+                  Modelos de Evolução
                 </h3>
-                <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#0D211C] text-[#C5A059] border border-[#C5A059]/40 font-mono font-semibold">
+                <span className="hidden sm:inline-block text-[10px] px-2 py-0.5 rounded-full bg-[#0D211C] text-[#C5A059] border border-[#C5A059]/40 font-mono font-semibold">
                   Ctrl + Espaço
                 </span>
               </div>
               <p className="text-xs text-stone-300">
-                Selecione frases salvas ou crie novos modelos organizados por títulos
+                Selecione frases salvas ou crie novos modelos por categoria.
               </p>
             </div>
           </div>
@@ -380,16 +380,16 @@ export const FrasesEvolucaoModal: React.FC<FrasesEvolucaoModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer"
+            className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
           >
             <X size={18} />
           </button>
         </div>
 
         {/* BARRAS DE AÇÃO RÁPIDA E SELEÇÃO DE CAMPO DESTINO */}
-        <div className="p-4 bg-stone-50 border-b border-stone-200 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 text-xs">
+        <div className="p-3.5 sm:p-4 bg-stone-50 border-b border-stone-200 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 text-xs">
           {/* Seletor de Campo Destino */}
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <span className="font-bold text-stone-700 shrink-0 flex items-center gap-1">
               <ArrowRight size={14} className="text-[#1A3C34]" />
               <span>Inserir no campo:</span>
@@ -420,7 +420,7 @@ export const FrasesEvolucaoModal: React.FC<FrasesEvolucaoModalProps> = ({
           </div>
 
           {/* Botões para Criar Novo Modelo ou Salvar Texto Atual */}
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             {currentFieldContent && currentFieldContent.trim().length > 0 && (
               <button
                 type="button"
@@ -476,17 +476,17 @@ export const FrasesEvolucaoModal: React.FC<FrasesEvolucaoModalProps> = ({
             </div>
 
             {/* Criar nova categoria */}
-            <form onSubmit={handleAddCategoria} className="flex gap-2">
+            <form onSubmit={handleAddCategoria} className="flex flex-col sm:flex-row gap-2">
               <input
                 type="text"
-                placeholder="Nome do novo título/categoria (ex: Cardiologia, Atestados Padrão, Pediatria)..."
+                placeholder="Nome do novo título/categoria (ex: Cardiologia, Pediatria)..."
                 value={novaCatNome}
                 onChange={(e) => setNovaCatNome(e.target.value)}
-                className="flex-1 px-3 py-1.5 bg-white border border-emerald-300 rounded-xl text-xs text-stone-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/30"
+                className="flex-1 px-3 py-2 sm:py-1.5 bg-white border border-emerald-300 rounded-xl text-xs text-stone-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/30"
               />
               <button
                 type="submit"
-                className="px-3 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs flex items-center gap-1 cursor-pointer"
+                className="w-full sm:w-auto px-3 py-2 sm:py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs inline-flex items-center justify-center gap-1 cursor-pointer shrink-0"
               >
                 <Plus size={14} />
                 <span>Criar Título</span>
@@ -735,8 +735,8 @@ export const FrasesEvolucaoModal: React.FC<FrasesEvolucaoModalProps> = ({
                   className="p-4 bg-white rounded-2xl border border-stone-200 hover:border-[#1A3C34] hover:shadow-md transition-all cursor-pointer group space-y-2.5 relative"
                 >
                   {/* Cabeçalho da Frase */}
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="flex items-center gap-2">
+                  <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+                    <div className="flex flex-wrap items-center gap-2 min-w-0">
                       <span className="font-bold text-stone-900 text-xs sm:text-sm group-hover:text-[#1A3C34] transition-colors">
                         {f.titulo}
                       </span>
@@ -749,7 +749,7 @@ export const FrasesEvolucaoModal: React.FC<FrasesEvolucaoModalProps> = ({
 
                     {/* Ações Rápidas */}
                     <div
-                      className="flex items-center gap-1 opacity-90 group-hover:opacity-100 transition-opacity"
+                      className="flex flex-wrap items-center gap-1 opacity-90 group-hover:opacity-100 transition-opacity shrink-0"
                       onClick={(e) => e.stopPropagation()}
                     >
                       <button

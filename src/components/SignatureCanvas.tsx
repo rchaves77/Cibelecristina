@@ -134,8 +134,8 @@ export const SignatureCanvas: React.FC<SignatureCanvasProps> = ({
   };
 
   return (
-    <div className="flex flex-col gap-2 w-full">
-      <div className="flex items-center justify-between">
+    <div className="flex flex-col gap-2 w-full min-w-0">
+      <div className="flex flex-wrap items-center justify-between gap-1.5">
         <label className="text-xs font-semibold text-stone-700 tracking-wide">
           {label}
         </label>
@@ -146,12 +146,12 @@ export const SignatureCanvas: React.FC<SignatureCanvasProps> = ({
         )}
       </div>
 
-      <div className="relative border-2 border-dashed border-stone-300 rounded-xl overflow-hidden bg-white shadow-inner flex justify-center items-center">
+      <div className="relative border-2 border-dashed border-stone-300 rounded-xl overflow-hidden bg-white shadow-inner flex justify-center items-center w-full">
         <canvas
           ref={canvasRef}
           width={width}
           height={height}
-          className="touch-none cursor-crosshair max-w-full h-auto"
+          className="touch-none cursor-crosshair w-full max-w-full h-auto block"
           onMouseDown={startDrawing}
           onMouseMove={draw}
           onMouseUp={stopDrawing}

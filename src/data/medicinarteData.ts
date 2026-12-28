@@ -125,7 +125,7 @@ export const DOCTOR_TIMELINE: TimelineMilestone[] = [
 ];
 
 export const CLINIC_CONVENIOS: string[] = [
-  'Particular (com nota fiscal/recibo para reembolso)',
+  'Particular',
   'Despachante Barros',
   'Sintesac',
   'Sintest',
@@ -251,21 +251,21 @@ export const OFFICE_PROCEDURES: OfficeProcedureItem[] = [
   {
     id: 'artrocentese',
     indexLabel: '02',
-    title: 'Artrocentese Articular (Punção Diagnóstica e de Alívio)',
+    title: 'Artrocentese Articular em Joelhos',
     badge: 'Cuidado Articular',
     summary:
-      'Punção médica com agulha fina para aspiração e descompressão de derrame articular (acúmulo de líquido na articulação).',
+      'Punção médica com agulha fina no joelho para aspiração e descompressão de derrame articular (acúmulo de líquido na articulação).',
     description:
-      'Realizada no joelho e em articulações selecionadas sob técnica asséptica após avaliação clínica. Auxilia na redução da pressão articular e permite análise laboratorial do líquido sinovial quando indicada.',
+      'Realizada no joelho sob técnica asséptica após avaliação clínica. Auxilia na redução da pressão articular e permite análise laboratorial do líquido sinovial quando indicada.',
     indications: [
-      'Derrame articular com dor, edema ou restrição de mobilidade',
-      'Avaliação diagnóstica de artrites e sinovites agudas',
-      'Descompressão mecânica da distensão articular',
+      'Derrame articular no joelho com dor, edema ou restrição de mobilidade',
+      'Avaliação diagnóstica de artrites e sinovites agudas do joelho',
+      'Descompressão mecânica da distensão articular no joelho',
     ],
     requiresEvaluation: true,
     ctaText: 'Agendar Avaliação para Artrocentese',
     whatsappMessage:
-      'Olá, Clínica ELO! Gostaria de agendar uma consulta com a Dra. Cibele Cristina para avaliação articular (Artrocentese).',
+      'Olá, Clínica ELO! Gostaria de agendar uma consulta com a Dra. Cibele Cristina para avaliação de Artrocentese Articular em Joelhos.',
   },
   {
     id: 'infiltracao-articular',
@@ -697,7 +697,7 @@ export const FAQ_ITEMS: FAQItemData[] = [
     id: 'faq2',
     question: 'A Clínica ELO e a Dra. Cibele atendem convênios ou somente particular?',
     answer:
-      'Os atendimentos são particulares e por meio dos seguintes convênios e parcerias: Despachante Barros, Sintesac, Sintest, PP Saúde, Santa Juliana, Medprev, MedPop, OAB e Real. Para atendimentos particulares, emitimos nota fiscal e recibo detalhados para que você possa solicitar o reembolso ao seu plano de saúde de acordo com a sua operadora.',
+      'Os atendimentos são particulares e por meio dos seguintes convênios e parcerias: Despachante Barros, Sintesac, Sintest, PP Saúde, Santa Juliana, Medprev, MedPop, OAB e Real.',
   },
   {
     id: 'faq3',
@@ -727,6 +727,6 @@ export const FAQ_ITEMS: FAQItemData[] = [
     id: 'faq7',
     question: 'Quais procedimentos médicos são realizados em consultório?',
     answer:
-      'Além da consulta clínica abrangente, a Dra. Cibele Cristina realiza procedimentos ambulatoriais como Lavagem Otológica (remoção de rolha de cerúmen) e, sempre mediante avaliação médica prévia e indicação clínica, Artrocentese articular e Infiltração articular ou periarticular.',
+      'Além da consulta clínica abrangente, a Dra. Cibele Cristina realiza procedimentos ambulatoriais como Lavagem Otológica (remoção de rolha de cerúmen) e, sempre mediante avaliação médica prévia e indicação clínica, Artrocentese Articular em Joelhos e Infiltração articular ou periarticular.',
   },
 ];

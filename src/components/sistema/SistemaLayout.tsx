@@ -173,7 +173,7 @@ export const SistemaLayout: React.FC<SistemaLayoutProps> = ({ children }) => {
   }
 
   return (
-    <div className="min-h-screen w-full max-w-full overflow-x-clip bg-[#F8F9F6] text-stone-800 flex flex-col md:flex-row antialiased font-sans">
+    <div className="sistema-shell min-h-screen w-full max-w-full overflow-x-clip bg-[#F8F9F6] text-stone-800 flex flex-col md:flex-row antialiased font-sans">
       {/* SIDEBAR DESKTOP */}
       <aside className="hidden md:flex flex-col w-64 bg-[#142E28] text-white border-r border-[#1B3E36] shrink-0">
         {/* Header do Sistema com Identidade Visual Clínica ELO */}
@@ -683,15 +683,15 @@ export const SistemaLayout: React.FC<SistemaLayoutProps> = ({ children }) => {
         {/* MODAL DE CONFIRMAÇÕES WHATSAPP */}
         {showConfirmacoesModal && (
           <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-            <div className="bg-white rounded-2xl max-w-xl w-full p-6 shadow-2xl border border-stone-200 max-h-[90vh] flex flex-col animate-in fade-in">
-              <div className="flex items-center justify-between pb-3 border-b border-stone-100">
-                <div className="flex items-center gap-2.5">
-                  <div className="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center">
+            <div className="bg-white rounded-2xl max-w-xl w-full p-4 sm:p-6 shadow-2xl border border-stone-200 max-h-[90vh] flex flex-col animate-in fade-in">
+              <div className="flex items-center justify-between gap-2 pb-3 border-b border-stone-100">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <div className="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0">
                     <CheckCircle2 size={20} />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <h3 className="font-serif font-bold text-base text-stone-900">
-                      Disparo de Confirmação Automática
+                      Confirmações via WhatsApp
                     </h3>
                     <p className="text-xs text-stone-500">
                       Pacientes com consultas marcadas para o próximo dia útil
@@ -757,87 +757,87 @@ export const SistemaLayout: React.FC<SistemaLayoutProps> = ({ children }) => {
         )}
 
         {/* CONTEÚDO DA PÁGINA (re-monta instantaneamente se o perfil mudar) */}
-        <main key={currentUser.id} className="flex-1 p-3 sm:p-4 md:p-6 pb-24 md:pb-6 overflow-y-auto">
+        <main key={currentUser.id} className="flex-1 w-full max-w-full min-w-0 p-3 sm:p-4 md:p-6 pb-24 md:pb-6 overflow-y-auto overflow-x-hidden">
           {children}
         </main>
       </div>
 
       {/* BARRA DE NAVEGAÇÃO RÁPIDA INFERIOR MOBILE (TOUCH FRIENDLY / IPHONE & ANDROID) */}
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-[#142E28] border-t border-[#1D443B] px-1.5 py-1 flex items-center justify-around shadow-xl backdrop-blur-md">
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-[#142E28] border-t border-[#1D443B] px-1 pt-1 pb-[max(0.25rem,env(safe-area-inset-bottom))] flex items-center justify-between gap-0.5 shadow-xl backdrop-blur-md">
         <Link
           to="/sistema"
-          className={`flex flex-col items-center justify-center py-1 px-2 rounded-xl transition-all min-w-[54px] min-h-[44px] ${
+          className={`flex-1 min-w-0 flex flex-col items-center justify-center py-1 px-1 rounded-xl transition-all min-h-[44px] ${
             location.pathname === '/sistema'
               ? 'text-[#C5A059] font-bold bg-[#1C3F36]'
               : 'text-stone-300 hover:text-white'
           }`}
         >
-          <Calendar size={18} />
-          <span className="text-[10px] mt-0.5">Agenda</span>
+          <Calendar size={18} className="shrink-0" />
+          <span className="text-[10px] mt-0.5 truncate max-w-full">Agenda</span>
         </Link>
 
         <Link
           to="/sistema/pacientes"
-          className={`flex flex-col items-center justify-center py-1 px-2 rounded-xl transition-all min-w-[54px] min-h-[44px] ${
+          className={`flex-1 min-w-0 flex flex-col items-center justify-center py-1 px-1 rounded-xl transition-all min-h-[44px] ${
             location.pathname.startsWith('/sistema/pacientes')
               ? 'text-[#C5A059] font-bold bg-[#1C3F36]'
               : 'text-stone-300 hover:text-white'
           }`}
         >
-          <Users size={18} />
-          <span className="text-[10px] mt-0.5">Pacientes</span>
+          <Users size={18} className="shrink-0" />
+          <span className="text-[10px] mt-0.5 truncate max-w-full">Pacientes</span>
         </Link>
 
         {currentUser.permissao_prontuario_clinico !== false && (
           <Link
             to="/sistema/prontuario"
-            className={`flex flex-col items-center justify-center py-1 px-2 rounded-xl transition-all min-w-[54px] min-h-[44px] relative ${
+            className={`flex-1 min-w-0 flex flex-col items-center justify-center py-1 px-1 rounded-xl transition-all min-h-[44px] relative ${
               location.pathname.startsWith('/sistema/prontuario')
                 ? 'text-[#C5A059] font-bold bg-[#1C3F36]'
                 : 'text-stone-300 hover:text-white'
             }`}
           >
-            <BookOpen size={18} />
-            <span className="text-[10px] mt-0.5">Prontuário</span>
-            <span className="absolute top-1 right-2.5 w-1.5 h-1.5 rounded-full bg-[#C5A059]" />
+            <BookOpen size={18} className="shrink-0" />
+            <span className="text-[10px] mt-0.5 truncate max-w-full">Prontuário</span>
+            <span className="absolute top-1 right-2 w-1.5 h-1.5 rounded-full bg-[#C5A059]" />
           </Link>
         )}
 
         {currentUser.permissao_prontuario_clinico !== false && (
           <Link
             to="/sistema/atestados"
-            className={`flex flex-col items-center justify-center py-1 px-2 rounded-xl transition-all min-w-[54px] min-h-[44px] ${
+            className={`flex-1 min-w-0 flex flex-col items-center justify-center py-1 px-1 rounded-xl transition-all min-h-[44px] ${
               location.pathname.startsWith('/sistema/atestados')
                 ? 'text-[#C5A059] font-bold bg-[#1C3F36]'
                 : 'text-stone-300 hover:text-white'
             }`}
           >
-            <Award size={18} />
-            <span className="text-[10px] mt-0.5">Atestados</span>
+            <Award size={18} className="shrink-0" />
+            <span className="text-[10px] mt-0.5 truncate max-w-full">Atestados</span>
           </Link>
         )}
 
         {currentUser.permissao_financeiro !== false && currentUser.permissao_prontuario_clinico === false && (
           <Link
             to="/sistema/financeiro"
-            className={`flex flex-col items-center justify-center py-1 px-2 rounded-xl transition-all min-w-[54px] min-h-[44px] ${
+            className={`flex-1 min-w-0 flex flex-col items-center justify-center py-1 px-1 rounded-xl transition-all min-h-[44px] ${
               location.pathname.startsWith('/sistema/financeiro')
                 ? 'text-[#C5A059] font-bold bg-[#1C3F36]'
                 : 'text-stone-300 hover:text-white'
             }`}
           >
-            <DollarSign size={18} />
-            <span className="text-[10px] mt-0.5">Financeiro</span>
+            <DollarSign size={18} className="shrink-0" />
+            <span className="text-[10px] mt-0.5 truncate max-w-full">Financeiro</span>
           </Link>
         )}
 
         <button
           type="button"
           onClick={() => setMobileMenuOpen(true)}
-          className="flex flex-col items-center justify-center py-1 px-2 rounded-xl transition-all min-w-[54px] min-h-[44px] text-stone-300 hover:text-white cursor-pointer"
+          className="flex-1 min-w-0 flex flex-col items-center justify-center py-1 px-1 rounded-xl transition-all min-h-[44px] text-stone-300 hover:text-white cursor-pointer"
         >
-          <Menu size={18} />
-          <span className="text-[10px] mt-0.5">Mais</span>
+          <Menu size={18} className="shrink-0" />
+          <span className="text-[10px] mt-0.5 truncate max-w-full">Mais</span>
         </button>
       </nav>
 

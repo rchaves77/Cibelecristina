@@ -71,32 +71,36 @@ export const RelatoriosPage: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* CABEÇALHO */}
-      <div className="bg-white p-5 rounded-2xl border border-stone-200 shadow-sm">
-        <div className="flex items-center gap-2">
-          <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#C5A059]/15 text-[#8F7030]">
-            Business Intelligence Clínico
-          </span>
-          <span className="text-xs text-stone-400">•</span>
-          <span className="text-xs text-stone-500">Métricas de fidelização e adesão terapêutica</span>
-        </div>
-        <h2 className="font-serif font-bold text-xl text-stone-900 mt-1">
-          Indicadores de Desempenho & Estatísticas
+      <div className="bg-white p-4 sm:p-5 rounded-2xl border border-stone-200 shadow-sm">
+        <h2 className="font-serif font-bold text-xl text-stone-900">
+          Relatórios
         </h2>
+        <p className="text-xs text-stone-500 mt-0.5">
+          Atendimentos por serviço, comparecimento e receitas por forma de pagamento.
+        </p>
       </div>
 
       {/* GRÁFICOS ANALÍTICOS COM RECHARTS */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* GRÁFICO 1: ATENDIMENTOS POR TIPO DE SERVIÇO */}
-        <div className="bg-white p-5 rounded-2xl border border-stone-200 shadow-sm space-y-4">
+        <div className="bg-white p-4 sm:p-5 rounded-2xl border border-stone-200 shadow-sm space-y-4 overflow-hidden">
           <h3 className="font-serif font-bold text-sm text-stone-800">
-            Distribuição de Atendimentos por Especialidade / Procedimento
+            Atendimentos por Serviço / Procedimento
           </h3>
           <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={servicosData} margin={{ top: 10, right: 10, left: -20, bottom: 20 }}>
+              <BarChart data={servicosData} margin={{ top: 10, right: 16, left: 0, bottom: 32 }}>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E5E7EB" />
-                <XAxis dataKey="name" tick={{ fontSize: 11 }} interval={0} angle={-15} textAnchor="end" />
-                <YAxis allowDecimals={false} tick={{ fontSize: 11 }} />
+                <XAxis
+                  dataKey="name"
+                  tick={{ fontSize: 10 }}
+                  interval={0}
+                  angle={-15}
+                  textAnchor="end"
+                  height={54}
+                  tickFormatter={(v: string) => (v && v.length > 14 ? `${v.slice(0, 13)}…` : v)}
+                />
+                <YAxis allowDecimals={false} tick={{ fontSize: 11 }} width={30} />
                 <Tooltip />
                 <Bar dataKey="total" fill="#1A3C34" radius={[6, 6, 0, 0]} />
               </BarChart>
@@ -134,16 +138,16 @@ export const RelatoriosPage: React.FC = () => {
       </div>
 
       {/* GRÁFICO 3: RECEITA POR FORMA DE PAGAMENTO */}
-      <div className="bg-white p-5 rounded-2xl border border-stone-200 shadow-sm space-y-4">
+      <div className="bg-white p-4 sm:p-5 rounded-2xl border border-stone-200 shadow-sm space-y-4 overflow-hidden">
         <h3 className="font-serif font-bold text-sm text-stone-800">
-          Receita Gerada por Forma de Pagamento (R$)
+          Receita por Forma de Pagamento (R$)
         </h3>
         <div className="h-64 w-full">
           <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={pagamentoData} margin={{ top: 10, right: 20, left: 10, bottom: 5 }}>
+            <BarChart data={pagamentoData} margin={{ top: 10, right: 12, left: 0, bottom: 8 }}>
               <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E5E7EB" />
               <XAxis dataKey="name" tick={{ fontSize: 11 }} />
-              <YAxis tick={{ fontSize: 11 }} />
+              <YAxis tick={{ fontSize: 10 }} width={46} />
               <Tooltip formatter={(value: any) => [`R$ ${Number(value).toFixed(2)}`, 'Valor']} />
               <Bar dataKey="valor" fill="#C5A059" radius={[6, 6, 0, 0]} />
             </BarChart>

@@ -311,29 +311,29 @@ export const ProntuarioPage: React.FC = () => {
   return (
     <div className="space-y-6 antialiased print:p-0">
       {/* NAVEGAÇÃO & SELETOR RÁPIDO DE PACIENTE (NÃO IMPRESSO) */}
-      <div className="print:hidden flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-4 rounded-2xl border border-stone-200 shadow-2xs">
-        <div className="flex items-center gap-3">
+      <div className="print:hidden flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-white p-4 rounded-2xl border border-stone-200 shadow-2xs">
+        <div className="flex items-center gap-3 min-w-0 flex-1">
           <Link
             to="/sistema/pacientes"
-            className="p-2 rounded-xl text-stone-500 hover:text-stone-900 hover:bg-stone-100 transition-colors"
+            className="p-2 rounded-xl text-stone-500 hover:text-stone-900 hover:bg-stone-100 transition-colors shrink-0"
             title="Voltar para Lista de Pacientes"
           >
             <ArrowLeft size={18} />
           </Link>
 
-          <div>
+          <div className="min-w-0 flex-1">
             <span className="text-[10px] uppercase font-bold tracking-wider text-stone-400 block">
-              Prontuário Eletrônico do Paciente (PEP)
+              Prontuário do Paciente
             </span>
-            <div className="flex items-center gap-2 mt-0.5">
-              <label htmlFor="patientSelect" className="text-xs text-stone-500 font-medium">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2 mt-0.5 min-w-0">
+              <label htmlFor="patientSelect" className="text-xs text-stone-500 font-medium shrink-0">
                 Paciente Atual:
               </label>
               <select
                 id="patientSelect"
                 value={selectedPaciente.id}
                 onChange={(e) => handleSelectPaciente(e.target.value)}
-                className="bg-stone-50 font-serif font-bold text-sm text-stone-900 rounded-xl px-3 py-1.5 border border-stone-200 focus:outline-none focus:ring-2 focus:ring-[#1A3C34]/20 cursor-pointer"
+                className="w-full sm:w-auto max-w-full min-w-0 bg-stone-50 font-serif font-bold text-sm text-stone-900 rounded-xl px-3 py-1.5 border border-stone-200 focus:outline-none focus:ring-2 focus:ring-[#1A3C34]/20 cursor-pointer"
               >
                 {pacientes.map((p) => (
                   <option key={p.id} value={p.id}>
@@ -346,15 +346,15 @@ export const ProntuarioPage: React.FC = () => {
         </div>
 
         {/* BOTÕES DE AÇÃO RÁPIDA NO TOPO DO PRONTUÁRIO */}
-        <div className="flex items-center gap-2 flex-wrap">
+        <div className="grid grid-cols-2 sm:flex sm:items-center gap-2 sm:flex-wrap w-full lg:w-auto">
           {canAccessSoap && (
             <button
               type="button"
               onClick={() => document.getElementById('secao-evolucao')?.scrollIntoView({ behavior: 'smooth' })}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-semibold transition-all cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-semibold transition-all cursor-pointer"
             >
-              <HeartPulse size={14} className="text-emerald-700" />
-              <span>Registrar Evolução</span>
+              <HeartPulse size={14} className="text-emerald-700 shrink-0" />
+              <span className="truncate">Evolução</span>
             </button>
           )}
 
@@ -362,10 +362,10 @@ export const ProntuarioPage: React.FC = () => {
             <button
               type="button"
               onClick={() => document.getElementById('secao-prescricoes')?.scrollIntoView({ behavior: 'smooth' })}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-semibold transition-all cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-semibold transition-all cursor-pointer"
             >
-              <FileText size={14} className="text-[#1A3C34]" />
-              <span>Prescrever Receita</span>
+              <FileText size={14} className="text-[#1A3C34] shrink-0" />
+              <span className="truncate">Prescrever</span>
             </button>
           )}
 
@@ -373,30 +373,30 @@ export const ProntuarioPage: React.FC = () => {
             <button
               type="button"
               onClick={() => document.getElementById('secao-atestados')?.scrollIntoView({ behavior: 'smooth' })}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#C5A059] hover:bg-[#b58f4a] text-[#0E231E] text-xs font-bold transition-all cursor-pointer shadow-xs"
-              title="Ação Rápida: Gerar Atestado Médico ou Declaração com QR Code"
+              className="col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#C5A059] hover:bg-[#b58f4a] text-[#0E231E] text-xs font-bold transition-all cursor-pointer shadow-xs"
+              title="Gerar Atestado Médico ou Declaração com QR Code"
             >
-              <Award size={15} />
-              <span>Gerar Atestado / Declaração</span>
+              <Award size={15} className="shrink-0" />
+              <span>Atestado / Declaração</span>
             </button>
           )}
 
           <button
             type="button"
             onClick={() => document.getElementById('secao-anexos')?.scrollIntoView({ behavior: 'smooth' })}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-semibold transition-all cursor-pointer"
+            className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-semibold transition-all cursor-pointer"
           >
-            <Paperclip size={14} className="text-blue-700" />
-            <span>Anexar Exame</span>
+            <Paperclip size={14} className="text-blue-700 shrink-0" />
+            <span className="truncate">Anexar Exame</span>
           </button>
 
           <button
             type="button"
             onClick={handlePrintPEP}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#1A3C34] hover:bg-[#142E28] text-white text-xs font-semibold shadow-2xs transition-all cursor-pointer"
+            className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#1A3C34] hover:bg-[#142E28] text-white text-xs font-semibold shadow-2xs transition-all cursor-pointer"
           >
-            <Printer size={14} />
-            <span>Imprimir PEP</span>
+            <Printer size={14} className="shrink-0" />
+            <span className="truncate">Imprimir PEP</span>
           </button>
         </div>
       </div>
@@ -409,15 +409,15 @@ export const ProntuarioPage: React.FC = () => {
       )}
 
       {/* CARD PRINCIPAL DO PACIENTE: DADOS GERAIS, ALERTAS E CONTATOS */}
-      <div className="bg-white rounded-3xl border border-stone-200 p-6 shadow-2xs space-y-5">
+      <div className="bg-white rounded-2xl sm:rounded-3xl border border-stone-200 p-4 sm:p-6 shadow-2xs space-y-5">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-stone-100 pb-5">
-          <div className="flex items-center gap-4">
-            <div className="w-16 h-16 rounded-2xl bg-[#1A3C34] text-white font-serif font-bold text-2xl flex items-center justify-center shadow-md shrink-0">
+          <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
+            <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[#1A3C34] text-white font-serif font-bold text-xl sm:text-2xl flex items-center justify-center shadow-md shrink-0">
               {selectedPaciente.nome.charAt(0).toUpperCase()}
             </div>
-            <div>
+            <div className="min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
-                <h1 className="font-serif font-bold text-2xl text-stone-900">
+                <h1 className="font-serif font-bold text-xl sm:text-2xl text-stone-900">
                   {selectedPaciente.nome}
                 </h1>
                 <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#C5A059]/20 text-[#8F7030]">
@@ -511,15 +511,12 @@ export const ProntuarioPage: React.FC = () => {
         </div>
       </div>
 
-      {/* BARRA DE ATENDIMENTO MÉDICO LINEAR UNIFICADO */}
+      {/* BARRA DE SEÇÕES DO PRONTUÁRIO */}
       <div className="relative md:sticky md:top-0 z-10 bg-white/95 backdrop-blur-md p-3.5 rounded-2xl border border-stone-200 shadow-sm print:hidden">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
           <div className="flex items-center gap-2">
-            <div className="w-6 h-6 rounded-lg bg-[#1A3C34] text-white flex items-center justify-center font-bold text-xs">
-              ⚡
-            </div>
             <span className="font-bold text-xs text-stone-800">
-              Fluxo Linear de Atendimento:
+              Seções do Prontuário:
             </span>
           </div>
 
@@ -588,29 +585,29 @@ export const ProntuarioPage: React.FC = () => {
 
       {/* BLOCO 1: FORMULÁRIO DE NOVA EVOLUÇÃO CLÍNICA (SOAP) */}
       {canAccessSoap ? (
-        <form id="secao-evolucao" onSubmit={handleAddEvolucao} className="bg-white rounded-3xl border border-stone-200 p-6 shadow-2xs space-y-6 print:hidden">
+        <form id="secao-evolucao" onSubmit={handleAddEvolucao} className="bg-white rounded-2xl sm:rounded-3xl border border-stone-200 p-4 sm:p-6 shadow-2xs space-y-6 print:hidden">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-stone-100 pb-4 gap-3">
-            <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-xl bg-[#1A3C34] text-white flex items-center justify-center">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="w-8 h-8 rounded-xl bg-[#1A3C34] text-white flex items-center justify-center shrink-0">
                 <HeartPulse size={16} />
               </div>
-              <div>
+              <div className="min-w-0">
                 <h2 className="font-serif font-bold text-lg text-stone-900 leading-tight">
-                  REGISTRAR NOVA EVOLUÇÃO CLÍNICA (METODOLOGIA SOAP)
+                  Evolução Clínica (SOAP)
                 </h2>
                 <p className="text-xs text-stone-500">Pressione <kbd className="px-1.5 py-0.5 bg-stone-100 border border-stone-300 rounded-md font-mono text-[10px] text-stone-800 font-bold">Ctrl + Espaço</kbd> a qualquer momento para abrir frases salvas</p>
               </div>
             </div>
 
-            <div className="flex items-center gap-2 shrink-0">
+            <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto shrink-0">
               <button
                 type="button"
                 onClick={() => setShowFrasesModal(true)}
-                className="px-3.5 py-2 rounded-xl bg-[#C5A059] hover:bg-[#b08e4c] text-[#0E231E] font-bold text-xs flex items-center gap-1.5 cursor-pointer shadow-sm transition-all"
+                className="w-full sm:w-auto px-3.5 py-2 rounded-xl bg-[#C5A059] hover:bg-[#b08e4c] text-[#0E231E] font-bold text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer shadow-sm transition-all"
                 title="Abrir quadro de frases rápidas e modelos salvos (Ctrl + Espaço)"
               >
-                <Sparkles size={15} />
-                <span>Modelos Rápidos (Ctrl+Espaço)</span>
+                <Sparkles size={15} className="shrink-0" />
+                <span>Modelos Rápidos</span>
               </button>
               <span className="text-[11px] font-medium text-stone-400 bg-stone-100 px-2.5 py-1.5 rounded-full hidden md:inline-block">
                 Registro Imutável CFM
@@ -622,7 +619,7 @@ export const ProntuarioPage: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 w-full">
             {/* S - SUBJETIVO */}
             <div className="space-y-1.5">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-1.5">
                 <label className="block text-xs font-bold text-stone-800">
                   S – Subjetivo <span className="font-normal text-stone-500">(Queixa principal, história clínica, sintomas relatados)</span>
                 </label>
@@ -650,7 +647,7 @@ export const ProntuarioPage: React.FC = () => {
 
             {/* O - OBJETIVO */}
             <div className="space-y-1.5">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-1.5">
                 <label className="block text-xs font-bold text-stone-800">
                   O – Objetivo <span className="font-normal text-stone-500">(Exame físico, PA, FC, Otoscopia, ausculta, IMC)</span>
                 </label>
@@ -678,7 +675,7 @@ export const ProntuarioPage: React.FC = () => {
 
             {/* A - AVALIAÇÃO */}
             <div className="space-y-1.5">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-1.5">
                 <label className="block text-xs font-bold text-stone-800">
                   A – Avaliação <span className="font-normal text-stone-500">(Raciocínio clínico, hipóteses e diagnósticos)</span>
                 </label>
@@ -706,7 +703,7 @@ export const ProntuarioPage: React.FC = () => {
 
             {/* P - PLANO */}
             <div className="space-y-1.5">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-1.5">
                 <label className="block text-xs font-bold text-stone-800">
                   P – Plano <span className="font-normal text-stone-500">(Conduta, prescrições, pedidos de exame, retorno)</span>
                 </label>
@@ -759,7 +756,7 @@ export const ProntuarioPage: React.FC = () => {
 
             <button
               type="submit"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-[#142E28] hover:bg-[#0E231E] text-white text-xs font-bold shadow-md transition-all cursor-pointer hover:shadow-lg active:scale-98 shrink-0"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-[#142E28] hover:bg-[#0E231E] text-white text-xs font-bold shadow-md transition-all cursor-pointer hover:shadow-lg active:scale-98 shrink-0"
             >
               <CheckCircle2 size={16} />
               <span>Salvar Evolução no Prontuário</span>
@@ -855,10 +852,10 @@ export const ProntuarioPage: React.FC = () => {
       {/* MODAL DE ADENDO CFM */}
       {showAdendoModal && selectedProntuarioForAdendo && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs animate-in fade-in print:hidden">
-          <div className="w-full max-w-lg bg-white rounded-3xl shadow-2xl border border-stone-200 overflow-hidden">
-            <div className="p-5 border-b border-stone-100 flex items-center justify-between bg-stone-50">
-              <div className="flex items-center gap-2.5">
-                <History size={18} className="text-[#1A3C34]" />
+          <div className="w-full max-w-lg bg-white rounded-3xl shadow-2xl border border-stone-200 overflow-hidden max-h-[90vh] flex flex-col">
+            <div className="p-4 sm:p-5 border-b border-stone-100 flex items-center justify-between gap-2 bg-stone-50 shrink-0">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <History size={18} className="text-[#1A3C34] shrink-0" />
                 <h3 className="font-serif font-bold text-base text-stone-900">
                   Registrar Adendo Retificador CFM
                 </h3>
@@ -866,13 +863,13 @@ export const ProntuarioPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setShowAdendoModal(false)}
-                className="p-2 text-stone-400 hover:text-stone-600 rounded-xl"
+                className="p-2 text-stone-400 hover:text-stone-600 rounded-xl shrink-0"
               >
                 <X size={18} />
               </button>
             </div>
 
-            <form onSubmit={handleSaveAdendo} className="p-6 space-y-4">
+            <form onSubmit={handleSaveAdendo} className="p-4 sm:p-6 space-y-4 overflow-y-auto flex-1">
               <div className="p-3 bg-amber-50 text-amber-900 rounded-xl text-xs">
                 A Resolução CFM nº 1.821 proíbe alteração ou exclusão do registro original. O adendo será anexado permanentemente com carimbo de data/hora e seu nome.
               </div>
@@ -904,17 +901,17 @@ export const ProntuarioPage: React.FC = () => {
                 />
               </div>
 
-              <div className="pt-4 flex justify-end gap-3 border-t border-stone-100">
+              <div className="pt-4 flex flex-col-reverse sm:flex-row sm:justify-end gap-2 sm:gap-3 border-t border-stone-100">
                 <button
                   type="button"
                   onClick={() => setShowAdendoModal(false)}
-                  className="px-4 py-2 rounded-xl text-xs font-medium text-stone-600 hover:bg-stone-100"
+                  className="w-full sm:w-auto px-4 py-2.5 sm:py-2 rounded-xl text-xs font-medium text-stone-600 hover:bg-stone-100 text-center"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 rounded-xl bg-[#1A3C34] text-white text-xs font-bold shadow-xs hover:bg-[#142E28]"
+                  className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#1A3C34] text-white text-xs font-bold shadow-xs hover:bg-[#142E28] text-center"
                 >
                   Registrar Adendo Permanentemente
                 </button>
@@ -924,16 +921,13 @@ export const ProntuarioPage: React.FC = () => {
         </div>
       )}
 
-      {/* MODAL NOVO ANEXO / FOTO / DOCUMENTO */}
-
-
       {/* VISUALIZADOR DE ANEXO EM TELA CHEIA */}
       {viewingAnexo && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs animate-in fade-in print:hidden">
           <div className="w-full max-w-3xl bg-white rounded-3xl shadow-2xl border border-stone-200 overflow-hidden flex flex-col max-h-[90vh]">
-            <div className="p-4 border-b border-stone-200 flex items-center justify-between bg-stone-50">
-              <div>
-                <h3 className="font-serif font-bold text-sm text-stone-900 truncate">
+            <div className="p-4 border-b border-stone-200 flex items-center justify-between gap-2 bg-stone-50">
+              <div className="min-w-0 flex-1">
+                <h3 className="font-serif font-bold text-sm text-stone-900 break-all">
                   {viewingAnexo.nome_arquivo}
                 </h3>
                 <p className="text-[11px] text-stone-500">
@@ -943,7 +937,7 @@ export const ProntuarioPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setViewingAnexo(null)}
-                className="p-2 text-stone-400 hover:text-stone-700 rounded-xl"
+                className="p-2 text-stone-400 hover:text-stone-700 rounded-xl shrink-0"
               >
                 <X size={18} />
               </button>

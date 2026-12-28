@@ -33,25 +33,21 @@ export const FinanceiroPage: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* CABEÇALHO */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-2xl border border-stone-200 shadow-sm">
-        <div>
-          <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800">
-              Gestão de Caixa & Faturamento
-            </span>
-            <span className="text-xs text-stone-400">•</span>
-            <span className="text-xs text-stone-500">Conciliação de consultas e procedimentos</span>
-          </div>
-          <h2 className="font-serif font-bold text-xl text-stone-900 mt-1">
-            Fluxo Financeiro & Receitas
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-4 sm:p-5 rounded-2xl border border-stone-200 shadow-sm">
+        <div className="min-w-0">
+          <h2 className="font-serif font-bold text-xl text-stone-900">
+            Financeiro
           </h2>
+          <p className="text-xs text-stone-500 mt-0.5">
+            Resumo de receitas, formas de pagamento e lançamentos.
+          </p>
         </div>
 
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={() => alert('Relatório financeiro exportado em planilha CSV com sucesso!')}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-semibold transition-colors"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-semibold transition-colors cursor-pointer"
           >
             <Download size={15} />
             <span>Exportar CSV</span>
@@ -60,24 +56,24 @@ export const FinanceiroPage: React.FC = () => {
       </div>
 
       {/* CARDS DE FATURAMENTO */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white p-5 rounded-2xl border border-stone-200 shadow-sm">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div className="bg-white p-3.5 sm:p-5 rounded-2xl border border-stone-200 shadow-sm min-w-0">
           <span className="text-[11px] text-stone-500 uppercase tracking-wider font-semibold block">
             Faturamento Total
           </span>
-          <div className="text-2xl font-serif font-bold text-stone-900 mt-1">
+          <div className="text-lg sm:text-2xl font-serif font-bold text-stone-900 mt-1 break-words">
             R$ {totalReceita.toFixed(2)}
           </div>
           <span className="text-[11px] text-emerald-600 mt-1 flex items-center gap-0.5 font-medium">
-            <ArrowUpRight size={13} /> {atendimentosValidos.length} atendimentos
+            <ArrowUpRight size={13} className="shrink-0" /> {atendimentosValidos.length} atendimentos
           </span>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-stone-200 shadow-sm">
+        <div className="bg-white p-3.5 sm:p-5 rounded-2xl border border-stone-200 shadow-sm min-w-0">
           <span className="text-[11px] text-emerald-700 uppercase tracking-wider font-semibold block">
             Recebido via Pix
           </span>
-          <div className="text-2xl font-serif font-bold text-emerald-800 mt-1">
+          <div className="text-lg sm:text-2xl font-serif font-bold text-emerald-800 mt-1 break-words">
             R$ {totalPix.toFixed(2)}
           </div>
           <span className="text-[11px] text-stone-400 mt-1 block">
@@ -85,11 +81,11 @@ export const FinanceiroPage: React.FC = () => {
           </span>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-stone-200 shadow-sm">
+        <div className="bg-white p-3.5 sm:p-5 rounded-2xl border border-stone-200 shadow-sm min-w-0">
           <span className="text-[11px] text-stone-600 uppercase tracking-wider font-semibold block">
             Cartão Débito / Crédito
           </span>
-          <div className="text-2xl font-serif font-bold text-stone-800 mt-1">
+          <div className="text-lg sm:text-2xl font-serif font-bold text-stone-800 mt-1 break-words">
             R$ {totalCartao.toFixed(2)}
           </div>
           <span className="text-[11px] text-stone-400 mt-1 block">
@@ -97,11 +93,11 @@ export const FinanceiroPage: React.FC = () => {
           </span>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-stone-200 shadow-sm">
+        <div className="bg-white p-3.5 sm:p-5 rounded-2xl border border-stone-200 shadow-sm min-w-0">
           <span className="text-[11px] text-[#C5A059] uppercase tracking-wider font-semibold block">
             Ticket Médio por Consulta
           </span>
-          <div className="text-2xl font-serif font-bold text-stone-900 mt-1">
+          <div className="text-lg sm:text-2xl font-serif font-bold text-stone-900 mt-1 break-words">
             R$ {ticketMedio.toFixed(2)}
           </div>
           <span className="text-[11px] text-stone-400 mt-1 block">
@@ -112,7 +108,7 @@ export const FinanceiroPage: React.FC = () => {
 
       {/* HISTÓRICO DE ENTRADAS FINANCEIRAS */}
       <div className="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden">
-        <div className="px-5 py-4 border-b border-stone-100 flex items-center justify-between">
+        <div className="px-4 sm:px-5 py-4 border-b border-stone-100 flex flex-wrap items-center justify-between gap-2">
           <h3 className="font-serif font-bold text-base text-stone-800">
             Lançamentos de Atendimentos
           </h3>

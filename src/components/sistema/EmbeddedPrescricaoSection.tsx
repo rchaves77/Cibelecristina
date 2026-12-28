@@ -235,24 +235,19 @@ export const EmbeddedPrescricaoSection: React.FC<EmbeddedPrescricaoSectionProps>
   ];
 
   return (
-    <div id="secao-prescricoes" className="bg-white rounded-3xl border border-stone-200 p-6 shadow-2xs space-y-6">
+    <div id="secao-prescricoes" className="bg-white rounded-2xl sm:rounded-3xl border border-stone-200 p-4 sm:p-6 shadow-2xs space-y-6">
       {/* CABEÇALHO DA SEÇÃO */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-stone-100 pb-4 gap-3">
-        <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-2xl bg-[#1A3C34] text-white flex items-center justify-center font-bold shadow-xs">
+        <div className="flex items-center gap-3 min-w-0">
+          <div className="w-9 h-9 rounded-2xl bg-[#1A3C34] text-white flex items-center justify-center font-bold shadow-xs shrink-0">
             <FileText size={18} />
           </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="text-[11px] font-bold text-[#C5A059] uppercase tracking-wider">
-                Passo 2 do Atendimento
-              </span>
-            </div>
+          <div className="min-w-0">
             <h2 className="font-serif font-bold text-lg text-stone-900 leading-tight">
-              PRESCRIÇÃO & RECEITUÁRIO MÉDICO (BASE RENAME / MEDICINA DE FAMÍLIA)
+              Prescrição e Receituário
             </h2>
             <p className="text-xs text-stone-500">
-              Autocomplete com medicamentos da Atenção Primária, posologia, vias e controle especial
+              Medicamentos, posologia, vias de administração e controle especial.
             </p>
           </div>
         </div>
@@ -261,9 +256,9 @@ export const EmbeddedPrescricaoSection: React.FC<EmbeddedPrescricaoSectionProps>
           <button
             type="button"
             onClick={() => setIsFormOpen(!isFormOpen)}
-            className="px-3.5 py-1.5 rounded-xl border border-stone-200 bg-stone-50 hover:bg-stone-100 text-stone-700 text-xs font-semibold cursor-pointer transition-colors"
+            className="w-full sm:w-auto px-3.5 py-2 sm:py-1.5 rounded-xl border border-stone-200 bg-stone-50 hover:bg-stone-100 text-stone-700 text-xs font-semibold cursor-pointer transition-colors"
           >
-            {isFormOpen ? 'Ocultar / Recolher' : '+ Abrir Prescritor'}
+            {isFormOpen ? 'Recolher' : 'Abrir Prescritor'}
           </button>
         </div>
       </div>
@@ -277,7 +272,7 @@ export const EmbeddedPrescricaoSection: React.FC<EmbeddedPrescricaoSectionProps>
 
       {/* FORMULÁRIO DE PRESCRIÇÃO DIRETA NO ATENDIMENTO */}
       {isFormOpen && canPrescribe && (
-        <form onSubmit={handleEmitirPrescricao} className="space-y-5 bg-stone-50/80 p-5 rounded-2xl border border-stone-200">
+        <form onSubmit={handleEmitirPrescricao} className="space-y-5 bg-stone-50/80 p-3.5 sm:p-5 rounded-2xl border border-stone-200">
           {/* SELETOR DE TIPO E MODELOS PRONTOS */}
           <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-3 bg-white p-3.5 rounded-xl border border-stone-200">
             <div className="flex flex-wrap items-center gap-2">
@@ -346,18 +341,18 @@ export const EmbeddedPrescricaoSection: React.FC<EmbeddedPrescricaoSectionProps>
 
             {/* Modelos Predefinidos da Medicina de Família */}
             {templates.length > 0 && (
-              <div className="flex items-center gap-1.5 shrink-0">
-                <Sparkles size={14} className="text-[#C5A059]" />
+              <div className="flex items-center gap-1.5 w-full lg:w-auto min-w-0 shrink-0">
+                <Sparkles size={14} className="text-[#C5A059] shrink-0" />
                 <select
                   onChange={(e) => {
                     const tmpl = templates.find((t) => t.id === e.target.value);
                     if (tmpl) handleLoadTemplate(tmpl);
                   }}
                   defaultValue=""
-                  className="px-3 py-1.5 bg-stone-100 border border-stone-200 rounded-xl text-xs text-stone-700 font-semibold focus:outline-none focus:ring-1 focus:ring-[#1A3C34] cursor-pointer"
+                  className="w-full lg:w-auto max-w-full min-w-0 px-3 py-1.5 bg-stone-100 border border-stone-200 rounded-xl text-xs text-stone-700 font-semibold focus:outline-none focus:ring-1 focus:ring-[#1A3C34] cursor-pointer"
                 >
                   <option value="" disabled>
-                    Carregar Protocolo Pronto (MFC)...
+                    Carregar modelo salvo...
                   </option>
                   {templates.map((tmpl) => (
                     <option key={tmpl.id} value={tmpl.id}>
@@ -379,26 +374,26 @@ export const EmbeddedPrescricaoSection: React.FC<EmbeddedPrescricaoSectionProps>
                 <button
                   type="button"
                   onClick={() => handleAddItem('medicamento')}
-                  className="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs border border-emerald-200 flex items-center gap-1.5 cursor-pointer transition-colors shadow-2xs"
+                  className="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs border border-emerald-200 inline-flex items-center gap-1.5 cursor-pointer transition-colors shadow-2xs"
                 >
                   <Plus size={13} />
-                  <span>+ Adicionar Medicamento à Lista</span>
+                  <span>Medicamento</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => handleAddItem('exame')}
-                  className="px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 font-bold text-xs border border-blue-200 flex items-center gap-1.5 cursor-pointer transition-colors"
+                  className="px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 font-bold text-xs border border-blue-200 inline-flex items-center gap-1.5 cursor-pointer transition-colors"
                 >
                   <Plus size={13} />
-                  <span>+ Exame Laboratorial</span>
+                  <span>Exame</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => handleAddItem('orientacao')}
-                  className="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 font-bold text-xs border border-amber-200 flex items-center gap-1.5 cursor-pointer transition-colors"
+                  className="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 font-bold text-xs border border-amber-200 inline-flex items-center gap-1.5 cursor-pointer transition-colors"
                 >
                   <Plus size={13} />
-                  <span>+ Orientação</span>
+                  <span>Orientação</span>
                 </button>
               </div>
             </div>
@@ -547,12 +542,12 @@ export const EmbeddedPrescricaoSection: React.FC<EmbeddedPrescricaoSectionProps>
               </button>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 w-full sm:w-auto">
               <button
                 type="button"
                 onClick={() => handleEmitirPrescricao()}
                 disabled={isEmitindo}
-                className="px-6 py-2.5 rounded-2xl bg-[#1A3C34] hover:bg-[#122b25] text-white text-xs font-bold flex items-center gap-2 cursor-pointer shadow-md transition-all active:scale-98 disabled:opacity-75"
+                className="w-full sm:w-auto px-6 py-2.5 rounded-2xl bg-[#1A3C34] hover:bg-[#122b25] text-white text-xs font-bold inline-flex items-center justify-center gap-2 cursor-pointer shadow-md transition-all active:scale-98 disabled:opacity-75"
               >
                 {isEmitindo ? (
                   <>
@@ -561,7 +556,7 @@ export const EmbeddedPrescricaoSection: React.FC<EmbeddedPrescricaoSectionProps>
                   </>
                 ) : (
                   <>
-                    <Printer size={15} />
+                    <Printer size={15} className="shrink-0" />
                     <span>Imprimir / Gerar PDF do Receituário</span>
                   </>
                 )}
@@ -585,14 +580,14 @@ export const EmbeddedPrescricaoSection: React.FC<EmbeddedPrescricaoSectionProps>
                 key={pr.id}
                 className="p-3.5 bg-stone-50 rounded-2xl border border-stone-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:border-stone-300 transition-all"
               >
-                <div>
-                  <div className="flex items-center gap-2">
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
                     <span className="font-bold text-xs text-stone-900">
                       {pr.tipo === 'Pedido de Exames'
-                        ? '🧪 Pedido de Exames'
+                        ? 'Pedido de Exames'
                         : pr.tipo === 'Plano de Cuidado'
-                        ? '📋 Plano de Cuidado'
-                        : '📄 Receita Médica'}
+                        ? 'Plano de Cuidado'
+                        : 'Receita Médica'}
                     </span>
                     <span className="text-xs font-mono text-stone-400">
                       {new Date(pr.created_at).toLocaleDateString('pt-BR')} às{' '}
@@ -605,11 +600,11 @@ export const EmbeddedPrescricaoSection: React.FC<EmbeddedPrescricaoSectionProps>
                   </p>
                 </div>
 
-                <div className="flex items-center gap-2 shrink-0">
+                <div className="flex flex-wrap items-center gap-2 shrink-0">
                   <button
                     type="button"
                     onClick={() => handleRepetirPrescricao(pr)}
-                    className="px-2.5 py-1 rounded-xl bg-white border border-stone-200 hover:bg-stone-100 text-stone-700 text-xs font-semibold flex items-center gap-1 cursor-pointer transition-colors shadow-2xs"
+                    className="px-2.5 py-1.5 rounded-xl bg-white border border-stone-200 hover:bg-stone-100 text-stone-700 text-xs font-semibold inline-flex items-center gap-1 cursor-pointer transition-colors shadow-2xs"
                     title="Carregar itens no formulário acima"
                   >
                     <Copy size={12} />
@@ -619,7 +614,7 @@ export const EmbeddedPrescricaoSection: React.FC<EmbeddedPrescricaoSectionProps>
                   <button
                     type="button"
                     onClick={() => handleReimprimirPdf(pr)}
-                    className="px-3 py-1 rounded-xl bg-[#1A3C34] hover:bg-[#122b25] text-white text-xs font-bold flex items-center gap-1 cursor-pointer transition-colors shadow-2xs"
+                    className="px-3 py-1.5 rounded-xl bg-[#1A3C34] hover:bg-[#122b25] text-white text-xs font-bold inline-flex items-center gap-1 cursor-pointer transition-colors shadow-2xs"
                     title="Baixar ou imprimir novamente"
                   >
                     <Download size={12} />

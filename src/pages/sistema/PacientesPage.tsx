@@ -151,29 +151,20 @@ export const PacientesPage: React.FC = () => {
   return (
     <div className="space-y-6 antialiased">
       {/* CABEÇALHO DO PAINEL DE PACIENTES */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-stone-200 shadow-xs">
-        <div>
-          <div className="flex items-center gap-2 flex-wrap mb-1">
-            <span className="px-3 py-0.5 rounded-full text-[11px] font-bold bg-[#1A3C34]/10 text-[#1A3C34]">
-              Módulo de Gestão Clinica e Cadastro
-            </span>
-            <span className="text-xs text-stone-300">•</span>
-            <span className="text-xs text-stone-500 font-medium">
-              Base de Dados Unificada
-            </span>
-          </div>
-          <h1 className="font-serif font-bold text-2xl text-stone-900 tracking-tight">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-4 sm:p-6 rounded-2xl sm:rounded-3xl border border-stone-200 shadow-xs">
+        <div className="min-w-0">
+          <h1 className="font-serif font-bold text-xl sm:text-2xl text-stone-900 tracking-tight">
             Pacientes
           </h1>
           <p className="text-xs text-stone-500 mt-0.5">
-            Selecione um paciente para abrir sua página exclusiva de Prontuário Eletrônico (PEP)
+            Selecione um paciente para acessar o prontuário.
           </p>
         </div>
 
         <button
           type="button"
           onClick={() => setShowNovoPacienteModal(true)}
-          className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-[#1A3C34] hover:bg-[#142E28] text-white text-xs font-semibold shadow-md transition-all cursor-pointer hover:shadow-lg active:scale-98"
+          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-[#1A3C34] hover:bg-[#142E28] text-white text-xs font-semibold shadow-md transition-all cursor-pointer hover:shadow-lg active:scale-98"
         >
           <UserPlus size={18} />
           <span>Cadastrar Novo Paciente</span>
@@ -294,11 +285,11 @@ export const PacientesPage: React.FC = () => {
             >
               <div className="space-y-3">
                 <div className="flex items-start justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <div className="w-11 h-11 rounded-2xl bg-[#1A3C34] text-white flex items-center justify-center font-bold text-sm shadow-xs group-hover:scale-105 transition-transform">
+                  <div className="flex items-center gap-3 min-w-0 flex-1">
+                    <div className="w-11 h-11 rounded-2xl bg-[#1A3C34] text-white flex items-center justify-center font-bold text-sm shadow-xs group-hover:scale-105 transition-transform shrink-0">
                       {p.nome.charAt(0).toUpperCase()}
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <h3 className="font-serif font-bold text-base text-stone-900 group-hover:text-[#1A3C34] transition-colors line-clamp-1">
                         {p.nome}
                       </h3>
@@ -308,7 +299,7 @@ export const PacientesPage: React.FC = () => {
                     </div>
                   </div>
 
-                  <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#C5A059]/15 text-[#8F7030]">
+                  <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#C5A059]/15 text-[#8F7030] shrink-0">
                     {p.convenio || 'Particular'}
                   </span>
                 </div>
@@ -359,7 +350,7 @@ export const PacientesPage: React.FC = () => {
               </div>
 
               {/* FOOTER DO CARD DO PACIENTE */}
-              <div className="mt-5 pt-3 border-t border-stone-100 flex items-center justify-between text-xs font-medium text-stone-500">
+              <div className="mt-5 pt-3 border-t border-stone-100 flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-stone-500">
                 <div className="flex items-center gap-3 text-[11px]">
                   <span className="flex items-center gap-1">
                     <Stethoscope size={13} className="text-[#1A3C34]" />
@@ -396,13 +387,13 @@ export const PacientesPage: React.FC = () => {
       {/* MODAL NOVO PACIENTE */}
       {showNovoPacienteModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs animate-in fade-in">
-          <div className="w-full max-w-xl bg-white rounded-3xl shadow-2xl border border-stone-200 overflow-hidden">
-            <div className="p-5 border-b border-stone-100 flex items-center justify-between bg-stone-50">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-2xl bg-[#1A3C34] text-white flex items-center justify-center">
+          <div className="w-full max-w-xl bg-white rounded-3xl shadow-2xl border border-stone-200 overflow-hidden max-h-[90vh] flex flex-col">
+            <div className="p-4 sm:p-5 border-b border-stone-100 flex items-center justify-between gap-2 bg-stone-50 shrink-0">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="w-10 h-10 rounded-2xl bg-[#1A3C34] text-white flex items-center justify-center shrink-0">
                   <UserPlus size={20} />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <h3 className="font-serif font-bold text-base text-stone-900">
                     Cadastrar Novo Paciente
                   </h3>
@@ -414,13 +405,13 @@ export const PacientesPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setShowNovoPacienteModal(false)}
-                className="p-2 text-stone-400 hover:text-stone-600 rounded-xl hover:bg-stone-200 transition-colors"
+                className="p-2 text-stone-400 hover:text-stone-600 rounded-xl hover:bg-stone-200 transition-colors shrink-0"
               >
                 <X size={18} />
               </button>
             </div>
 
-            <form onSubmit={handleSaveNovoPaciente} className="p-6 space-y-4">
+            <form onSubmit={handleSaveNovoPaciente} className="p-4 sm:p-6 space-y-4 overflow-y-auto flex-1">
               <div className="space-y-1">
                 <label className="text-xs font-semibold text-stone-700">
                   Nome Completo do Paciente *
@@ -512,7 +503,7 @@ export const PacientesPage: React.FC = () => {
 
               <div className="space-y-1">
                 <label className="text-xs font-semibold text-stone-700">
-                  Alergias Conocidas (separadas por vírgula)
+                  Alergias Conhecidas (separadas por vírgula)
                 </label>
                 <input
                   type="text"
@@ -523,17 +514,17 @@ export const PacientesPage: React.FC = () => {
                 />
               </div>
 
-              <div className="pt-4 flex justify-end gap-3 border-t border-stone-100">
+              <div className="pt-4 flex flex-col-reverse sm:flex-row sm:justify-end gap-2 sm:gap-3 border-t border-stone-100">
                 <button
                   type="button"
                   onClick={() => setShowNovoPacienteModal(false)}
-                  className="px-4 py-2.5 rounded-xl text-xs font-medium text-stone-600 hover:bg-stone-100 transition-colors"
+                  className="w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs font-medium text-stone-600 hover:bg-stone-100 transition-colors text-center"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 rounded-xl bg-[#1A3C34] hover:bg-[#142E28] text-white text-xs font-semibold shadow-xs transition-all cursor-pointer"
+                  className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#1A3C34] hover:bg-[#142E28] text-white text-xs font-semibold shadow-xs transition-all cursor-pointer text-center"
                 >
                   Salvar e Abrir Prontuário
                 </button>

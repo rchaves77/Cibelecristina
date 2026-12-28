@@ -332,61 +332,55 @@ export const AgendaDashboard: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* CABEÇALHO DO MÓDULO */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-2xl border border-stone-200 shadow-sm">
-        <div>
-          <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#1A3C34]/10 text-[#1A3C34]">
-              Gestão Clínica ELO
-            </span>
-            <span className="text-xs text-stone-400">•</span>
-            <span className="text-xs text-stone-500">
-              Grade Horária: {activeUser.hora_inicio} às {activeUser.hora_fim} ({activeUser.dias_atendimento.join(', ')})
-            </span>
-          </div>
-          <h2 className="font-serif font-bold text-xl text-stone-900 mt-1">
-            Agenda Operacional & Atendimentos
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-4 sm:p-5 rounded-2xl border border-stone-200 shadow-sm">
+        <div className="min-w-0">
+          <h2 className="font-serif font-bold text-xl text-stone-900">
+            Agenda
           </h2>
+          <p className="text-xs text-stone-500 mt-0.5">
+            Horários: {activeUser.hora_inicio} às {activeUser.hora_fim} ({activeUser.dias_atendimento.join(', ')})
+          </p>
         </div>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 w-full sm:w-auto">
           {/* SELETOR DE MODO DE VISUALIZAÇÃO: DIÁRIO | SEMANAL | MENSAL */}
-          <div className="inline-flex bg-stone-100 p-1 rounded-xl border border-stone-200 text-xs">
+          <div className="grid grid-cols-3 sm:inline-flex bg-stone-100 p-1 rounded-xl border border-stone-200 text-xs w-full sm:w-auto">
             <button
               type="button"
               onClick={() => setViewMode('dia')}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-medium transition-all ${
+              className={`inline-flex items-center justify-center gap-1.5 px-2 sm:px-3 py-1.5 rounded-lg font-medium transition-all ${
                 viewMode === 'dia'
                   ? 'bg-[#1A3C34] text-white shadow-xs font-semibold'
                   : 'text-stone-600 hover:text-stone-900'
               }`}
             >
-              <List size={14} />
+              <List size={14} className="shrink-0" />
               <span>Diário</span>
             </button>
 
             <button
               type="button"
               onClick={() => setViewMode('semana')}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-medium transition-all ${
+              className={`inline-flex items-center justify-center gap-1.5 px-2 sm:px-3 py-1.5 rounded-lg font-medium transition-all ${
                 viewMode === 'semana'
                   ? 'bg-[#1A3C34] text-white shadow-xs font-semibold'
                   : 'text-stone-600 hover:text-stone-900'
               }`}
             >
-              <CalendarRange size={14} />
+              <CalendarRange size={14} className="shrink-0" />
               <span>Semanal</span>
             </button>
 
             <button
               type="button"
               onClick={() => setViewMode('mes')}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-medium transition-all ${
+              className={`inline-flex items-center justify-center gap-1.5 px-2 sm:px-3 py-1.5 rounded-lg font-medium transition-all ${
                 viewMode === 'mes'
                   ? 'bg-[#1A3C34] text-white shadow-xs font-semibold'
                   : 'text-stone-600 hover:text-stone-900'
               }`}
             >
-              <CalendarDays size={14} />
+              <CalendarDays size={14} className="shrink-0" />
               <span>Mensal</span>
             </button>
           </div>
@@ -394,9 +388,9 @@ export const AgendaDashboard: React.FC = () => {
           <button
             type="button"
             onClick={() => handleOpenNewAppointment()}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#1A3C34] hover:bg-[#142E28] text-white text-xs font-semibold shadow-sm transition-all"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 sm:py-2 rounded-xl bg-[#1A3C34] hover:bg-[#142E28] text-white text-xs font-semibold shadow-sm transition-all"
           >
-            <Plus size={16} />
+            <Plus size={16} className="shrink-0" />
             <span>Novo Agendamento</span>
           </button>
         </div>
@@ -454,44 +448,46 @@ export const AgendaDashboard: React.FC = () => {
       </div>
 
       {/* BARRA DE CONTROLE DA DATA & FILTROS */}
-      <div className="bg-white p-4 rounded-xl border border-stone-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="flex items-center gap-2">
-          <button
-            onClick={() => handleNavigate(-1)}
-            className="p-2 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 transition-colors"
-            title={viewMode === 'dia' ? 'Dia anterior' : viewMode === 'semana' ? 'Semana anterior' : 'Mês anterior'}
-          >
-            <ChevronLeft size={16} />
-          </button>
-          
-          <button
-            onClick={handleGoToday}
-            className="px-3 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-semibold transition-colors"
-          >
-            Hoje
-          </button>
+      <div className="bg-white p-3.5 sm:p-4 rounded-xl border border-stone-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-2 min-w-0">
+          <div className="flex items-center gap-1.5 shrink-0">
+            <button
+              onClick={() => handleNavigate(-1)}
+              className="p-2 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 transition-colors"
+              title={viewMode === 'dia' ? 'Dia anterior' : viewMode === 'semana' ? 'Semana anterior' : 'Mês anterior'}
+            >
+              <ChevronLeft size={16} />
+            </button>
+            
+            <button
+              onClick={handleGoToday}
+              className="px-3 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-semibold transition-colors"
+            >
+              Hoje
+            </button>
 
-          <button
-            onClick={() => handleNavigate(1)}
-            className="p-2 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 transition-colors"
-            title={viewMode === 'dia' ? 'Próximo dia' : viewMode === 'semana' ? 'Próxima semana' : 'Próximo mês'}
-          >
-            <ChevronRight size={16} />
-          </button>
+            <button
+              onClick={() => handleNavigate(1)}
+              className="p-2 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 transition-colors"
+              title={viewMode === 'dia' ? 'Próximo dia' : viewMode === 'semana' ? 'Próxima semana' : 'Próximo mês'}
+            >
+              <ChevronRight size={16} />
+            </button>
+          </div>
 
-          <div className="flex items-center gap-1.5 pl-2 font-serif font-bold text-base text-[#1A3C34]">
+          <div className="flex items-center gap-1.5 sm:pl-2 font-serif font-bold text-sm sm:text-base text-[#1A3C34] min-w-0">
             <CalendarIcon size={18} className="text-[#C5A059] shrink-0" />
             {renderDateTitle()}
           </div>
         </div>
 
-        <div className="flex items-center gap-3">
-          <div className="flex items-center gap-1 bg-stone-100 p-1 rounded-lg text-xs">
-            <Filter size={13} className="text-stone-500 ml-1.5" />
+        <div className="flex items-center gap-3 w-full sm:w-auto">
+          <div className="flex items-center gap-1 bg-stone-100 p-1.5 rounded-lg text-xs w-full sm:w-auto">
+            <Filter size={13} className="text-stone-500 ml-1 shrink-0" />
             <select
               value={filterSala}
               onChange={(e) => setFilterSala(e.target.value === 'todas' ? 'todas' : Number(e.target.value))}
-              className="bg-transparent text-xs text-stone-700 focus:outline-none pr-2 font-medium cursor-pointer"
+              className="w-full sm:w-auto bg-transparent text-xs text-stone-700 focus:outline-none pr-2 font-medium cursor-pointer"
             >
               <option value="todas">Todas as Salas</option>
               <option value="1">Sala 01 (Principal)</option>
@@ -506,7 +502,7 @@ export const AgendaDashboard: React.FC = () => {
       {/* ========================================================= */}
       {viewMode === 'dia' && (
         <div className="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden">
-          <div className="px-5 py-4 border-b border-stone-100 flex items-center justify-between">
+          <div className="px-4 sm:px-5 py-4 border-b border-stone-100 flex flex-wrap items-center justify-between gap-2">
             <h3 className="font-serif font-bold text-base text-stone-800">
               Escala de Atendimentos
             </h3>
@@ -594,24 +590,24 @@ export const AgendaDashboard: React.FC = () => {
                     </div>
 
                     {/* Ações e Mudança de Status */}
-                    <div className="flex items-center gap-2 self-end md:self-center">
+                    <div className="w-full md:w-auto flex flex-wrap items-center justify-between md:justify-end gap-2">
                       {/* WhatsApp Rápido */}
                       <a
                         href={`https://wa.me/55${agend.paciente_telefone.replace(/\D/g, '')}?text=${encodeURIComponent(`Olá, ${agend.paciente_nome}! Aqui é da equipe da Clínica ELO confirmando sua consulta de ${agend.servico_nome}.`)}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="p-2 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 transition-colors"
+                        className="p-2 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 transition-colors shrink-0"
                         title="Abrir WhatsApp com o paciente"
                       >
                         <Send size={14} />
                       </a>
 
                       {/* Seletor de Status com Gatilho Automático */}
-                      <div className="flex items-center bg-stone-100 p-1 rounded-xl border border-stone-200 text-xs">
+                      <div className="grid grid-cols-3 sm:inline-flex flex-1 sm:flex-none bg-stone-100 p-1 rounded-xl border border-stone-200 text-xs">
                         <button
                           type="button"
                           onClick={() => handleStatusChange(agend.id, 'Agendado')}
-                          className={`px-2.5 py-1 rounded-lg font-medium transition-all ${
+                          className={`px-2 py-1.5 sm:py-1 rounded-lg font-medium transition-all text-center whitespace-nowrap ${
                             agend.status === 'Agendado' ? 'bg-white text-stone-900 shadow-xs' : 'text-stone-500 hover:text-stone-800'
                           }`}
                         >
@@ -620,7 +616,7 @@ export const AgendaDashboard: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => handleStatusChange(agend.id, 'Presenca')}
-                          className={`px-2.5 py-1 rounded-lg font-medium transition-all ${
+                          className={`px-2 py-1.5 sm:py-1 rounded-lg font-medium transition-all text-center whitespace-nowrap ${
                             isPresenca ? 'bg-emerald-600 text-white shadow-xs font-semibold' : 'text-stone-500 hover:text-emerald-700'
                           }`}
                           title="Marcar presença e abrir evolução clínica no prontuário"
@@ -630,7 +626,7 @@ export const AgendaDashboard: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => handleStatusChange(agend.id, 'Falta')}
-                          className={`px-2.5 py-1 rounded-lg font-medium transition-all ${
+                          className={`px-2 py-1.5 sm:py-1 rounded-lg font-medium transition-all text-center whitespace-nowrap ${
                             isFalta ? 'bg-rose-600 text-white shadow-xs font-semibold' : 'text-stone-500 hover:text-rose-700'
                           }`}
                         >
@@ -801,7 +797,7 @@ export const AgendaDashboard: React.FC = () => {
         <div className="space-y-4">
           <div className="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden">
             {/* Cabeçalho dos Dias da Semana */}
-            <div className="grid grid-cols-7 border-b border-stone-200 bg-stone-50 text-center text-xs font-bold text-stone-600 py-2.5">
+            <div className="grid grid-cols-7 border-b border-stone-200 bg-stone-50 text-center text-[10px] sm:text-xs font-bold text-stone-600 py-2">
               <span>DOM</span>
               <span>SEG</span>
               <span>TER</span>
@@ -828,7 +824,7 @@ export const AgendaDashboard: React.FC = () => {
                   <div
                     key={idx}
                     onClick={() => setSelectedDate(cell.date)}
-                    className={`min-h-[105px] p-2 flex flex-col justify-between transition-all cursor-pointer group ${
+                    className={`min-h-[60px] sm:min-h-[105px] p-1 sm:p-2 flex flex-col justify-between transition-all cursor-pointer group min-w-0 ${
                       !cell.isCurrentMonth
                         ? 'bg-stone-50/40 text-stone-300'
                         : isSelected
@@ -839,9 +835,9 @@ export const AgendaDashboard: React.FC = () => {
                     }`}
                   >
                     {/* Topo da Célula: Número do Dia e Botão + */}
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-center justify-between gap-0.5">
                       <span
-                        className={`text-xs font-bold w-6 h-6 flex items-center justify-center rounded-full ${
+                        className={`text-[11px] sm:text-xs font-bold w-5 h-5 sm:w-6 sm:h-6 flex items-center justify-center rounded-full shrink-0 ${
                           isToday
                             ? 'bg-[#1A3C34] text-white shadow-xs'
                             : isSelected
@@ -854,9 +850,9 @@ export const AgendaDashboard: React.FC = () => {
                         {cell.date.getDate()}
                       </span>
 
-                      <div className="flex items-center gap-1">
+                      <div className="flex items-center gap-0.5 sm:gap-1">
                         {hasAgendamentos && (
-                          <span className="text-[10px] font-bold px-1.5 py-0.2 rounded-full bg-stone-200/80 text-stone-700">
+                          <span className="text-[9px] sm:text-[10px] font-bold px-1 sm:px-1.5 py-0.2 rounded-full bg-stone-200/80 text-stone-700">
                             {dayAgendamentos.length}
                           </span>
                         )}
@@ -866,7 +862,7 @@ export const AgendaDashboard: React.FC = () => {
                             e.stopPropagation();
                             handleOpenNewAppointment(cell.dateStr);
                           }}
-                          className="opacity-0 group-hover:opacity-100 p-0.5 rounded text-stone-400 hover:text-stone-800 hover:bg-stone-200 transition-opacity"
+                          className="hidden sm:inline-flex opacity-0 group-hover:opacity-100 p-0.5 rounded text-stone-400 hover:text-stone-800 hover:bg-stone-200 transition-opacity"
                           title="Agendar neste dia"
                         >
                           <Plus size={13} />
@@ -874,8 +870,26 @@ export const AgendaDashboard: React.FC = () => {
                       </div>
                     </div>
 
-                    {/* Chips de Agendamento (até 2 ou 3) */}
-                    <div className="mt-1 space-y-1 flex-1 overflow-hidden">
+                    {/* Indicadores compactos no mobile */}
+                    {hasAgendamentos && (
+                      <div className="flex sm:hidden flex-wrap items-center gap-1 mt-1">
+                        {dayAgendamentos.slice(0, 4).map((agend) => (
+                          <span
+                            key={agend.id}
+                            className={`w-1.5 h-1.5 rounded-full ${
+                              agend.status === 'Presenca'
+                                ? 'bg-emerald-500'
+                                : agend.status === 'Falta'
+                                ? 'bg-rose-500'
+                                : 'bg-[#1A3C34]'
+                            }`}
+                          />
+                        ))}
+                      </div>
+                    )}
+
+                    {/* Chips de Agendamento (desktop / tablet) */}
+                    <div className="hidden sm:block mt-1 space-y-1 flex-1 overflow-hidden">
                       {dayAgendamentos.slice(0, 2).map((agend) => {
                         const hInicio = new Date(agend.data_inicio).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
                         const isPresenca = agend.status === 'Presenca';
@@ -916,11 +930,11 @@ export const AgendaDashboard: React.FC = () => {
           </div>
 
           {/* PAINEL DETALHADO DO DIA SELECIONADO NO MÊS */}
-          <div className="bg-white rounded-2xl border border-stone-200 shadow-sm p-5">
-            <div className="flex items-center justify-between pb-3 border-b border-stone-100">
-              <div className="flex items-center gap-2">
-                <CalendarIcon size={18} className="text-[#C5A059]" />
-                <h4 className="font-serif font-bold text-base text-stone-900">
+          <div className="bg-white rounded-2xl border border-stone-200 shadow-sm p-4 sm:p-5">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-stone-100">
+              <div className="flex items-center gap-2 min-w-0">
+                <CalendarIcon size={18} className="text-[#C5A059] shrink-0" />
+                <h4 className="font-serif font-bold text-sm sm:text-base text-stone-900">
                   Agendamentos de{' '}
                   <span className="capitalize">
                     {selectedDate.toLocaleDateString('pt-BR', {
@@ -933,18 +947,18 @@ export const AgendaDashboard: React.FC = () => {
                 </h4>
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full sm:w-auto">
                 <button
                   type="button"
                   onClick={() => setViewMode('dia')}
-                  className="px-3 py-1.5 rounded-lg border border-stone-300 text-stone-700 hover:bg-stone-50 text-xs font-semibold"
+                  className="w-full sm:w-auto px-3 py-2 sm:py-1.5 rounded-lg border border-stone-300 text-stone-700 hover:bg-stone-50 text-xs font-semibold text-center"
                 >
                   Abrir no Modo Diário
                 </button>
                 <button
                   type="button"
                   onClick={() => handleOpenNewAppointment(selectedDateStr)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#1A3C34] hover:bg-[#142E28] text-white text-xs font-semibold"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3 py-2 sm:py-1.5 rounded-lg bg-[#1A3C34] hover:bg-[#142E28] text-white text-xs font-semibold"
                 >
                   <Plus size={14} />
                   <span>Novo Agendamento</span>
@@ -1037,7 +1051,7 @@ export const AgendaDashboard: React.FC = () => {
       {/* ========================================================= */}
       {selectedAgendamento && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-stone-200 animate-in fade-in">
+          <div className="bg-white rounded-2xl max-w-md w-full p-4 sm:p-6 shadow-2xl border border-stone-200 animate-in fade-in">
             <div className="flex items-center justify-between pb-3 border-b border-stone-100">
               <div className="flex items-center gap-2">
                 <span className="w-8 h-8 rounded-full bg-[#1A3C34]/10 text-[#1A3C34] flex items-center justify-center font-bold text-xs">
@@ -1141,7 +1155,7 @@ export const AgendaDashboard: React.FC = () => {
               </div>
             </div>
 
-            <div className="pt-3 border-t border-stone-100 flex items-center justify-between">
+            <div className="pt-3 border-t border-stone-100 flex flex-wrap items-center justify-between gap-2">
               <button
                 type="button"
                 onClick={() => handleDeleteAgendamento(selectedAgendamento.id)}
@@ -1167,7 +1181,7 @@ export const AgendaDashboard: React.FC = () => {
       {/* ========================================================= */}
       {showModal && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-stone-200 max-h-[92vh] flex flex-col animate-in fade-in">
+          <div className="bg-white rounded-2xl max-w-lg w-full p-4 sm:p-6 shadow-2xl border border-stone-200 max-h-[92vh] flex flex-col animate-in fade-in">
             <div className="flex items-center justify-between pb-3 border-b border-stone-100">
               <h3 className="font-serif font-bold text-lg text-stone-900">
                 Novo Agendamento de Consulta
@@ -1206,7 +1220,7 @@ export const AgendaDashboard: React.FC = () => {
                 </span>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="text-xs font-semibold text-stone-700 block mb-1">
                     WhatsApp / Telefone
@@ -1239,7 +1253,7 @@ export const AgendaDashboard: React.FC = () => {
                 </div>
               </div>
 
-              <div className="grid grid-cols-3 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
                   <label className="text-xs font-semibold text-stone-700 block mb-1">
                     Data
@@ -1282,7 +1296,7 @@ export const AgendaDashboard: React.FC = () => {
                 </div>
               </div>
 
-              <div className="grid grid-cols-3 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
                   <label className="text-xs font-semibold text-stone-700 block mb-1">
                     Sala
@@ -1339,17 +1353,17 @@ export const AgendaDashboard: React.FC = () => {
                 />
               </div>
 
-              <div className="pt-3 border-t border-stone-100 flex items-center justify-end gap-2">
+              <div className="pt-3 border-t border-stone-100 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setShowModal(false)}
-                  className="px-4 py-2 rounded-xl text-xs font-medium text-stone-600 hover:bg-stone-100"
+                  className="w-full sm:w-auto px-4 py-2.5 sm:py-2 rounded-xl text-xs font-medium text-stone-600 hover:bg-stone-100 text-center"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-xl text-xs font-semibold bg-[#1A3C34] hover:bg-[#142E28] text-white shadow-sm"
+                  className="w-full sm:w-auto px-5 py-2.5 sm:py-2 rounded-xl text-xs font-semibold bg-[#1A3C34] hover:bg-[#142E28] text-white shadow-sm text-center"
                 >
                   Confirmar Agendamento
                 </button>

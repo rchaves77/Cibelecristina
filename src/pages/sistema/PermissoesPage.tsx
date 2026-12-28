@@ -650,22 +650,18 @@ export const PermissoesPage: React.FC = () => {
   return (
     <div className="space-y-6 pb-12">
       {/* CABEÇALHO */}
-      <div className="bg-white p-5 rounded-2xl border border-stone-200 shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#1A3C34]/10 text-[#1A3C34]">
-              Administração do Sistema & SEO
-            </span>
-            <span className="text-xs text-stone-400">•</span>
-            <span className="text-xs text-stone-500">Gestão de Perfis, Senhas e Indexação Google</span>
-          </div>
-          <h2 className="font-serif font-bold text-xl text-stone-900 mt-1">
-            Gestão de Usuários, Senhas & Google Search Console
+      <div className="bg-white p-4 sm:p-5 rounded-2xl border border-stone-200 shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div className="min-w-0">
+          <h2 className="font-serif font-bold text-xl text-stone-900">
+            Perfis e Acessos
           </h2>
+          <p className="text-xs text-stone-500 mt-0.5">
+            Usuários, senhas, auditoria, backups e Google Search Console.
+          </p>
         </div>
 
         {/* ABAS */}
-        <div className="flex bg-stone-100 p-1 rounded-xl border border-stone-200 shrink-0 flex-wrap gap-1">
+        <div className="w-full md:w-auto flex bg-stone-100 p-1 rounded-xl border border-stone-200 flex-wrap gap-1">
           <button
             type="button"
             onClick={() => setActiveTab('perfis')}
@@ -675,8 +671,8 @@ export const PermissoesPage: React.FC = () => {
                 : 'text-stone-600 hover:text-stone-900'
             }`}
           >
-            <ShieldCheck size={15} />
-            <span>Perfis & Acessos</span>
+            <ShieldCheck size={15} className="shrink-0" />
+            <span>Perfis e Acessos</span>
           </button>
           <button
             type="button"
@@ -687,8 +683,8 @@ export const PermissoesPage: React.FC = () => {
                 : 'text-stone-600 hover:text-stone-900'
             }`}
           >
-            <Lock size={15} className="text-[#C5A059]" />
-            <span>Segurança & LGPD (Respostas Dra. Cibele)</span>
+            <Lock size={15} className="text-[#C5A059] shrink-0" />
+            <span>Segurança e LGPD</span>
           </button>
           <button
             type="button"
@@ -699,8 +695,8 @@ export const PermissoesPage: React.FC = () => {
                 : 'text-stone-600 hover:text-stone-900'
             }`}
           >
-            <Clock size={15} className="text-purple-600" />
-            <span>Trilha de Auditoria & Logs</span>
+            <Clock size={15} className="text-purple-600 shrink-0" />
+            <span>Auditoria e Logs</span>
           </button>
           <button
             type="button"
@@ -711,8 +707,8 @@ export const PermissoesPage: React.FC = () => {
                 : 'text-stone-600 hover:text-stone-900'
             }`}
           >
-            <Database size={15} className="text-emerald-600" />
-            <span>Banco Cloud & Backups</span>
+            <Database size={15} className="text-emerald-600 shrink-0" />
+            <span>Nuvem e Backups</span>
           </button>
           <button
             type="button"
@@ -723,7 +719,7 @@ export const PermissoesPage: React.FC = () => {
                 : 'text-stone-600 hover:text-stone-900'
             }`}
           >
-            <Globe size={15} className="text-stone-500" />
+            <Globe size={15} className="text-stone-500 shrink-0" />
             <span>Google Search Console</span>
           </button>
         </div>
@@ -735,8 +731,8 @@ export const PermissoesPage: React.FC = () => {
           
           {/* COLUNA ESQUERDA: LISTA DE PERFIS */}
           <div className="lg:col-span-4 bg-white rounded-2xl border border-stone-200 shadow-sm p-4 space-y-3 h-fit">
-            <div className="flex items-center justify-between border-b border-stone-100 pb-2">
-              <div>
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-2">
+              <div className="min-w-0">
                 <h3 className="font-serif font-bold text-sm text-stone-800">
                   Colaboradores Cadastrados
                 </h3>
@@ -752,7 +748,7 @@ export const PermissoesPage: React.FC = () => {
                   setNewUserError('');
                   setNewUserSuccess('');
                 }}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#1A3C34] hover:bg-[#142E28] text-white text-xs font-semibold rounded-xl shadow-sm transition-all cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#1A3C34] hover:bg-[#142E28] text-white text-xs font-semibold rounded-xl shadow-sm transition-all cursor-pointer shrink-0"
               >
                 <UserPlus size={14} className="text-[#C5A059]" />
                 <span>Novo Usuário</span>
@@ -819,16 +815,16 @@ export const PermissoesPage: React.FC = () => {
             {selectedPerfil ? (
               <>
                 {/* CABEÇALHO DO PERFIL SELECIONADO */}
-                <div className="bg-white rounded-2xl border border-stone-200 shadow-sm p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div className="flex items-center gap-3">
+                <div className="bg-white rounded-2xl border border-stone-200 shadow-sm p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="flex items-center gap-3 min-w-0">
                     <div
                       className="w-12 h-12 rounded-xl flex items-center justify-center font-bold text-white text-sm shadow-sm shrink-0"
                       style={{ backgroundColor: selectedPerfil.cor || '#1A3C34' }}
                     >
                       {selectedPerfil.nome.substring(0, 2).toUpperCase()}
                     </div>
-                    <div>
-                      <h3 className="font-serif font-bold text-base text-stone-900">
+                    <div className="min-w-0">
+                      <h3 className="font-serif font-bold text-base text-stone-900 break-words">
                         {selectedPerfil.nome}
                       </h3>
                       <p className="text-xs text-stone-500 flex items-center gap-1.5 flex-wrap">
@@ -836,7 +832,7 @@ export const PermissoesPage: React.FC = () => {
                           Usuário: @{selectedPerfil.usuario || selectedPerfil.id.replace('perfil-', '')}
                         </span>
                         <span>•</span>
-                        <span>{selectedPerfil.email}</span>
+                        <span className="break-all">{selectedPerfil.email}</span>
                         <span>•</span>
                         <span className="uppercase font-semibold text-[#8F7030]">
                           {selectedPerfil.role === 'admin' ? 'Geral' : selectedPerfil.role === 'secretaria' ? 'Administrativo' : 'Profissional'}
@@ -886,7 +882,7 @@ export const PermissoesPage: React.FC = () => {
                 </div>
 
                 {/* MÓDULO 1: EDITAR USUÁRIO, E-MAIL E SENHA */}
-                <div className="bg-white rounded-2xl border border-stone-200 shadow-sm p-6 space-y-4">
+                <div className="bg-white rounded-2xl border border-stone-200 shadow-sm p-4 sm:p-6 space-y-4">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-stone-100 pb-3">
                     <div>
                       <div className="flex items-center gap-2">
@@ -987,7 +983,7 @@ export const PermissoesPage: React.FC = () => {
 
                       {/* CAMPO: SENHA DE ACESSO */}
                       <div>
-                        <div className="flex items-center justify-between mb-1">
+                        <div className="flex flex-wrap items-center justify-between gap-1 mb-1">
                           <label className="text-xs font-semibold text-stone-700">
                             Senha de Acesso
                           </label>
@@ -1057,7 +1053,7 @@ export const PermissoesPage: React.FC = () => {
                       <button
                         type="submit"
                         disabled={isSavingCredenciais}
-                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1A3C34] hover:bg-[#142E28] text-white text-xs font-semibold shadow-sm transition-all cursor-pointer disabled:opacity-50"
+                        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#1A3C34] hover:bg-[#142E28] text-white text-xs font-semibold shadow-sm transition-all cursor-pointer disabled:opacity-50"
                       >
                         {isSavingCredenciais ? (
                           <>
@@ -1089,10 +1085,10 @@ export const PermissoesPage: React.FC = () => {
                 </div>
 
                 {/* MÓDULO: REDEFINIÇÃO RÁPIDA DE SENHA PARA TEMPORÁRIA (Mudar@123) */}
-                <div className="bg-amber-50/80 border border-amber-200/90 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-xs">
-                  <div className="space-y-1">
+                <div className="bg-amber-50/80 border border-amber-200/90 rounded-2xl p-4 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-xs">
+                  <div className="space-y-1 min-w-0">
                     <div className="flex items-center gap-2">
-                      <KeyRound size={18} className="text-amber-800" />
+                      <KeyRound size={18} className="text-amber-800 shrink-0" />
                       <h4 className="font-serif font-bold text-sm text-amber-950">
                         Redefinir Palavra-passe do Profissional (Mudar@123)
                       </h4>
@@ -1105,7 +1101,7 @@ export const PermissoesPage: React.FC = () => {
                     type="button"
                     disabled={isResettingProfissional}
                     onClick={() => handleResetarSenhaProfissional(selectedPerfil.id)}
-                    className="px-4 py-2.5 rounded-xl bg-amber-700 hover:bg-amber-800 text-white text-xs font-bold shadow-sm transition-all shrink-0 cursor-pointer disabled:opacity-50 flex items-center gap-2"
+                    className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-amber-700 hover:bg-amber-800 text-white text-xs font-bold shadow-sm transition-all shrink-0 cursor-pointer disabled:opacity-50 flex items-center justify-center gap-2"
                   >
                     <RefreshCw size={14} className={isResettingProfissional ? 'animate-spin' : ''} />
                     <span>{isResettingProfissional ? 'A redefinir...' : 'Redefinir para Mudar@123'}</span>
@@ -1113,11 +1109,11 @@ export const PermissoesPage: React.FC = () => {
                 </div>
 
                 {/* MÓDULO: O PRÓPRIO UTILIZADOR ALTERAR A PALAVRA-PASSE (VOLUNTÁRIO / LOGADO) */}
-                <div className="bg-white rounded-2xl border border-stone-200 shadow-sm p-6 space-y-4">
+                <div className="bg-white rounded-2xl border border-stone-200 shadow-sm p-4 sm:p-6 space-y-4">
                   <div className="flex items-center justify-between border-b border-stone-100 pb-3">
                     <div>
                       <div className="flex items-center gap-2">
-                        <Lock size={18} className="text-[#1A3C34]" />
+                        <Lock size={18} className="text-[#1A3C34] shrink-0" />
                         <h4 className="font-serif font-bold text-sm text-stone-900">
                           Alterar Minha Própria Palavra-passe (Logado)
                         </h4>
@@ -1157,7 +1153,7 @@ export const PermissoesPage: React.FC = () => {
                       <button
                         type="submit"
                         disabled={isUpdatingMinhaSenha}
-                        className="px-4 py-2.5 rounded-xl bg-[#1A3C34] hover:bg-[#142E28] text-white text-xs font-bold shadow-sm transition-all cursor-pointer disabled:opacity-50 inline-flex items-center gap-2"
+                        className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-[#1A3C34] hover:bg-[#142E28] text-white text-xs font-bold shadow-sm transition-all cursor-pointer disabled:opacity-50 inline-flex items-center justify-center gap-2"
                       >
                         {isUpdatingMinhaSenha ? (
                           <>
@@ -1176,24 +1172,24 @@ export const PermissoesPage: React.FC = () => {
                 </div>
 
                 {/* MÓDULO 2: DISPARO DE E-MAIL COM LINK DE RESET */}
-                <div className="bg-white rounded-2xl border border-stone-200 shadow-sm p-6 space-y-4">
+                <div className="bg-white rounded-2xl border border-stone-200 shadow-sm p-4 sm:p-6 space-y-4">
                   <div className="flex items-start justify-between border-b border-stone-100 pb-3">
-                    <div>
+                    <div className="min-w-0">
                       <div className="flex items-center gap-2">
-                        <Mail size={18} className="text-[#1A3C34]" />
+                        <Mail size={18} className="text-[#1A3C34] shrink-0" />
                         <h4 className="font-serif font-bold text-sm text-stone-900">
                           Mandar Mensagem para Resetar Senha no E-mail
                         </h4>
                       </div>
-                      <p className="text-xs text-stone-500 mt-1">
+                      <p className="text-xs text-stone-500 mt-1 break-words">
                         Dispare um e-mail oficial de redefinição para o endereço cadastrado do colaborador ({selectedPerfil.email}).
                       </p>
                     </div>
                   </div>
 
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-stone-50 p-4 rounded-xl border border-stone-200">
-                    <div>
-                      <div className="text-xs font-semibold text-stone-800">
+                    <div className="min-w-0">
+                      <div className="text-xs font-semibold text-stone-800 break-all">
                         Destinatário: <span className="font-mono text-[#1A3C34]">{selectedPerfil.email}</span>
                       </div>
                       <div className="text-[11px] text-stone-500 mt-0.5">
@@ -1205,7 +1201,7 @@ export const PermissoesPage: React.FC = () => {
                       type="button"
                       disabled={isDisparandoEmail}
                       onClick={handleDispararEmailReset}
-                      className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#C5A059] to-[#9E7B36] hover:brightness-105 text-[#0E231E] text-xs font-bold shadow-sm transition-all shrink-0 cursor-pointer disabled:opacity-60"
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#C5A059] to-[#9E7B36] hover:brightness-105 text-[#0E231E] text-xs font-bold shadow-sm transition-all shrink-0 cursor-pointer disabled:opacity-60"
                     >
                       {isDisparandoEmail ? (
                         <>
@@ -1309,13 +1305,13 @@ export const PermissoesPage: React.FC = () => {
                 </div>
 
                 {/* MÓDULO NOVO: MATRIZ DE PERMISSÕES, SIGILO MÉDICO & 2FA (RBAC) */}
-                <div className="bg-white rounded-2xl border border-stone-200 shadow-sm p-6 space-y-4">
+                <div className="bg-white rounded-2xl border border-stone-200 shadow-sm p-4 sm:p-6 space-y-4">
                   <div className="flex items-center justify-between border-b border-stone-100 pb-3">
                     <div>
                       <div className="flex items-center gap-2">
-                        <ShieldCheck size={18} className="text-[#1A3C34]" />
+                        <ShieldCheck size={18} className="text-[#1A3C34] shrink-0" />
                         <h4 className="font-serif font-bold text-sm text-stone-900">
-                          Matriz de Permissões, Sigilo Clínico & 2FA (RBAC)
+                          Permissões, Sigilo Clínico e 2FA
                         </h4>
                       </div>
                       <p className="text-xs text-stone-500 mt-1">
@@ -1333,8 +1329,8 @@ export const PermissoesPage: React.FC = () => {
 
                   <div className="space-y-3">
                     {/* SIGILO DO PRONTUÁRIO CLÍNICO (SOAP / CID) */}
-                    <div className="p-3.5 rounded-xl border border-stone-200 bg-stone-50/70 flex items-start justify-between gap-4">
-                      <div>
+                    <div className="p-3.5 rounded-xl border border-stone-200 bg-stone-50/70 flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                      <div className="min-w-0">
                         <div className="flex items-center gap-2 flex-wrap">
                           <span className="font-semibold text-xs text-stone-900">
                             Acesso ao Prontuário Clínico (SOAP, CID-10/11 & Diagnósticos)
@@ -1353,7 +1349,7 @@ export const PermissoesPage: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => handleTogglePermissao('permissao_prontuario_clinico')}
-                        className={`px-3 py-1.5 rounded-lg text-xs font-semibold shrink-0 transition-colors cursor-pointer ${
+                        className={`self-start sm:self-auto px-3 py-1.5 rounded-lg text-xs font-semibold shrink-0 transition-colors cursor-pointer ${
                           selectedPerfil.permissao_prontuario_clinico !== false
                             ? 'bg-[#1A3C34] text-white'
                             : 'bg-stone-200 text-stone-700 hover:bg-stone-300'
@@ -1364,8 +1360,8 @@ export const PermissoesPage: React.FC = () => {
                     </div>
 
                     {/* PRESCRIÇÕES MÉDICAS */}
-                    <div className="p-3.5 rounded-xl border border-stone-200 bg-stone-50/70 flex items-start justify-between gap-4">
-                      <div>
+                    <div className="p-3.5 rounded-xl border border-stone-200 bg-stone-50/70 flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                      <div className="min-w-0">
                         <span className="font-semibold text-xs text-stone-900 block">
                           Emissão de Prescrições & Pedidos de Exame
                         </span>
@@ -1377,7 +1373,7 @@ export const PermissoesPage: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => handleTogglePermissao('permissao_prescricoes')}
-                        className={`px-3 py-1.5 rounded-lg text-xs font-semibold shrink-0 transition-colors cursor-pointer ${
+                        className={`self-start sm:self-auto px-3 py-1.5 rounded-lg text-xs font-semibold shrink-0 transition-colors cursor-pointer ${
                           selectedPerfil.permissao_prescricoes
                             ? 'bg-[#1A3C34] text-white'
                             : 'bg-stone-200 text-stone-700 hover:bg-stone-300'
@@ -1388,8 +1384,8 @@ export const PermissoesPage: React.FC = () => {
                     </div>
 
                     {/* ATESTADOS COM QR CODE */}
-                    <div className="p-3.5 rounded-xl border border-stone-200 bg-stone-50/70 flex items-start justify-between gap-4">
-                      <div>
+                    <div className="p-3.5 rounded-xl border border-stone-200 bg-stone-50/70 flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                      <div className="min-w-0">
                         <span className="font-semibold text-xs text-stone-900 block">
                           Emissão de Atestados & Laudos com QR Code
                         </span>
@@ -1401,7 +1397,7 @@ export const PermissoesPage: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => handleTogglePermissao('permissao_atestados')}
-                        className={`px-3 py-1.5 rounded-lg text-xs font-semibold shrink-0 transition-colors cursor-pointer ${
+                        className={`self-start sm:self-auto px-3 py-1.5 rounded-lg text-xs font-semibold shrink-0 transition-colors cursor-pointer ${
                           selectedPerfil.permissao_atestados
                             ? 'bg-[#1A3C34] text-white'
                             : 'bg-stone-200 text-stone-700 hover:bg-stone-300'
@@ -1412,8 +1408,8 @@ export const PermissoesPage: React.FC = () => {
                     </div>
 
                     {/* FINANCEIRO */}
-                    <div className="p-3.5 rounded-xl border border-stone-200 bg-stone-50/70 flex items-start justify-between gap-4">
-                      <div>
+                    <div className="p-3.5 rounded-xl border border-stone-200 bg-stone-50/70 flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                      <div className="min-w-0">
                         <span className="font-semibold text-xs text-stone-900 block">
                           Gestão Financeira & Livro Caixa
                         </span>
@@ -1425,7 +1421,7 @@ export const PermissoesPage: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => handleTogglePermissao('permissao_financeiro')}
-                        className={`px-3 py-1.5 rounded-lg text-xs font-semibold shrink-0 transition-colors cursor-pointer ${
+                        className={`self-start sm:self-auto px-3 py-1.5 rounded-lg text-xs font-semibold shrink-0 transition-colors cursor-pointer ${
                           selectedPerfil.permissao_financeiro
                             ? 'bg-[#1A3C34] text-white'
                             : 'bg-stone-200 text-stone-700 hover:bg-stone-300'
@@ -1436,9 +1432,9 @@ export const PermissoesPage: React.FC = () => {
                     </div>
 
                     {/* AUTENTICAÇÃO EM DOIS FATORES (2FA) */}
-                    <div className="p-3.5 rounded-xl border border-[#C5A059]/40 bg-[#C5A059]/10 flex items-start justify-between gap-4">
-                      <div>
-                        <div className="flex items-center gap-2">
+                    <div className="p-3.5 rounded-xl border border-[#C5A059]/40 bg-[#C5A059]/10 flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-2 flex-wrap">
                           <span className="font-semibold text-xs text-stone-900">
                             Autenticação em Dois Fatores (2FA - TOTP)
                           </span>
@@ -1454,7 +1450,7 @@ export const PermissoesPage: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => handleTogglePermissao('two_factor_enabled')}
-                        className={`px-3 py-1.5 rounded-lg text-xs font-semibold shrink-0 transition-colors cursor-pointer ${
+                        className={`self-start sm:self-auto px-3 py-1.5 rounded-lg text-xs font-semibold shrink-0 transition-colors cursor-pointer ${
                           selectedPerfil.two_factor_enabled
                             ? 'bg-[#C5A059] text-[#142E28] font-bold shadow-xs'
                             : 'bg-stone-200 text-stone-700 hover:bg-stone-300'
@@ -1467,7 +1463,7 @@ export const PermissoesPage: React.FC = () => {
                 </div>
 
                 {/* MÓDULO 3: GRADE HORÁRIA DE ATENDIMENTO */}
-                <div className="bg-white rounded-2xl border border-stone-200 shadow-sm p-6 space-y-4">
+                <div className="bg-white rounded-2xl border border-stone-200 shadow-sm p-4 sm:p-6 space-y-4">
                   <div className="flex items-center justify-between border-b border-stone-100 pb-3">
                     <div>
                       <div className="flex items-center gap-2">
@@ -1544,7 +1540,7 @@ export const PermissoesPage: React.FC = () => {
                     <div className="pt-3 border-t border-stone-100 flex justify-end">
                       <button
                         type="submit"
-                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-stone-800 hover:bg-stone-900 text-white text-xs font-semibold shadow-sm transition-all"
+                        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-stone-800 hover:bg-stone-900 text-white text-xs font-semibold shadow-sm transition-all cursor-pointer"
                       >
                         <Save size={14} />
                         <span>Salvar Grade Horária</span>
@@ -1578,28 +1574,23 @@ export const PermissoesPage: React.FC = () => {
         <div className="space-y-6">
           
           {/* BANNER PRINCIPAL GSC */}
-          <div className="bg-gradient-to-r from-[#142E28] to-[#1A3C34] text-white p-6 rounded-3xl border border-[#27574B] shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <div className="space-y-2 max-w-2xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#C5A059]/20 border border-[#C5A059]/40 text-[#C5A059] text-xs font-semibold">
-                <Globe size={14} />
-                <span>Google Search Console Oficial</span>
-              </div>
+          <div className="bg-gradient-to-r from-[#142E28] to-[#1A3C34] text-white p-5 sm:p-6 rounded-3xl border border-[#27574B] shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-5">
+            <div className="space-y-2 max-w-2xl min-w-0">
               <h3 className="font-serif font-bold text-xl text-white">
-                Indexação & Ranqueamento de Rio Branco - AC
+                Google Search Console
               </h3>
               <p className="text-xs text-stone-300 leading-relaxed">
                 Configure a tag de verificação do Google e envie o sitemap XML para que a Clínica ELO 
-                seja encontrada no topo do Google para buscas como "Clínica ELO Rio Branco", "Médica de Família em Rio Branco" 
-                e "Lavagem de Ouvido em Rio Branco - AC".
+                seja encontrada nas buscas em Rio Branco - AC.
               </p>
             </div>
 
-            <div className="shrink-0 flex flex-col gap-2">
+            <div className="shrink-0 flex flex-col gap-2 w-full md:w-auto">
               <a
                 href="https://search.google.com/search-console"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#C5A059] hover:bg-[#D4AF37] text-[#0E231E] font-bold text-xs shadow-md transition-all"
+                className="w-full md:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#C5A059] hover:bg-[#D4AF37] text-[#0E231E] font-bold text-xs shadow-md transition-all"
               >
                 <span>Abrir Google Search Console</span>
                 <ExternalLink size={15} />
@@ -1622,15 +1613,15 @@ export const PermissoesPage: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             
             {/* CARD: TOKEN DA META TAG DE VERIFICAÇÃO */}
-            <div className="bg-white rounded-2xl border border-stone-200 shadow-sm p-6 space-y-4">
-              <div className="flex items-center justify-between border-b border-stone-100 pb-3">
-                <div className="flex items-center gap-2">
-                  <FileCode size={18} className="text-[#C5A059]" />
+            <div className="bg-white rounded-2xl border border-stone-200 shadow-sm p-4 sm:p-6 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-3">
+                <div className="flex items-center gap-2 min-w-0">
+                  <FileCode size={18} className="text-[#C5A059] shrink-0" />
                   <h4 className="font-serif font-bold text-sm text-stone-900">
                     1. Meta Tag de Verificação HTML
                   </h4>
                 </div>
-                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-emerald-100 text-emerald-800">
+                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-emerald-100 text-emerald-800 shrink-0">
                   {gscConfig.status === 'configurado' ? 'Ativo no Site' : 'Pendente'}
                 </span>
               </div>
@@ -1657,7 +1648,7 @@ export const PermissoesPage: React.FC = () => {
                 <div className="flex flex-wrap items-center gap-2 pt-1">
                   <button
                     type="submit"
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1A3C34] hover:bg-[#142E28] text-white text-xs font-semibold shadow-sm transition-all"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#1A3C34] hover:bg-[#142E28] text-white text-xs font-semibold shadow-sm transition-all cursor-pointer"
                   >
                     <Save size={14} />
                     <span>Salvar e Atualizar no Site</span>
@@ -1666,7 +1657,7 @@ export const PermissoesPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={handleCopyMetaTag}
-                    className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl border border-stone-200 hover:bg-stone-50 text-stone-700 text-xs font-semibold transition-all"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl border border-stone-200 hover:bg-stone-50 text-stone-700 text-xs font-semibold transition-all cursor-pointer"
                   >
                     <Copy size={14} />
                     <span>{copiedMetaTag ? 'Tag Copiada!' : 'Copiar Tag HTML'}</span>
@@ -1680,15 +1671,15 @@ export const PermissoesPage: React.FC = () => {
             </div>
 
             {/* CARD: SITEMAP XML & ARQUIVO DE VERIFICAÇÃO */}
-            <div className="bg-white rounded-2xl border border-stone-200 shadow-sm p-6 space-y-4">
-              <div className="flex items-center justify-between border-b border-stone-100 pb-3">
-                <div className="flex items-center gap-2">
-                  <Globe size={18} className="text-[#1A3C34]" />
+            <div className="bg-white rounded-2xl border border-stone-200 shadow-sm p-4 sm:p-6 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-3">
+                <div className="flex items-center gap-2 min-w-0">
+                  <Globe size={18} className="text-[#1A3C34] shrink-0" />
                   <h4 className="font-serif font-bold text-sm text-stone-900">
                     2. Envio do Sitemap XML & Robots.txt
                   </h4>
                 </div>
-                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-[#1A3C34]/10 text-[#1A3C34]">
+                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-[#1A3C34]/10 text-[#1A3C34] shrink-0">
                   Indexação Ativa
                 </span>
               </div>
@@ -1702,17 +1693,17 @@ export const PermissoesPage: React.FC = () => {
                   <label className="text-xs font-semibold text-stone-700 block mb-1">
                     URL Oficial do Sitemap XML
                   </label>
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-2">
                     <input
                       type="text"
                       readOnly
                       value={gscConfig.sitemapUrl || 'https://dracibelecristina.med.br/sitemap.xml'}
-                      className="w-full text-xs font-mono p-2.5 rounded-xl bg-stone-50 border border-stone-300 text-stone-700 select-all"
+                      className="w-full min-w-0 text-xs font-mono p-2.5 rounded-xl bg-stone-50 border border-stone-300 text-stone-700 select-all"
                     />
                     <button
                       type="button"
                       onClick={handleCopySitemap}
-                      className="inline-flex items-center gap-1 px-3 py-2.5 rounded-xl bg-[#1A3C34] text-white text-xs font-semibold hover:bg-[#142E28] transition-all shrink-0"
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-1 px-3 py-2.5 rounded-xl bg-[#1A3C34] text-white text-xs font-semibold hover:bg-[#142E28] transition-all shrink-0 cursor-pointer"
                     >
                       <Copy size={13} />
                       <span>{copiedSitemap ? 'Copiado!' : 'Copiar'}</span>
@@ -1783,16 +1774,16 @@ export const PermissoesPage: React.FC = () => {
         <div className="space-y-6">
           
           {/* CARD PRINCIPAL DE STATUS DA CONEXÃO */}
-          <div className="bg-white rounded-2xl border border-stone-200 shadow-sm p-6 space-y-6">
+          <div className="bg-white rounded-2xl border border-stone-200 shadow-sm p-4 sm:p-6 space-y-6">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-stone-100 pb-5">
-              <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-700">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-700 shrink-0">
                   <Database size={24} />
                 </div>
-                <div>
-                  <div className="flex items-center gap-2">
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2 flex-wrap">
                     <h3 className="font-serif font-bold text-lg text-stone-900">
-                      Supabase Cloud Database & Auth
+                      Banco de Dados em Nuvem
                     </h3>
                     <span className="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-semibold">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
@@ -1805,12 +1796,12 @@ export const PermissoesPage: React.FC = () => {
                 </div>
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
                   onClick={handleTestSupabase}
                   disabled={testingSupabase}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-semibold transition-colors cursor-pointer disabled:opacity-50"
+                  className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-semibold transition-colors cursor-pointer disabled:opacity-50"
                 >
                   <RefreshCw size={14} className={testingSupabase ? 'animate-spin text-emerald-600' : 'text-stone-600'} />
                   <span>{testingSupabase ? 'Testando...' : 'Testar Conexão'}</span>
@@ -1820,7 +1811,7 @@ export const PermissoesPage: React.FC = () => {
                   href={`https://supabase.com/dashboard/project/${SUPABASE_PROJECT_ID}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#1A3C34] hover:bg-[#142E28] text-white text-xs font-semibold transition-colors shadow-sm"
+                  className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#1A3C34] hover:bg-[#142E28] text-white text-xs font-semibold transition-colors shadow-sm"
                 >
                   <span>Abrir Painel Supabase</span>
                   <ExternalLink size={13} className="text-[#C5A059]" />
@@ -1887,9 +1878,9 @@ export const PermissoesPage: React.FC = () => {
           </div>
 
           {/* SCRIPT DDL: CRIAÇÃO AUTOMÁTICA DE TABELAS */}
-          <div className="bg-white rounded-2xl border border-stone-200 shadow-sm p-6 space-y-4">
+          <div className="bg-white rounded-2xl border border-stone-200 shadow-sm p-4 sm:p-6 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-stone-100 pb-3">
-              <div>
+              <div className="min-w-0">
                 <h4 className="font-serif font-bold text-base text-stone-900">
                   Script SQL Oficial para o Supabase
                 </h4>
@@ -1898,11 +1889,11 @@ export const PermissoesPage: React.FC = () => {
                 </p>
               </div>
 
-              <div className="flex items-center gap-2 shrink-0">
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
                 <button
                   type="button"
                   onClick={handleCopySql}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#C5A059] hover:bg-[#B38E46] text-[#142E28] font-bold text-xs shadow-sm transition-colors cursor-pointer"
+                  className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#C5A059] hover:bg-[#B38E46] text-[#142E28] font-bold text-xs shadow-sm transition-colors cursor-pointer"
                 >
                   {copiedSql ? <Check size={14} /> : <Copy size={14} />}
                   <span>{copiedSql ? 'SQL Copiado!' : 'Copiar Script SQL'}</span>
@@ -1912,7 +1903,7 @@ export const PermissoesPage: React.FC = () => {
                   href={`https://supabase.com/dashboard/project/${SUPABASE_PROJECT_ID}/sql/new`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-stone-300 hover:bg-stone-100 text-stone-700 font-semibold text-xs transition-colors"
+                  className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-stone-300 hover:bg-stone-100 text-stone-700 font-semibold text-xs transition-colors"
                 >
                   <span>Abrir SQL Editor</span>
                   <ExternalLink size={13} className="text-stone-500" />
@@ -1944,16 +1935,16 @@ export const PermissoesPage: React.FC = () => {
 
             {/* Prévia do Script SQL */}
             <div className="relative">
-              <pre className="p-4 rounded-xl bg-[#0E231E] text-stone-200 font-mono text-[11px] leading-relaxed max-h-64 overflow-y-auto border border-[#1E4339]">
+              <pre className="p-4 rounded-xl bg-[#0E231E] text-stone-200 font-mono text-[11px] leading-relaxed max-h-64 overflow-auto border border-[#1E4339]">
                 {SUPABASE_SQL_SCHEMA}
               </pre>
             </div>
           </div>
 
           {/* BACKUP COMPLETO DOS DADOS CLÍNICOS */}
-          <div className="bg-white rounded-2xl border border-stone-200 shadow-sm p-6 space-y-4">
+          <div className="bg-white rounded-2xl border border-stone-200 shadow-sm p-4 sm:p-6 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div>
+              <div className="min-w-0">
                 <h4 className="font-serif font-bold text-base text-stone-900">
                   Backup e Exportação dos Dados Médicos
                 </h4>
@@ -1965,7 +1956,7 @@ export const PermissoesPage: React.FC = () => {
               <button
                 type="button"
                 onClick={handleExportBackup}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1A3C34] hover:bg-[#142E28] text-white font-semibold text-xs shadow-sm transition-colors cursor-pointer shrink-0"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#1A3C34] hover:bg-[#142E28] text-white font-semibold text-xs shadow-sm transition-colors cursor-pointer shrink-0"
               >
                 <Download size={15} className="text-[#C5A059]" />
                 <span>Exportar Backup Completo</span>
@@ -1985,8 +1976,8 @@ export const PermissoesPage: React.FC = () => {
 
       {/* MODAL DE CRIAÇÃO DE NOVO USUÁRIO */}
       {showNovoUsuarioModal && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-stone-200 space-y-5 animate-in fade-in max-h-[90vh] overflow-y-auto">
+        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+          <div className="bg-white rounded-2xl max-w-lg w-full p-4 sm:p-6 shadow-2xl border border-stone-200 space-y-5 animate-in fade-in max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between pb-3 border-b border-stone-100">
               <div className="flex items-center gap-2.5">
                 <div className="w-10 h-10 rounded-xl bg-[#1A3C34] text-[#C5A059] flex items-center justify-center shadow-sm">
@@ -2195,18 +2186,18 @@ export const PermissoesPage: React.FC = () => {
                 </label>
               </div>
 
-              <div className="pt-2 flex justify-end gap-2">
+              <div className="pt-2 flex flex-col-reverse sm:flex-row sm:justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setShowNovoUsuarioModal(false)}
-                  className="px-4 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-medium transition-colors cursor-pointer"
+                  className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-medium transition-colors cursor-pointer"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
                   disabled={isCreatingUser}
-                  className="px-5 py-2.5 rounded-xl bg-[#1A3C34] hover:bg-[#142E28] text-white text-xs font-semibold transition-all shadow-sm cursor-pointer disabled:opacity-50"
+                  className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#1A3C34] hover:bg-[#142E28] text-white text-xs font-semibold transition-all shadow-sm cursor-pointer disabled:opacity-50"
                 >
                   {isCreatingUser ? 'Criando Usuário...' : 'Cadastrar Novo Usuário'}
                 </button>
