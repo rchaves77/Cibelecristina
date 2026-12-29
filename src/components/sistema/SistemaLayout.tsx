@@ -55,6 +55,8 @@ export const SistemaLayout: React.FC<SistemaLayoutProps> = ({ children }) => {
   });
 
   useEffect(() => {
+    window.scrollTo(0, 0);
+
     // Guarda de Rotas: Apenas usuários autenticados podem acessar o sistema
     if (!clinicalDb.isAuthenticated()) {
       navigate('/login', { replace: true });

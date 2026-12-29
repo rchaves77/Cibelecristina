@@ -117,7 +117,40 @@ export const FinanceiroPage: React.FC = () => {
           </span>
         </div>
 
-        <div className="overflow-x-auto">
+        {/* Cards responsivos no Mobile (sem tabela apertada) */}
+        <div className="md:hidden divide-y divide-stone-100">
+          {atendimentosValidos.map((item) => (
+            <div key={item.id} className="p-4 space-y-2">
+              <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0">
+                  <p className="font-semibold text-sm text-stone-900 truncate">{item.paciente_nome}</p>
+                  <p className="text-xs text-stone-500">{item.servico_nome}</p>
+                </div>
+                <span className="font-serif font-bold text-base text-stone-900 shrink-0">
+                  R$ {item.valor_atendimento.toFixed(2)}
+                </span>
+              </div>
+              <div className="flex flex-wrap items-center gap-2 text-[11px]">
+                <span className="text-stone-500 font-medium">
+                  {new Date(item.data_inicio).toLocaleDateString('pt-BR')}
+                </span>
+                <span className="px-2 py-0.5 rounded font-semibold bg-stone-100 text-stone-700">
+                  {item.forma_pagamento}
+                </span>
+                <span
+                  className={`px-2 py-0.5 rounded font-semibold ${
+                    item.status === 'Presenca' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'
+                  }`}
+                >
+                  {item.status}
+                </span>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Tabela completa no Desktop */}
+        <div className="hidden md:block overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
               <tr className="bg-stone-50 text-stone-600 border-b border-stone-200 uppercase text-[10px] tracking-wider">

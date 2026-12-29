@@ -180,7 +180,43 @@ export const TaxasPage: React.FC = () => {
           </span>
         </div>
 
-        <div className="overflow-x-auto">
+        {/* Cards responsivos no Mobile (sem tabela apertada) */}
+        <div className="md:hidden divide-y divide-stone-100">
+          {simulacoes.map((sim, index) => (
+            <div key={index} className="p-4 space-y-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-semibold text-sm text-stone-900">{sim.modalidade}</span>
+                <div className="inline-flex items-center gap-1 bg-stone-100 px-2 py-1 rounded-lg border border-stone-200 shrink-0">
+                  <input
+                    type="number"
+                    step="0.01"
+                    value={sim.taxaPercentual}
+                    onChange={(e) => handleUpdateTaxa(index, Number(e.target.value))}
+                    className="w-16 bg-transparent text-center font-mono font-bold text-xs focus:outline-none text-stone-800"
+                  />
+                  <span className="text-xs text-stone-500">%</span>
+                </div>
+              </div>
+              <div className="grid grid-cols-3 gap-2 pt-1 text-xs">
+                <div className="bg-stone-50 rounded-lg p-2 border border-stone-100">
+                  <span className="text-[10px] text-stone-500 block">Paciente</span>
+                  <strong className="font-serif text-stone-900">R$ {sim.valorCobrado.toFixed(2)}</strong>
+                </div>
+                <div className="bg-stone-50 rounded-lg p-2 border border-stone-100">
+                  <span className="text-[10px] text-stone-500 block">Taxa</span>
+                  <strong className="font-mono text-stone-600">-R$ {sim.taxaRetida.toFixed(2)}</strong>
+                </div>
+                <div className="bg-emerald-50/70 rounded-lg p-2 border border-emerald-100">
+                  <span className="text-[10px] text-emerald-700 block">Líquido</span>
+                  <strong className="font-serif text-emerald-800">R$ {sim.valorLiquido.toFixed(2)}</strong>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Tabela completa no Desktop */}
+        <div className="hidden md:block overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
               <tr className="bg-stone-50 text-stone-600 border-b border-stone-200 uppercase text-[10px] tracking-wider">
@@ -188,7 +224,7 @@ export const TaxasPage: React.FC = () => {
                 <th className="py-3 px-4 font-bold text-center">Taxa Operadora (%)</th>
                 <th className="py-3 px-4 font-bold text-right">Valor ao Paciente</th>
                 <th className="py-3 px-4 font-bold text-right">Desconto Maquininha</th>
-                <th className="py-3 px-4 font-bold text-right">Líquido para Clínica ELO</th>
+                <th className="py-3 px-4 font-bold text-right">Líquido para Clínica Elo</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-stone-100">

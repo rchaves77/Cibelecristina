@@ -186,11 +186,13 @@ export const ResetSenhaPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#0E231E] text-stone-100 font-sans antialiased flex flex-col justify-between selection:bg-[#C5A059] selection:text-[#142E28]">
+    <div className="auth-mobile-shell min-h-screen w-full max-w-full overflow-x-clip bg-[#0E231E] text-stone-100 font-sans antialiased flex flex-col justify-between selection:bg-[#C5A059] selection:text-[#142E28]">
       
       {/* Luzes decorativas */}
-      <div className="fixed top-[-10%] right-[-5%] w-[500px] h-[500px] bg-[#1A3C34] rounded-full filter blur-[140px] opacity-40 pointer-events-none" />
-      <div className="fixed bottom-[-10%] left-[-5%] w-[500px] h-[500px] bg-[#C5A059] rounded-full filter blur-[160px] opacity-15 pointer-events-none" />
+      <div className="fixed inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+        <div className="absolute top-[-10%] right-[-5%] w-[500px] h-[500px] bg-[#1A3C34] rounded-full filter blur-[140px] opacity-40" />
+        <div className="absolute bottom-[-10%] left-[-5%] w-[500px] h-[500px] bg-[#C5A059] rounded-full filter blur-[160px] opacity-15" />
+      </div>
 
       {/* Header */}
       <header className="relative z-20 bg-[#142E28]/90 backdrop-blur-md border-b border-[#234E43] px-4 sm:px-8 py-3.5">

@@ -1,4 +1,18 @@
+import procLavagemImg from '../assets/images/proc_lavagem_otologica_1798509638780.jpg';
+import procArtrocenteseImg from '../assets/images/proc_artrocentese_joelho_1798509640592.jpg';
+import procInfiltracaoJoelhoImg from '../assets/images/proc_infiltracao_joelho_1798509642982.jpg';
+import procDedoGatilhoImg from '../assets/images/proc_dedo_em_gatilho_1798509642040.jpg';
+import editorialCheckupImg from '../assets/images/editorial_checkup_prevencao_1798509643205.jpg';
+
 export type BlogCategoryKey = 'todas' | 'saude-adulto' | 'saude-mulher' | 'saude-crianca' | 'saude-idoso' | 'prevencao' | 'ouvido';
+
+export const EDITORIAL_IMAGES = {
+  checkupPrevencao: editorialCheckupImg,
+  lavagemOtologica: procLavagemImg,
+  artrocenteseJoelho: procArtrocenteseImg,
+  infiltracaoJoelho: procInfiltracaoJoelhoImg,
+  dedoEmGatilho: procDedoGatilhoImg,
+} as const;
 
 export interface ArticleData {
   id: string;
@@ -31,6 +45,9 @@ export interface FeaturedHighlight {
   whatsappText: string;
   isPrimary?: boolean;
   procedureHighlight?: boolean;
+  image?: string;
+  imageAlt?: string;
+  imagePosition?: string;
 }
 
 export interface ServiceItem {
@@ -87,8 +104,9 @@ export const DOCTOR_INFO = {
   phone: '(68) 99208-9559',
   phoneShort: '(68) 99208-9559',
   whatsappNumber: CLINIC_WHATSAPP_NUMBER,
-  address: 'Rua Maria da Conceição, nº 66 – Conjunto Tangará, Rio Branco, Acre',
-  addressShort: 'Rua Maria da Conceição, nº 66 — Conjunto Tangará, Rio Branco/AC',
+  locationName: 'Clínica Elo – Espaço Essences',
+  address: 'Clínica Elo – Espaço Essences · Rua Maria da Conceição, nº 66 – Conjunto Tangará, Rio Branco/AC',
+  addressShort: 'Espaço Essences · Rua Maria da Conceição, nº 66 — Conjunto Tangará, Rio Branco/AC',
   schedulingNote: 'Atendimento com hora marcada.',
   googleMapsUrl:
     'https://maps.google.com/?q=Rua+Maria+da+Concei%C3%A7%C3%A3o,+66+-+Conjunto+Tangar%C3%A1,+Rio+Branco+-+AC',
@@ -122,22 +140,84 @@ export const DOCTOR_TIMELINE: TimelineMilestone[] = [
   {
     id: 't4',
     period: 'Atualidade',
-    place: 'Clínica ELO · Rio Branco, AC',
-    summary: 'Realidade consolidada em Medicina de Família e Comunidade, unindo o compromisso com o SUS a atendimentos médicos com hora marcada no Conjunto Tangará e visão contínua de crescimento.',
+    place: 'Clínica Elo · Espaço Essences · Rio Branco, AC',
+    summary: 'Realidade consolidada em Medicina de Família e Comunidade, unindo o compromisso com o SUS a atendimentos médicos com hora marcada no Espaço Essences (Conjunto Tangará) e visão contínua de crescimento.',
   },
 ];
 
-export const CLINIC_CONVENIOS: string[] = [
-  'Particular',
-  'Despachante Barros',
-  'Sintesac',
-  'Sintest',
-  'PP Saúde',
-  'Santa Juliana',
-  'Medprev',
-  'MedPop',
-  'OAB',
-  'Real',
+export const CLINIC_ATTENDANCE_NOTICE =
+  'Atualmente, realizamos atendimentos particulares. Para informações sobre parcerias e condições de atendimento, entre em contato pelo nosso WhatsApp.';
+
+export const CLINIC_FACADE_IMAGE =
+  '/assets/aistudio/7b8c6a42-c975-44f7-bce1-03023d073ccc_cdfc63d3.jpeg';
+
+export interface ClinicSpacePhotoSlot {
+  id: string;
+  indexLabel: string;
+  areaLabel: string;
+  title: string;
+  caption: string;
+  image: string;
+  alt: string;
+  orientation: 'landscape' | 'portrait';
+}
+
+export const CLINIC_SPACE_PHOTOS: ClinicSpacePhotoSlot[] = [
+  {
+    id: 'fachada-entrada',
+    indexLabel: '01',
+    areaLabel: 'Chegada · Exterior',
+    title: 'Fachada e entrada do Espaço Essences',
+    caption:
+      'Clínica Elo – Espaço Essences, na Rua Maria da Conceição, nº 66, Conjunto Tangará, Rio Branco/AC. Entrada identificada e ambiente tranquilo desde a chegada.',
+    image: CLINIC_FACADE_IMAGE,
+    alt: 'Fachada externa do Espaço Essences nº 66 no Conjunto Tangará, Rio Branco/AC, onde atende a Clínica Elo',
+    orientation: 'landscape',
+  },
+  {
+    id: 'consultorio-conversa',
+    indexLabel: '02',
+    areaLabel: 'Consultório · Atendimento',
+    title: 'Consultório e espaço de conversa',
+    caption:
+      'Poltronas acolhedoras, iluminação suave e privacidade total para uma escuta médica qualificada, sem pressa e centrada na sua história.',
+    image: '/assets/aistudio/856ebf67-7a46-4bc3-8d20-f9c77d1ea745_3b64c0c6.jpeg',
+    alt: 'Interior completo do consultório da Clínica Elo com poltronas confortáveis, mesa de atendimento e maca ao lado',
+    orientation: 'portrait',
+  },
+  {
+    id: 'maca-procedimentos',
+    indexLabel: '03',
+    areaLabel: 'Exames & Procedimentos',
+    title: 'Maca e estrutura para procedimentos',
+    caption:
+      'Estrutura preparada para exame físico detalhado, lavagem otológica, artrocentese de joelho, infiltrações articulares e dedo em gatilho.',
+    image: '/assets/aistudio/3bf1fc9e-109d-434d-af32-fb6cf0af2a34_1957464c.jpeg',
+    alt: 'Maca clínica, espelho iluminado e carrinho auxiliar equipado para exames e procedimentos na Clínica Elo',
+    orientation: 'portrait',
+  },
+  {
+    id: 'estrutura-clinica',
+    indexLabel: '04',
+    areaLabel: 'Higienização & Apoio',
+    title: 'Bancada clínica e identidade Elo',
+    caption:
+      'Área dedicada à higienização, preparo criterioso de materiais e emissão do seu plano de cuidado escrito e documentos clínicos.',
+    image: '/assets/aistudio/38500f9d-7a45-498e-8627-94a170f11110_f58481ec.jpeg',
+    alt: 'Bancada clínica com cuba, iluminação indireta e placa da Clínica Elo Dra. Cibele Cristina no consultório',
+    orientation: 'portrait',
+  },
+  {
+    id: 'cantinho-cafe',
+    indexLabel: '05',
+    areaLabel: 'Hospitalidade · Detalhes',
+    title: 'Cantinho do café e acolhimento',
+    caption:
+      'Cada detalhe do ambiente foi pensado com carinho para que você e sua família se sintam acolhidos desde o primeiro instante.',
+    image: '/assets/aistudio/2bc19129-c803-4a54-9926-70bec2ee737c_677b6401.jpeg',
+    alt: 'Cantinho do café e acolhimento no consultório da Dra. Cibele Cristina na Clínica Elo',
+    orientation: 'portrait',
+  },
 ];
 
 export const PILLARS: PillarItem[] = [
@@ -172,45 +252,71 @@ export const SERVICES: ServiceItem[] = [
     id: 'consulta',
     indexLabel: '01',
     tag: 'Presencial · Hora Marcada',
-    title: 'Consulta Médica',
-    desc: 'Atendimento presencial na Clínica ELO com a Dra. Cibele Cristina para adultos e crianças em Rio Branco. Escuta ativa, exame físico detalhado e plano terapêutico individualizado.',
+    title: 'Consulta Médica Integral',
+    desc: 'Atendimento presencial na Clínica Elo (Espaço Essences) com a Dra. Cibele Cristina para todas as fases da vida. Escuta qualificada, exame físico detalhado e plano de cuidado escrito.',
   },
   {
     id: 'checkup',
     indexLabel: '02',
     tag: 'Prevenção Baseada em Evidências',
-    title: 'Check-up Individualizado',
-    desc: 'Avaliação individualizada do seu estado de saúde, estilo de vida e histórico familiar, com solicitação criteriosa de exames fundamentados em evidências científicas.',
+    title: 'Medicina Preventiva e Check-up Individualizado',
+    desc: 'Avaliação completa do seu perfil de saúde, hábitos e histórico familiar, com solicitação criteriosa de exames fundamentados em evidências científicas.',
   },
   {
     id: 'cronicos',
     indexLabel: '03',
     tag: 'Cuidado Contínuo',
-    title: 'Doenças Crônicas',
-    desc: 'Acompanhamento longitudinal para hipertensão, diabetes, colesterol e outras condições crônicas, pactuando metas possíveis adaptadas à sua rotina real.',
+    title: 'Hipertensão, Diabetes e Obesidade',
+    desc: 'Acompanhamento longitudinal de hipertensão arterial, diabetes, obesidade, colesterol e demais condições crônicas, pactuando metas reais adaptadas à sua rotina.',
   },
   {
-    id: 'lavagem',
+    id: 'saude-mulher',
     indexLabel: '04',
-    tag: 'Procedimento em Consultório · Rio Branco - AC',
-    title: 'Lavagem de Ouvido em Rio Branco - AC',
-    desc: 'Avaliação médica otoscópica e, quando indicada, remoção cuidadosa do excesso de cerúmen no Conjunto Tangará, com orientações de preparo prévio adequado.',
-    isFeatured: true,
-    landingUrl: '/lavagem-de-ouvido-rio-branco',
+    tag: 'Fases da Vida · Mulher',
+    title: 'Saúde da Mulher',
+    desc: 'Acompanhamento clínico preventivo e integral em todas as etapas: rotina ginecológica, planejamento reprodutivo, alterações do ciclo, climatério, menopausa e proteção metabólica.',
+  },
+  {
+    id: 'saude-homem',
+    indexLabel: '05',
+    tag: 'Fases da Vida · Homem',
+    title: 'Saúde do Homem',
+    desc: 'Cuidado preventivo voltado à saúde cardiovascular, metabólica e hormonal, rastreamento orientado por evidências e acompanhamento contínuo do bem-estar.',
+  },
+  {
+    id: 'saude-crianca',
+    indexLabel: '06',
+    tag: 'Fases da Vida · Infância & Juventude',
+    title: 'Saúde da Criança e do Adolescente',
+    desc: 'Acompanhamento do crescimento e desenvolvimento, orientação alimentar e vacinal, cuidado de queixas comuns da infância e suporte clínico na adolescência.',
+  },
+  {
+    id: 'saude-idoso',
+    indexLabel: '07',
+    tag: 'Fases da Vida · Longevidade',
+    title: 'Saúde do Idoso',
+    desc: 'Atenção global voltada ao envelhecimento saudável, revisão criteriosa de medicações em uso, prevenção de quedas e preservação da autonomia.',
+  },
+  {
+    id: 'saude-mental',
+    indexLabel: '08',
+    tag: 'Cuidado Biopsicossocial',
+    title: 'Saúde Mental',
+    desc: 'Acolhimento médico empático e acompanhamento clínico para ansiedade, estresse, insônia, esgotamento emocional e transtornos do humor.',
   },
   {
     id: 'teleconsulta',
-    indexLabel: '05',
+    indexLabel: '09',
     tag: 'Online · Todo o Brasil',
     title: 'Teleconsulta',
-    desc: 'Atendimento médico por vídeo com a Dra. Cibele Cristina em conformidade com as normas do CFM, com emissão de receitas e pedidos de exames digitais válidos em todo o país.',
+    desc: 'Atendimento médico por vídeo com a Dra. Cibele Cristina conforme normas do CFM, com emissão de receitas, pedidos de exames e atestados com assinatura digital ICP-Brasil.',
   },
   {
     id: 'domiciliar',
-    indexLabel: '06',
+    indexLabel: '10',
     tag: 'No Conforto do Lar · Rio Branco',
     title: 'Visita Domiciliar',
-    desc: 'Atendimento médico em domicílio em Rio Branco, voltado especialmente a idosos, pessoas acamadas ou com mobilidade reduzida que necessitam de cuidado próximo.',
+    desc: 'Atendimento médico em domicílio em Rio Branco, voltado a idosos, pessoas em pós-operatório, acamados ou com mobilidade reduzida que necessitam de cuidado próximo.',
   },
 ];
 
@@ -225,6 +331,8 @@ export interface OfficeProcedureItem {
   requiresEvaluation: boolean;
   ctaText: string;
   whatsappMessage: string;
+  image: string;
+  imageAlt: string;
   externalLink?: string;
   externalLinkText?: string;
 }
@@ -233,10 +341,10 @@ export const OFFICE_PROCEDURES: OfficeProcedureItem[] = [
   {
     id: 'lavagem-otologica',
     indexLabel: '01',
-    title: 'Lavagem Otológica (Remoção de Cerúmen)',
-    badge: 'Saúde Auditiva',
+    title: 'Lavagem otológica',
+    badge: 'Saúde Auditiva · Remoção de cerúmen',
     summary:
-      'Avaliação otoscópica prévia e higienização cuidadosa com irrigação suave à temperatura corporal no atendimento em Rio Branco.',
+      'Remoção de cerúmen após avaliação otoscópica prévia, com higienização cuidadosa por irrigação suave à temperatura corporal no consultório em Rio Branco.',
     description:
       'Indicada após avaliação médica para pacientes com sensação de ouvido entupido, zumbido relacionado a rolha de cera ou redução auditiva por cerúmen impactado.',
     indications: [
@@ -247,19 +355,21 @@ export const OFFICE_PROCEDURES: OfficeProcedureItem[] = [
     requiresEvaluation: true,
     ctaText: 'Agendar Avaliação para Lavagem',
     whatsappMessage:
-      'Olá, Clínica ELO! Gostaria de agendar uma avaliação com a Dra. Cibele Cristina para Lavagem Otológica.',
+      'Olá, Clínica Elo! Gostaria de agendar uma avaliação com a Dra. Cibele Cristina para Lavagem otológica.',
+    image: procLavagemImg,
+    imageAlt: 'Avaliação otoscópica prévia em consultório para lavagem otológica e remoção de cerúmen',
     externalLink: '/lavagem-de-ouvido-rio-branco',
     externalLinkText: 'Ler guia informativo sobre Lavagem de Ouvido em Rio Branco →',
   },
   {
     id: 'artrocentese',
     indexLabel: '02',
-    title: 'Artrocentese Articular em Joelhos',
-    badge: 'Cuidado Articular',
+    title: 'Artrocentese de joelho (punção articular)',
+    badge: 'Cuidado Articular · Joelho',
     summary:
-      'Punção médica com agulha fina no joelho para aspiração e descompressão de derrame articular (acúmulo de líquido na articulação).',
+      'Punção e retirada de líquido articular no joelho sob técnica asséptica para alívio de derrame articular e avaliação clínica individualizada.',
     description:
-      'Realizada no joelho sob técnica asséptica após avaliação clínica. Auxilia na redução da pressão articular e permite análise laboratorial do líquido sinovial quando indicada.',
+      'Auxilia na redução da pressão e distensão do joelho, podendo também permitir análise laboratorial do líquido sinovial quando clinicamente indicada.',
     indications: [
       'Derrame articular no joelho com dor, edema ou restrição de mobilidade',
       'Avaliação diagnóstica de artrites e sinovites agudas do joelho',
@@ -268,25 +378,50 @@ export const OFFICE_PROCEDURES: OfficeProcedureItem[] = [
     requiresEvaluation: true,
     ctaText: 'Agendar Avaliação para Artrocentese',
     whatsappMessage:
-      'Olá, Clínica ELO! Gostaria de agendar uma consulta com a Dra. Cibele Cristina para avaliação de Artrocentese Articular em Joelhos.',
+      'Olá, Clínica Elo! Gostaria de agendar uma consulta com a Dra. Cibele Cristina para avaliação de Artrocentese de joelho (punção articular).',
+    image: procArtrocenteseImg,
+    imageAlt: 'Avaliação clínica asséptica da articulação do joelho em consultório para artrocentese',
   },
   {
     id: 'infiltracao-articular',
     indexLabel: '03',
-    title: 'Infiltração Articular e Periarticular',
-    badge: 'Controle de Dor e Reabilitação',
+    title: 'Infiltração de joelho',
+    badge: 'Controle de Dor · Joelho',
     summary:
-      'Aplicação médica de substâncias terapêuticas na articulação, bursa ou tecidos periarticulares mediante indicação clínica.',
+      'Tratamento mediante indicação médica com aplicação de substâncias terapêuticas na articulação do joelho em consultório.',
     description:
-      'Indicada após avaliação médica para manejo de dor inflamatória em condições como osteoartrite de joelho, bursite trocantérica, bursite de ombro e tendinopatias selecionadas.',
+      'Indicada após avaliação clínica individualizada para manejo de dor inflamatória em condições articulares do joelho, como osteoartrite (artrose) e processos inflamatórios selecionados.',
     indications: [
-      'Osteoartrite de joelho com dor inflamatória',
-      'Tendinopatias e bursites com indicação de controle inflamatório local',
+      'Osteoartrite (artrose) de joelho com dor inflamatória',
+      'Processos inflamatórios articulares no joelho com indicação de controle local',
     ],
     requiresEvaluation: true,
-    ctaText: 'Agendar Avaliação para Infiltração',
+    ctaText: 'Agendar Avaliação para Infiltração de Joelho',
     whatsappMessage:
-      'Olá, Clínica ELO! Gostaria de agendar uma consulta com a Dra. Cibele Cristina para avaliação de Infiltração Articular.',
+      'Olá, Clínica Elo! Gostaria de agendar uma consulta com a Dra. Cibele Cristina para avaliação de Infiltração de joelho.',
+    image: procInfiltracaoJoelhoImg,
+    imageAlt: 'Orientação médica individualizada com modelo anatômico de joelho para avaliação de infiltração articular',
+  },
+  {
+    id: 'infiltracao-dedo-em-gatilho',
+    indexLabel: '04',
+    title: 'Infiltração para dedo em gatilho',
+    badge: 'Saúde das Mãos · Tenossinovite estenosante',
+    summary:
+      'O dedo em gatilho, também conhecido como tenossinovite estenosante, é uma condição que pode causar dor, dificuldade de movimentação, estalos e travamento dos dedos da mão.',
+    description:
+      'A infiltração local com corticosteroide é um procedimento minimamente invasivo que visa reduzir a inflamação, aliviar a dor e melhorar a mobilidade do dedo, podendo evitar a necessidade de cirurgia em alguns casos. O procedimento é realizado em consultório, mediante avaliação médica individualizada.',
+    indications: [
+      'Dor, estalos ou travamento dos dedos da mão (tenossinovite estenosante)',
+      'Dificuldade de movimentação dos dedos com indicação de redução da inflamação local',
+      'Procedimento minimamente invasivo em consultório mediante avaliação médica individualizada',
+    ],
+    requiresEvaluation: true,
+    ctaText: 'Agendar Avaliação para Dedo em Gatilho',
+    whatsappMessage:
+      'Olá, Clínica Elo! Gostaria de agendar uma avaliação com a Dra. Cibele Cristina para Infiltração para tratamento do dedo em gatilho.',
+    image: procDedoGatilhoImg,
+    imageAlt: 'Exame clínico cuidadoso da mobilidade dos dedos da mão em consultório para tratamento de dedo em gatilho',
   },
 ];
 
@@ -305,6 +440,8 @@ export const FEATURED_HIGHLIGHTS: FeaturedHighlight[] = [
     whatsappText:
       'Olá, Clínica ELO! Li o artigo sobre Check-up e gostaria de agendar uma avaliação individualizada com a Dra. Cibele Cristina.',
     isPrimary: true,
+    image: editorialCheckupImg,
+    imageAlt: 'Estetoscópio, aparelho de pressão e plano de cuidado escrito para check-up individualizado na Clínica Elo',
     fullHtml:
       '<p>É comum pensar que um check-up completo signifique solicitar dezenas de exames de sangue, ultrassons e tomografias sem critério clínico.</p><p>A medicina baseada em evidências demonstra que o excesso de exames sem indicação pode identificar alterações sem repercussão clínica, gerando ansiedade, custos desnecessários e intervenções sem benefício comprovado.</p><p>Na Clínica ELO, em consulta com a Dra. Cibele Cristina, os exames são definidos conforme sua idade, histórico familiar, hábitos e riscos individuais.</p><p><strong>Deseja organizar sua prevenção com critério clínico? Agende seu Check-up Individualizado com hora marcada.</strong></p>',
   },
@@ -323,6 +460,8 @@ export const FEATURED_HIGHLIGHTS: FeaturedHighlight[] = [
       'Olá, Clínica ELO! Li sobre ouvido entupido e gostaria de agendar uma avaliação para Lavagem Otológica com a Dra. Cibele Cristina.',
     isPrimary: true,
     procedureHighlight: true,
+    image: procLavagemImg,
+    imageAlt: 'Avaliação otoscópica em consultório para orientação sobre lavagem otológica',
     fullHtml:
       '<p>A sensação incômoda de ouvido tampado, som abafado ou eco da própria voz pode estar relacionada ao acúmulo e compactação de cerúmen no conduto auditivo.</p><p>A cera tem função protetora, mas o uso de hastes flexíveis (cotonetes), fones intra-auriculares ou características anatômicas podem favorecer a formação de rolha de cerúmen.</p><p>Na Clínica ELO, no Conjunto Tangará em Rio Branco, a Dra. Cibele Cristina realiza a avaliação completa com otoscópio e, quando clinicamente indicada, a remoção cuidadosa com água morna à temperatura corporal após preparo adequado.</p><p><strong>Está com o ouvido tampado? Evite usar hastes flexíveis e agende sua avaliação médica com hora marcada.</strong></p>',
   },
@@ -339,6 +478,9 @@ export const FEATURED_HIGHLIGHTS: FeaturedHighlight[] = [
     whatsappCta: 'Agendar com Médica de Família',
     whatsappText:
       'Olá, Clínica ELO! Gostaria de agendar uma consulta de Medicina de Família com a Dra. Cibele Cristina.',
+    image: '/assets/aistudio/dra-cibele-cristina-medica-familia-rio-branco_a1661a84.jpg',
+    imageAlt: 'Dra. Cibele Cristina — Médica de Família e Comunidade na Clínica Elo em Rio Branco',
+    imagePosition: 'object-top',
     fullHtml:
       '<p>O Médico de Família e Comunidade é o especialista capacitado para cuidar da pessoa ao longo de todas as fases da vida: crianças, adultos, gestantes e idosos.</p><p>Mais do que olhar para um sintoma isolado, compreende o seu contexto de vida, trabalho, família e prioridades, atuando na resolução de grande parte das queixas de saúde e coordenando o cuidado com outros especialistas quando há indicação clínica.</p><p>Manter vínculo contínuo com um médico que conhece o seu histórico evita exames repetidos e atendimentos fragmentados.</p><p><strong>Agende sua consulta com hora marcada na Clínica ELO e inicie seu acompanhamento longitudinal.</strong></p>',
   },
@@ -692,44 +834,50 @@ export const ARTICLES: ArticleData[] = [
 export const FAQ_ITEMS: FAQItemData[] = [
   {
     id: 'faq1',
-    question: 'Como funcionam os atendimentos na Clínica ELO em Rio Branco?',
+    question: 'Quanto tempo dura a consulta?',
     answer:
-      'A Clínica ELO realiza atendimentos médicos presenciais com a Dra. Cibele Cristina mediante agendamento prévio (hora marcada), na Rua Maria da Conceição, nº 66 — Conjunto Tangará, Rio Branco, Acre, além de teleconsultas para todo o Brasil e visitas domiciliares em Rio Branco.',
+      'Os atendimentos na Clínica Elo são realizados com hora marcada e sem pressa, reservando tempo adequado para escuta qualificada, avaliação clínica completa, esclarecimento de dúvidas e elaboração do seu plano de cuidado escrito.',
   },
   {
     id: 'faq2',
-    question: 'A Clínica ELO e a Dra. Cibele atendem convênios ou somente particular?',
+    question: 'Como funciona o retorno médico?',
     answer:
-      'Os atendimentos são particulares e por meio dos seguintes convênios e parcerias: Despachante Barros, Sintesac, Sintest, PP Saúde, Santa Juliana, Medprev, MedPop, OAB e Real.',
+      'O retorno médico para avaliação de exames solicitados ou reavaliação da conduta terapêutica iniciada na consulta tem prazo de até 20 dias, conforme as condições estabelecidas e combinadas com clareza durante o atendimento, mediante agendamento prévio pelo WhatsApp.',
   },
   {
     id: 'faq3',
-    question: 'Como funciona a lavagem de ouvido em Rio Branco?',
+    question: 'Quais são as formas de pagamento? A clínica atende convênios?',
     answer:
-      'O procedimento é realizado pela Dra. Cibele Cristina no Conjunto Tangará, sempre com prévia avaliação otoscópica para confirmar a presença de cerúmen e a integridade do tímpano. Frequentemente orientamos o preparo prévio de 3 a 5 dias com gotas ceruminolíticas para amolecer a cera e tornar a higienização mais suave e segura.',
+      'Atualmente, realizamos atendimentos particulares, com opções de pagamento via Pix, cartão de débito, cartão de crédito e dinheiro. Para informações sobre parcerias e condições de atendimento, entre em contato pelo nosso WhatsApp: (68) 99208-9559.',
   },
   {
     id: 'faq4',
-    question: 'A teleconsulta tem a mesma validade de uma consulta presencial?',
+    question: 'A clínica atende crianças?',
     answer:
-      'Sim. As teleconsultas seguem a regulamentação do Conselho Federal de Medicina (CFM). Durante o atendimento por vídeo, receitas digitais, pedidos de exames e atestados podem ser emitidos com assinatura digital certificada pela ICP-Brasil, válidos em farmácias e laboratórios de todo o Brasil.',
+      'Sim. Como especialista em Medicina de Família e Comunidade, a Dra. Cibele Cristina realiza atendimento médico em todas as fases da vida — crianças, adolescentes, adultos, gestantes e idosos — com cuidado contínuo e individualizado.',
   },
   {
     id: 'faq5',
-    question: 'Como posso agendar minha consulta ou tirar dúvidas?',
+    question: 'Como funciona a visita domiciliar?',
     answer:
-      'O atendimento na Clínica ELO é realizado com hora marcada. Basta clicar em qualquer botão de WhatsApp do site ou enviar uma mensagem para (68) 99208-9559 para consultar os horários disponíveis com a Dra. Cibele Cristina.',
+      'A visita domiciliar é realizada em Rio Branco no conforto do lar, sendo especialmente indicada para idosos, pessoas em pós-operatório, acamados ou com dificuldade de locomoção. O agendamento e a verificação de disponibilidade são feitos diretamente pelo WhatsApp.',
   },
   {
     id: 'faq6',
-    question: 'Como funciona a política de retorno para avaliação de exames?',
+    question: 'Quais procedimentos são realizados no consultório?',
     answer:
-      'Quando houver indicação clínica para avaliação de exames solicitados ou reavaliação de conduta terapêutica, os prazos, orientações e condições de retorno são combinados com clareza diretamente com a Dra. Cibele Cristina durante o atendimento.',
+      'Além das consultas clínicas, a Dra. Cibele Cristina realiza em consultório — sempre mediante avaliação médica prévia e indicação clínica individualizada — lavagem otológica (remoção de cerúmen), artrocentese de joelho (punção articular), infiltração de joelho e infiltração para tratamento do dedo em gatilho.',
   },
   {
     id: 'faq7',
-    question: 'Quais procedimentos médicos são realizados em consultório?',
+    question: 'Como faço para entrar no Espaço Essences?',
     answer:
-      'Além da consulta clínica abrangente, a Dra. Cibele Cristina realiza procedimentos ambulatoriais como Lavagem Otológica (remoção de rolha de cerúmen) e, sempre mediante avaliação médica prévia e indicação clínica, Artrocentese Articular em Joelhos e Infiltração articular ou periarticular.',
+      'A Clínica Elo atende na Clínica Elo – Espaço Essences, localizada na Rua Maria da Conceição, nº 66 – Conjunto Tangará, Rio Branco/AC. As instruções específicas de acesso pelo interfone são enviadas na confirmação da sua consulta pelo WhatsApp.',
+  },
+  {
+    id: 'faq8',
+    question: 'A teleconsulta tem a mesma validade de uma consulta presencial?',
+    answer:
+      'Sim. As teleconsultas seguem a regulamentação do Conselho Federal de Medicina (CFM). Durante o atendimento por vídeo, receitas digitais, pedidos de exames e atestados podem ser emitidos com assinatura digital certificada pela ICP-Brasil, válidos em farmácias e laboratórios de todo o Brasil.',
   },
 ];

@@ -1,12 +1,13 @@
 import React, { useMemo, useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { DOCTOR_INFO, buildClinicWhatsAppUrl } from '../data/medicinarteData';
+import { DOCTOR_INFO, EDITORIAL_IMAGES, CLINIC_FACADE_IMAGE, buildClinicWhatsAppUrl } from '../data/medicinarteData';
 import { trackWhatsAppClick, trackProcedureInteraction } from '../utils/analytics';
 import { usePageSeo } from '../hooks/usePageSeo';
 import { useStickyOverlap } from '../hooks/useStickyOverlap';
 
 export function LavagemOuvidoPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [heroImgFailed, setHeroImgFailed] = useState(false);
   const overlapStackRef = useRef<HTMLDivElement>(null);
 
   useStickyOverlap(overlapStackRef, [openFaq]);
@@ -165,7 +166,7 @@ export function LavagemOuvidoPage() {
             </nav>
 
             <p className="text-xs font-semibold text-[#7A5B1F] mb-3">
-              Clínica ELO · Conjunto Tangará, Rio Branco - AC · {DOCTOR_INFO.schedulingNote}
+              Clínica Elo – Espaço Essences · Conjunto Tangará, Rio Branco - AC · {DOCTOR_INFO.schedulingNote}
             </p>
 
             <h1 className="hero-title hero-title--dark">
@@ -204,6 +205,26 @@ export function LavagemOuvidoPage() {
                 <span>Como Funciona o Preparo</span>
               </a>
             </div>
+
+            {!heroImgFailed && (
+              <figure className="mt-10 max-w-2xl mx-auto rounded-2xl overflow-hidden border border-[#E2DAC6] bg-white shadow-xs text-left">
+                <div className="aspect-[16/10] w-full overflow-hidden bg-[#F4EFE4]">
+                  <img
+                    src={EDITORIAL_IMAGES.lavagemOtologica}
+                    alt="Avaliação otoscópica médica prévia à lavagem otológica em consultório da Clínica Elo"
+                    loading="eager"
+                    decoding="async"
+                    referrerPolicy="no-referrer"
+                    onError={() => setHeroImgFailed(true)}
+                    className="w-full h-full object-cover block"
+                  />
+                </div>
+                <figcaption className="px-5 py-3 text-xs text-[#525946] border-t border-[#E2DAC6] flex flex-wrap items-center justify-between gap-2">
+                  <span className="font-semibold text-[#1C2114]">Avaliação otoscópica individualizada</span>
+                  <span>Clínica Elo – Espaço Essences · Conjunto Tangará, Rio Branco/AC</span>
+                </figcaption>
+              </figure>
+            )}
           </div>
             </div>
           </section>
@@ -351,37 +372,49 @@ export function LavagemOuvidoPage() {
               <div className="section-wrap text-center">
             <span className="section-kicker">Localização em Rio Branco - AC</span>
             <h2 className="section-title">Atendimento Presencial na Clínica ELO</h2>
-            <div className="max-w-xl mx-auto mt-6 bg-[#FAF7F0] border border-[#E5DEC9] rounded-2xl p-6 sm:p-8">
-              <img
-                src={DOCTOR_INFO.logoImage}
-                alt="Logotipo Clínica ELO — Medicina de Família e Comunidade"
-                width={112}
-                height={112}
-                loading="lazy"
-                className="w-28 h-28 mx-auto mb-4 rounded-full object-cover shadow-sm"
-              />
-              <p className="font-serif text-lg font-bold text-[#333D22] mb-1">{DOCTOR_INFO.clinicFullName}</p>
-              <p className="text-sm text-[#505842] mb-3">
-                {DOCTOR_INFO.fullName} — {DOCTOR_INFO.crm} | {DOCTOR_INFO.rqe}
-              </p>
-              <p className="text-base text-[#222818] font-semibold mb-2">
-                {DOCTOR_INFO.address}
-              </p>
-              <p className="text-sm text-[#505842] mb-6">
-                WhatsApp: <strong className="text-[#333D22]">{DOCTOR_INFO.phone}</strong> · {DOCTOR_INFO.schedulingNote}
-              </p>
-              <div className="flex flex-wrap gap-3 justify-center lavagem-cta-group">
-                <a href={waBookingUrl} target="_blank" rel="noopener noreferrer" className="btn-gold">
-                  Agendar no WhatsApp
-                </a>
-                <a
-                  href={DOCTOR_INFO.googleMapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-outline-gold"
-                >
-                  Abrir Rota no Google Maps ↗
-                </a>
+            <div className="max-w-xl mx-auto mt-6 bg-[#FAF7F0] border border-[#E5DEC9] rounded-2xl overflow-hidden">
+              <div className="aspect-[16/9] w-full overflow-hidden border-b border-[#E5DEC9] bg-[#ECE4D3]">
+                <img
+                  src={CLINIC_FACADE_IMAGE}
+                  alt="Fachada da Clínica Elo – Espaço Essences, nº 66, Conjunto Tangará, Rio Branco/AC"
+                  loading="lazy"
+                  decoding="async"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover block"
+                />
+              </div>
+              <div className="p-6 sm:p-8">
+                <img
+                  src={DOCTOR_INFO.logoImage}
+                  alt="Logotipo Clínica ELO — Medicina de Família e Comunidade"
+                  width={96}
+                  height={96}
+                  loading="lazy"
+                  className="w-24 h-24 mx-auto mb-4 rounded-full object-cover shadow-sm"
+                />
+                <p className="font-serif text-lg font-bold text-[#333D22] mb-1">{DOCTOR_INFO.locationName}</p>
+                <p className="text-sm text-[#505842] mb-3">
+                  {DOCTOR_INFO.fullName} — {DOCTOR_INFO.crm} | {DOCTOR_INFO.rqe}
+                </p>
+                <p className="text-base text-[#222818] font-semibold mb-2">
+                  Rua Maria da Conceição, nº 66 · Conjunto Tangará – Rio Branco/AC
+                </p>
+                <p className="text-sm text-[#505842] mb-6">
+                  WhatsApp: <strong className="text-[#333D22]">{DOCTOR_INFO.phone}</strong> · {DOCTOR_INFO.schedulingNote}
+                </p>
+                <div className="flex flex-wrap gap-3 justify-center lavagem-cta-group">
+                  <a href={waBookingUrl} target="_blank" rel="noopener noreferrer" className="btn-gold">
+                    Agendar no WhatsApp
+                  </a>
+                  <a
+                    href={DOCTOR_INFO.googleMapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-outline-gold"
+                  >
+                    Como chegar ↗
+                  </a>
+                </div>
               </div>
             </div>
           </div>

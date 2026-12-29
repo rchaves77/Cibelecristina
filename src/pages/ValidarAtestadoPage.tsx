@@ -168,7 +168,7 @@ export const ValidarAtestadoPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8F9F6] text-stone-800 flex flex-col items-center justify-between p-4 sm:p-8 antialiased font-sans">
+    <div className="auth-mobile-shell min-h-screen w-full max-w-full overflow-x-clip bg-[#F8F9F6] text-stone-800 flex flex-col items-center justify-between p-4 sm:p-8 antialiased font-sans">
       
       <div className="w-full max-w-xl mx-auto my-auto py-6">
         {/* CABEÇALHO INSTITUCIONAL */}

@@ -284,11 +284,13 @@ export const LoginPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#0E231E] text-stone-100 font-sans antialiased flex flex-col justify-between selection:bg-[#C5A059] selection:text-[#142E28]">
+    <div className="auth-mobile-shell min-h-screen w-full max-w-full overflow-x-clip bg-[#0E231E] text-stone-100 font-sans antialiased flex flex-col justify-between selection:bg-[#C5A059] selection:text-[#142E28]">
       
       {/* Luzes decorativas sutis de fundo */}
-      <div className="fixed top-[-10%] right-[-5%] w-[450px] h-[450px] bg-[#1A3C34] rounded-full filter blur-[140px] opacity-35 pointer-events-none" />
-      <div className="fixed bottom-[-10%] left-[-5%] w-[450px] h-[450px] bg-[#C5A059] rounded-full filter blur-[160px] opacity-10 pointer-events-none" />
+      <div className="fixed inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+        <div className="absolute top-[-10%] right-[-5%] w-[450px] h-[450px] bg-[#1A3C34] rounded-full filter blur-[140px] opacity-35" />
+        <div className="absolute bottom-[-10%] left-[-5%] w-[450px] h-[450px] bg-[#C5A059] rounded-full filter blur-[160px] opacity-10" />
+      </div>
 
       {/* Topo Limpo e Institucional */}
       <header className="relative z-20 border-b border-[#1E4339] bg-[#0E231E]/80 backdrop-blur-md px-4 sm:px-8 py-4">

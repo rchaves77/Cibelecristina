@@ -165,7 +165,36 @@ export const AuditoriaTab: React.FC = () => {
 
       {/* TABELA DE AUDITORIA RESPONSIVA */}
       <div className="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden">
-        <div className="overflow-x-auto">
+        {/* Cards responsivos no Mobile */}
+        <div className="md:hidden divide-y divide-stone-100">
+          {filteredLogs.length === 0 ? (
+            <div className="p-6 text-center text-stone-400 text-xs">
+              Nenhum registro de auditoria encontrado para o filtro aplicado.
+            </div>
+          ) : (
+            filteredLogs.map((log) => (
+              <div key={log.id} className="p-4 space-y-2 text-xs">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <div className="font-semibold text-stone-900">{log.usuario_nome}</div>
+                    <div className="text-[10px] text-stone-500 font-mono">
+                      {new Date(log.created_at).toLocaleDateString('pt-BR')} às{' '}
+                      {new Date(log.created_at).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}
+                    </div>
+                  </div>
+                  {getAcaoBadge(log.acao)}
+                </div>
+                {log.paciente_nome && (
+                  <p className="text-[11px] font-medium text-stone-800">Paciente: {log.paciente_nome}</p>
+                )}
+                <p className="text-[11px] text-stone-600 leading-relaxed">{log.detalhes}</p>
+              </div>
+            ))
+          )}
+        </div>
+
+        {/* Tabela completa no Desktop */}
+        <div className="hidden md:block overflow-x-auto">
           <table className="w-full text-left text-xs text-stone-700">
             <thead className="bg-stone-50 border-b border-stone-200 text-[11px] font-bold uppercase tracking-wider text-stone-500">
               <tr>

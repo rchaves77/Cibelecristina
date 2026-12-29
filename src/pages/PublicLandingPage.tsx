@@ -1,9 +1,13 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { ChevronLeft, ChevronRight, Expand, MapPin, X } from 'lucide-react';
 import {
   DOCTOR_INFO,
   DOCTOR_TIMELINE,
-  CLINIC_CONVENIOS,
+  CLINIC_ATTENDANCE_NOTICE,
+  CLINIC_FACADE_IMAGE,
+  CLINIC_SPACE_PHOTOS,
+  EDITORIAL_IMAGES,
   PILLARS,
   SERVICES,
   ARTICLES,
@@ -33,14 +37,18 @@ interface ModalContent {
 
 type ServiceFocusKey =
   | 'todos'
-  | 'consulta-prevencao'
-  | 'cronicos'
-  | 'procedimentos'
+  | 'fases-da-vida'
+  | 'prevencao-cronicas'
+  | 'saude-mental'
   | 'online-domiciliar';
 
 export function PublicLandingPage() {
   const location = useLocation();
   const [selectedArticle, setSelectedArticle] = useState<ModalContent | null>(null);
+  const [activeSpacePhotoIndex, setActiveSpacePhotoIndex] = useState<number | null>(null);
+  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
+  const markImageFailed = (key: string) =>
+    setFailedImages((prev) => (prev[key] ? prev : { ...prev, [key]: true }));
   const [openFaqId, setOpenFaqId] = useState<string | null>('faq1');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [showAllArticles, setShowAllArticles] = useState(false);
@@ -184,24 +192,55 @@ export function PublicLandingPage() {
     };
   }, [isMobileMenuOpen]);
 
+  useEffect(() => {
+    if (activeSpacePhotoIndex === null) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setActiveSpacePhotoIndex(null);
+      } else if (e.key === 'ArrowRight') {
+        setActiveSpacePhotoIndex((prev) =>
+          prev === null ? null : (prev + 1) % CLINIC_SPACE_PHOTOS.length
+        );
+      } else if (e.key === 'ArrowLeft') {
+        setActiveSpacePhotoIndex((prev) =>
+          prev === null ? null : (prev - 1 + CLINIC_SPACE_PHOTOS.length) % CLINIC_SPACE_PHOTOS.length
+        );
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [activeSpacePhotoIndex]);
+
+  const facadePhoto = CLINIC_SPACE_PHOTOS[0];
+  const interiorPhotos = CLINIC_SPACE_PHOTOS.slice(1);
+  const activeSpacePhoto =
+    activeSpacePhotoIndex !== null ? CLINIC_SPACE_PHOTOS[activeSpacePhotoIndex] : null;
+
   const serviceFocusTabs: { key: ServiceFocusKey; label: string; count: number }[] = [
     { key: 'todos', label: 'Todos os Serviços', count: SERVICES.length },
-    { key: 'consulta-prevencao', label: 'Consulta & Prevenção', count: 2 },
-    { key: 'cronicos', label: 'Doenças Crônicas', count: 1 },
-    { key: 'procedimentos', label: 'Procedimentos', count: 1 },
+    { key: 'fases-da-vida', label: 'Todas as Fases da Vida', count: 4 },
+    { key: 'prevencao-cronicas', label: 'Consulta, Prevenção & Crônicas', count: 3 },
+    { key: 'saude-mental', label: 'Saúde Mental', count: 1 },
     { key: 'online-domiciliar', label: 'Online & Domiciliar', count: 2 },
   ];
 
   const filteredServices = useMemo(() => {
     if (selectedServiceFocus === 'todos') return SERVICES;
-    if (selectedServiceFocus === 'consulta-prevencao') {
-      return SERVICES.filter((s) => s.id === 'consulta' || s.id === 'checkup');
+    if (selectedServiceFocus === 'fases-da-vida') {
+      return SERVICES.filter((s) =>
+        ['saude-mulher', 'saude-homem', 'saude-crianca', 'saude-idoso'].includes(s.id)
+      );
     }
-    if (selectedServiceFocus === 'cronicos') {
-      return SERVICES.filter((s) => s.id === 'cronicos');
+    if (selectedServiceFocus === 'prevencao-cronicas') {
+      return SERVICES.filter((s) => ['consulta', 'checkup', 'cronicos'].includes(s.id));
     }
-    if (selectedServiceFocus === 'procedimentos') {
-      return SERVICES.filter((s) => s.id === 'lavagem');
+    if (selectedServiceFocus === 'saude-mental') {
+      return SERVICES.filter((s) => s.id === 'saude-mental');
     }
     return SERVICES.filter((s) => s.id === 'teleconsulta' || s.id === 'domiciliar');
   }, [selectedServiceFocus]);
@@ -272,13 +311,13 @@ export function PublicLandingPage() {
   };
 
   const generalBookingUrl = buildClinicWhatsAppUrl(
-    'Olá, Clínica ELO! Gostaria de agendar uma consulta com a Dra. Cibele Cristina.'
+    'Olá, Clínica Elo! Gostaria de agendar uma consulta com a Dra. Cibele Cristina.'
   );
   const teleconsultaBookingUrl = buildClinicWhatsAppUrl(
-    'Olá, Clínica ELO! Gostaria de agendar uma Teleconsulta com a Dra. Cibele Cristina.'
+    'Olá, Clínica Elo! Gostaria de agendar uma Teleconsulta com a Dra. Cibele Cristina.'
   );
   const conveniosInquiryUrl = buildClinicWhatsAppUrl(
-    'Olá, Clínica ELO! Gostaria de confirmar atendimento pelo meu convênio ou particular com a Dra. Cibele Cristina.'
+    'Olá, Clínica Elo! Gostaria de informações sobre atendimento particular, parcerias e condições de atendimento com a Dra. Cibele Cristina.'
   );
 
   return (
@@ -329,7 +368,6 @@ export function PublicLandingPage() {
           </a>
 
           <nav className="header-nav" aria-label="Navegação Principal">
-            <a href="#como-funciona" className="nav-link">Como Funciona</a>
             <a href="#servicos" className="nav-link">Serviços</a>
             <a
               href="#procedimentos"
@@ -338,7 +376,8 @@ export function PublicLandingPage() {
             >
               Procedimentos
             </a>
-            <a href="#historia" className="nav-link">A História</a>
+            <a href="#espaco" className="nav-link">Nosso Espaço</a>
+            <a href="#historia" className="nav-link">Conheça a Dra. Cibele</a>
             <a href="#contato" className="nav-link">Contato</a>
           </nav>
 
@@ -449,7 +488,11 @@ export function PublicLandingPage() {
                 <span aria-hidden="true">→</span>
               </Link>
               <a href="#historia" className="drawer-nav-link" onClick={() => setIsMobileMenuOpen(false)}>
-                <span>A História da Clínica ELO</span>
+                <span>Conheça a Dra. Cibele</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <a href="#espaco" className="drawer-nav-link" onClick={() => setIsMobileMenuOpen(false)}>
+                <span>Conheça Nosso Espaço</span>
                 <span aria-hidden="true">→</span>
               </a>
               <a href="#conteudos-saude" className="drawer-nav-link" onClick={() => setIsMobileMenuOpen(false)}>
@@ -457,11 +500,11 @@ export function PublicLandingPage() {
                 <span aria-hidden="true">→</span>
               </a>
               <a href="#faq" className="drawer-nav-link" onClick={() => setIsMobileMenuOpen(false)}>
-                <span>Convênios & Perguntas Frequentes</span>
+                <span>Atendimento & Perguntas Frequentes</span>
                 <span aria-hidden="true">→</span>
               </a>
               <a href="#contato" className="drawer-nav-link" onClick={() => setIsMobileMenuOpen(false)}>
-                <span>Contato & Endereço</span>
+                <span>Localização & Agendamento</span>
                 <span aria-hidden="true">→</span>
               </a>
             </nav>
@@ -618,25 +661,25 @@ export function PublicLandingPage() {
                   </div>
                 </div>
 
-                {/* Faixa de 4 fatos reais com filetes hairline (assinatura Function Health) */}
-                <div className="fh-facts-bar" aria-label="Informações principais de atendimento">
+                {/* Faixa de 4 diferenciais reais com filetes hairline */}
+                <div className="fh-facts-bar" aria-label="Diferenciais e informações principais de atendimento">
                   <div className="fh-fact-cell">
                     <span className="fh-fact-label">
                       {DOCTOR_INFO.crm} | {DOCTOR_INFO.rqe}
                     </span>
-                    <span className="fh-fact-desc">Especialista em Medicina de Família e Comunidade</span>
+                    <span className="fh-fact-desc">Graduada em Medicina desde 2008 · Especialista em MFC</span>
                   </div>
                   <div className="fh-fact-cell">
-                    <span className="fh-fact-label">Hora Marcada</span>
-                    <span className="fh-fact-desc">Presencial, Teleconsulta e Visita Domiciliar</span>
+                    <span className="fh-fact-label">Espanha, Portugal & SUS</span>
+                    <span className="fh-fact-desc">Experiência internacional e atuação no SUS desde 2013</span>
                   </div>
                   <div className="fh-fact-cell">
-                    <span className="fh-fact-label">Particular e Convênios</span>
-                    <span className="fh-fact-desc">Atendimento particular e 9 convênios parceiros</span>
+                    <span className="fh-fact-label">Todas as Fases da Vida</span>
+                    <span className="fh-fact-desc">Crianças, adultos, gestantes e idosos · Hora marcada</span>
                   </div>
                   <div className="fh-fact-cell">
-                    <span className="fh-fact-label">Conjunto Tangará</span>
-                    <span className="fh-fact-desc">Rua Maria da Conceição, nº 66 · {DOCTOR_INFO.phone}</span>
+                    <span className="fh-fact-label">Espaço Essences</span>
+                    <span className="fh-fact-desc">Rua Maria da Conceição, nº 66 · Conjunto Tangará</span>
                   </div>
                 </div>
               </div>
@@ -732,10 +775,44 @@ export function PublicLandingPage() {
                           onClick={() => setSelectedServiceFocus(tab.key)}
                         >
                           <span>{tab.label}</span>
-                          <span className="fh-scope-tab-count">0{tab.count}</span>
+                          <span className="fh-scope-tab-count">{String(tab.count).padStart(2, '0')}</span>
                         </button>
                       ))}
                     </div>
+
+                    <figure className="services-editorial-figure">
+                      <div className="services-editorial-figure-media">
+                        {!failedImages['services-editorial'] ? (
+                          <img
+                            src={EDITORIAL_IMAGES.checkupPrevencao}
+                            alt="Estetoscópio, aparelho de pressão e plano de cuidado escrito em consultório iluminado da Clínica Elo"
+                            loading="lazy"
+                            decoding="async"
+                            referrerPolicy="no-referrer"
+                            onError={() => markImageFailed('services-editorial')}
+                            className="w-full h-full object-cover block"
+                          />
+                        ) : (
+                          <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center">
+                            <span className="text-xs font-semibold text-[#7A5A1B]">
+                              Clínica Elo · Medicina de Família
+                            </span>
+                            <span className="text-sm font-serif text-[#1C2114] mt-1">
+                              Plano de Cuidado Escrito
+                            </span>
+                          </div>
+                        )}
+                      </div>
+                      <figcaption className="services-editorial-figure-caption">
+                        <div className="text-xs font-semibold text-[#7A5A1B]">
+                          Escuta sem pressa · Plano de Cuidado Escrito
+                        </div>
+                        <p className="text-xs text-[#525946] leading-relaxed mt-1">
+                          Cada consulta combina avaliação clínica completa, critérios científicos e orientações claras
+                          entregues por escrito.
+                        </p>
+                      </figcaption>
+                    </figure>
                   </div>
 
                   {/* Coluna Direita: Grade Modular de Serviços */}
@@ -749,11 +826,23 @@ export function PublicLandingPage() {
                           waAction = 'um Check-up Individualizado';
                           btnLabel = 'Agendar Check-up Individualizado';
                         } else if (srv.id === 'cronicos') {
-                          waAction = 'um acompanhamento de Doenças Crônicas';
+                          waAction = 'um acompanhamento de Hipertensão, Diabetes ou Obesidade';
                           btnLabel = 'Agendar Acompanhamento';
-                        } else if (srv.id === 'lavagem') {
-                          waAction = 'uma avaliação para Lavagem Otológica';
-                          btnLabel = 'Agendar Lavagem Otológica';
+                        } else if (srv.id === 'saude-mulher') {
+                          waAction = 'uma consulta de Saúde da Mulher';
+                          btnLabel = 'Agendar Saúde da Mulher';
+                        } else if (srv.id === 'saude-homem') {
+                          waAction = 'uma consulta de Saúde do Homem';
+                          btnLabel = 'Agendar Saúde do Homem';
+                        } else if (srv.id === 'saude-crianca') {
+                          waAction = 'uma consulta de Saúde da Criança ou Adolescente';
+                          btnLabel = 'Agendar Atendimento Infantil';
+                        } else if (srv.id === 'saude-idoso') {
+                          waAction = 'uma consulta de Saúde do Idoso';
+                          btnLabel = 'Agendar Saúde do Idoso';
+                        } else if (srv.id === 'saude-mental') {
+                          waAction = 'uma consulta de Saúde Mental';
+                          btnLabel = 'Agendar Acolhimento';
                         } else if (srv.id === 'teleconsulta') {
                           waAction = 'uma Teleconsulta';
                           btnLabel = 'Agendar Consulta Online';
@@ -762,7 +851,7 @@ export function PublicLandingPage() {
                           btnLabel = 'Solicitar Visita Domiciliar';
                         }
 
-                        const waMsg = `Olá, Clínica ELO! Gostaria de agendar ${waAction} com a Dra. Cibele Cristina. Poderia me informar os horários disponíveis?`;
+                        const waMsg = `Olá, Clínica Elo! Gostaria de agendar ${waAction} com a Dra. Cibele Cristina. Poderia me informar os horários disponíveis?`;
                         const waUrl = buildClinicWhatsAppUrl(waMsg);
 
                         return (
@@ -824,15 +913,16 @@ export function PublicLandingPage() {
                       data-reveal
                     >
                       <p className="max-w-2xl">
-                        <strong className="text-[#1C2114]">Política de Retorno Médico:</strong> Quando houver indicação
-                        clínica de retorno para avaliação de exames ou reavaliação de conduta, as orientações, prazos e
-                        condições são combinados diretamente com a Dra. Cibele Cristina durante a consulta.
+                        <strong className="text-[#1C2114]">Política de Retorno Médico:</strong> O retorno para avaliação
+                        de exames solicitados ou reavaliação da conduta terapêutica tem prazo de{' '}
+                        <strong className="text-[#1C2114]">até 20 dias</strong>, conforme as condições estabelecidas e
+                        combinadas com clareza durante a consulta.
                       </p>
                       <a
                         href="#faq"
                         className="text-[#7A5A1B] font-semibold underline underline-offset-4 whitespace-nowrap"
                       >
-                        Ver convênios e dúvidas ↓
+                        Ver perguntas frequentes ↓
                       </a>
                     </div>
                   </div>
@@ -864,65 +954,94 @@ export function PublicLandingPage() {
                 <div className="grid-12">
                   {OFFICE_PROCEDURES.map((proc) => {
                     const waUrl = buildClinicWhatsAppUrl(proc.whatsappMessage);
+                    const imgFailed = failedImages[`proc-${proc.id}`];
                     return (
-                      <div key={proc.id} className="col-span-4 reveal-block" data-reveal>
+                      <div key={proc.id} className="col-span-6 reveal-block" data-reveal>
                         <article className="procedure-card">
-                          <div>
-                            <span className="procedure-badge">
-                              {proc.indexLabel} · {proc.badge}
-                            </span>
-                            <h3 className="procedure-title">{proc.title}</h3>
-                            <p className="procedure-desc">{proc.summary}</p>
-
-                            <div className="procedure-indications">
-                              <div className="procedure-indications-title">Principais indicações avaliadas</div>
-                              <ul>
-                                {proc.indications.map((ind, i) => (
-                                  <li key={i}>{ind}</li>
-                                ))}
-                              </ul>
-                            </div>
-
-                            {proc.externalLink && (
-                              <div className="mb-4">
-                                <Link
-                                  to={proc.externalLink}
-                                  onClick={() =>
-                                    trackProcedureInteraction({
-                                      procedureName: proc.title,
-                                      source: 'procedure_card_link',
-                                    })
-                                  }
-                                  className="text-sm font-semibold text-[#7A5A1B] underline underline-offset-4 hover:text-[#1C2114]"
-                                >
-                                  {proc.externalLinkText || 'Saiba mais →'}
-                                </Link>
+                          <div className="procedure-media">
+                            {!imgFailed ? (
+                              <img
+                                src={proc.image}
+                                alt={proc.imageAlt}
+                                loading="lazy"
+                                decoding="async"
+                                referrerPolicy="no-referrer"
+                                onError={() => markImageFailed(`proc-${proc.id}`)}
+                                className="procedure-media-img"
+                              />
+                            ) : (
+                              <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center">
+                                <span className="text-xs font-semibold text-[#7A5A1B]">
+                                  {proc.indexLabel} · {proc.badge}
+                                </span>
+                                <span className="text-base font-serif font-semibold text-[#1C2114] mt-1">
+                                  {proc.title}
+                                </span>
                               </div>
                             )}
                           </div>
 
-                          <div className="pt-4 border-t border-[#E2DAC6]">
-                            <a
-                              href={waUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="btn-gold w-full text-sm"
-                              onClick={() => {
-                                trackWhatsAppClick({
-                                  location: 'procedure_card',
-                                  service: proc.title,
-                                  label: proc.ctaText,
-                                  url: waUrl,
-                                });
-                                trackProcedureInteraction({
-                                  procedureName: proc.title,
-                                  source: 'procedure_whatsapp_btn',
-                                });
-                              }}
-                            >
-                              <span>{proc.ctaText}</span>
-                              <span aria-hidden="true">→</span>
-                            </a>
+                          <div className="procedure-body">
+                            <div>
+                              <span className="procedure-badge">
+                                {proc.indexLabel} · {proc.badge}
+                              </span>
+                              <h3 className="procedure-title">{proc.title}</h3>
+                              <p className="procedure-desc">{proc.summary}</p>
+                              {proc.description && (
+                                <p className="procedure-desc mt-2.5">{proc.description}</p>
+                              )}
+
+                              <div className="procedure-indications">
+                                <div className="procedure-indications-title">Principais indicações avaliadas</div>
+                                <ul>
+                                  {proc.indications.map((ind, i) => (
+                                    <li key={i}>{ind}</li>
+                                  ))}
+                                </ul>
+                              </div>
+
+                              {proc.externalLink && (
+                                <div className="mb-4">
+                                  <Link
+                                    to={proc.externalLink}
+                                    onClick={() =>
+                                      trackProcedureInteraction({
+                                        procedureName: proc.title,
+                                        source: 'procedure_card_link',
+                                      })
+                                    }
+                                    className="text-sm font-semibold text-[#7A5A1B] underline underline-offset-4 hover:text-[#1C2114]"
+                                  >
+                                    {proc.externalLinkText || 'Saiba mais →'}
+                                  </Link>
+                                </div>
+                              )}
+                            </div>
+
+                            <div className="pt-4 border-t border-[#E2DAC6]">
+                              <a
+                                href={waUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="btn-gold w-full text-sm"
+                                onClick={() => {
+                                  trackWhatsAppClick({
+                                    location: 'procedure_card',
+                                    service: proc.title,
+                                    label: proc.ctaText,
+                                    url: waUrl,
+                                  });
+                                  trackProcedureInteraction({
+                                    procedureName: proc.title,
+                                    source: 'procedure_whatsapp_btn',
+                                  });
+                                }}
+                              >
+                                <span>{proc.ctaText}</span>
+                                <span aria-hidden="true">→</span>
+                              </a>
+                            </div>
                           </div>
                         </article>
                       </div>
@@ -932,9 +1051,9 @@ export function PublicLandingPage() {
 
                 <div className="procedure-ethical-banner reveal-block" data-reveal>
                   <strong className="text-[#1C2114]">Critério Clínico e Ética Médica (CFM):</strong> Nenhum procedimento
-                  é realizado sem avaliação médica prévia. A realização de lavagem otológica, artrocentese articular em
-                  joelhos ou infiltração articular depende de exame físico e indicação clínica definidos pela{' '}
-                  {DOCTOR_INFO.name}.
+                  é realizado sem avaliação médica prévia. A realização de lavagem otológica, artrocentese de joelho
+                  (punção articular), infiltração de joelho ou infiltração para dedo em gatilho depende de exame físico e
+                  indicação clínica individualizada definidos pela {DOCTOR_INFO.name}.
                 </div>
               </div>
             </div>
@@ -1003,13 +1122,13 @@ export function PublicLandingPage() {
 
                     <div className="story-honesty-note">
                       <strong className="text-[#EFE4CA] block mb-1">
-                        Clínica ELO hoje — Cuidado estruturado e visão de futuro
+                        Clínica Elo – Espaço Essences — Cuidado estruturado e visão de futuro
                       </strong>
                       Com identidade consolidada e{' '}
-                      <strong>atendimentos médicos presenciais com hora marcada</strong> na Rua Maria da Conceição, nº 66
-                      — Conjunto Tangará, em Rio Branco, Acre, a Clínica ELO segue fortalecendo sua presença na Medicina
-                      de Família e Comunidade e ampliando seus horizontes para oferecer um cuidado cada vez mais completo,
-                      integrado e acolhedor.
+                      <strong>atendimentos médicos presenciais com hora marcada</strong> no{' '}
+                      <strong>Espaço Essences</strong> (Rua Maria da Conceição, nº 66 — Conjunto Tangará, Rio Branco/AC),
+                      a Clínica Elo segue fortalecendo sua presença na Medicina de Família e Comunidade para oferecer um
+                      cuidado completo, integrado e acolhedor.
                     </div>
 
                     <div className="mt-6">
@@ -1022,7 +1141,7 @@ export function PublicLandingPage() {
                           trackWhatsAppClick({
                             location: 'story_section',
                             service: 'Consulta Médica',
-                            label: 'Agendar na Clínica ELO',
+                            label: 'Agendar na Clínica Elo',
                             url: generalBookingUrl,
                           })
                         }
@@ -1052,6 +1171,145 @@ export function PublicLandingPage() {
             </div>
           </section>
 
+          {/* CAMADA 5B (z-index 6 — MARFIM): CONHEÇA NOSSO ESPAÇO (ESPAÇO ESSENCES) */}
+          <span id="espaco" className="sticky-anchor" aria-hidden="true" />
+          <section
+            data-sticky-layer
+            className="sticky-layer overlap-sheet overlap-sheet--space"
+            aria-labelledby="heading-espaco"
+          >
+            <div className="sticky-layer-inner">
+              <div className="section-wrap">
+                <div className="grid-12 items-end mb-10 reveal-block" data-reveal>
+                  <div className="col-span-7">
+                    <span className="section-kicker">Clínica Elo · Espaço Essences</span>
+                    <h2 id="heading-espaco" className="section-title !mb-0">
+                      Conheça <em>nosso espaço</em>
+                    </h2>
+                  </div>
+                  <div className="col-span-5 flex flex-col items-start gap-4">
+                    <p className="section-desc section-desc--left">
+                      Um ambiente pensado para acolher você com tranquilidade, conforto e privacidade no{' '}
+                      <strong className="text-[#1C2114]">Espaço Essences</strong>, no Conjunto Tangará, em Rio Branco.
+                    </p>
+                    <a
+                      href={DOCTOR_INFO.googleMapsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-outline-gold text-sm"
+                    >
+                      <MapPin size={15} className="shrink-0" />
+                      <span>Como chegar ao Espaço Essences ↗</span>
+                    </a>
+                  </div>
+                </div>
+
+                {/* 01 · Destaque Arquitetônico: Fachada e Chegada ao Espaço Essences */}
+                {facadePhoto && (
+                  <article className="bg-white border border-[#E2DAC6] rounded-2xl overflow-hidden shadow-xs mb-6 reveal-block" data-reveal>
+                    <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+                      <button
+                        type="button"
+                        onClick={() => setActiveSpacePhotoIndex(0)}
+                        aria-label={`Ampliar foto: ${facadePhoto.title}`}
+                        className="group relative lg:col-span-8 aspect-[16/10] w-full overflow-hidden bg-[#ECE4D3] text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-[#C5A059]"
+                      >
+                        <img
+                          src={facadePhoto.image}
+                          alt={facadePhoto.alt}
+                          loading="lazy"
+                          decoding="async"
+                          referrerPolicy="no-referrer"
+                          className="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.02]"
+                        />
+                        <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#1C2114]/80 text-[#FAF7F0] text-xs font-medium backdrop-blur-xs">
+                          <Expand size={13} aria-hidden="true" />
+                          <span>Ampliar foto</span>
+                        </span>
+                      </button>
+
+                      <div className="lg:col-span-4 p-6 sm:p-8 flex flex-col justify-between bg-[#FAF7F0]/60 lg:border-l border-t lg:border-t-0 border-[#E2DAC6]">
+                        <div>
+                          <div className="flex items-center justify-between gap-2 text-xs font-semibold text-[#7A5A1B] mb-2">
+                            <span>{facadePhoto.areaLabel}</span>
+                            <span className="font-serif tabular-nums">{facadePhoto.indexLabel}</span>
+                          </div>
+                          <h3 className="font-serif text-2xl font-bold text-[#1C2114] leading-snug mb-3">
+                            {facadePhoto.title}
+                          </h3>
+                          <p className="text-sm text-[#525946] leading-relaxed mb-5">
+                            {facadePhoto.caption}
+                          </p>
+                          <div className="pt-4 border-t border-[#E2DAC6] space-y-1.5 text-xs text-[#525946]">
+                            <p className="font-semibold text-[#1C2114]">{DOCTOR_INFO.locationName}</p>
+                            <p>Rua Maria da Conceição, nº 66 · Conjunto Tangará, Rio Branco/AC</p>
+                            <p>Instruções do interfone enviadas na confirmação pelo WhatsApp.</p>
+                          </div>
+                        </div>
+
+                        <div className="mt-6 pt-4 border-t border-[#E2DAC6] flex flex-wrap gap-2.5">
+                          <a
+                            href={DOCTOR_INFO.googleMapsUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn-gold text-xs w-full"
+                          >
+                            <MapPin size={14} className="shrink-0" />
+                            <span>Abrir rota no Google Maps ↗</span>
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                )}
+
+                {/* 02 a 05 · Tour Interno do Consultório (Proporção Vertical Preservada) */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 reveal-block" data-reveal>
+                  {interiorPhotos.map((slot, idx) => {
+                    const photoIdx = idx + 1;
+                    return (
+                      <article
+                        key={slot.id}
+                        className="bg-white border border-[#E2DAC6] rounded-2xl overflow-hidden flex flex-col shadow-xs"
+                      >
+                        <button
+                          type="button"
+                          onClick={() => setActiveSpacePhotoIndex(photoIdx)}
+                          aria-label={`Ampliar foto: ${slot.title}`}
+                          className="group aspect-[3/4] w-full bg-[#ECE4D3] relative overflow-hidden border-b border-[#E2DAC6] cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-[#C5A059]"
+                        >
+                          <img
+                            src={slot.image}
+                            alt={slot.alt}
+                            loading="lazy"
+                            decoding="async"
+                            referrerPolicy="no-referrer"
+                            className="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.03]"
+                          />
+                          <span className="absolute bottom-2.5 right-2.5 inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#1C2114]/75 text-[#FAF7F0] opacity-90 group-hover:opacity-100 transition-opacity">
+                            <Expand size={14} aria-hidden="true" />
+                          </span>
+                        </button>
+                        <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+                          <div>
+                            <div className="flex items-center justify-between gap-2 text-[11px] font-semibold text-[#7A5A1B] mb-1.5">
+                              <span>{slot.areaLabel}</span>
+                              <span className="font-serif tabular-nums shrink-0">{slot.indexLabel}</span>
+                            </div>
+                            <h3 className="font-serif text-lg font-bold text-[#1C2114] leading-snug mb-1.5">
+                              {slot.title}
+                            </h3>
+                            <p className="text-xs sm:text-sm text-[#525946] leading-relaxed">{slot.caption}</p>
+                          </div>
+                        </div>
+                      </article>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          </section>
+
           {/* CAMADA 6 (z-index 6 — BRANCO): CONTEÚDOS DE SAÚDE (JORNAL EDITORIAL) */}
           <span id="conteudos-saude" className="sticky-anchor" aria-hidden="true" />
           <section
@@ -1075,11 +1333,18 @@ export function PublicLandingPage() {
                 <div className="grid-12">
                   {FEATURED_HIGHLIGHTS.map((hl, idx) => {
                     const waUrl = buildClinicWhatsAppUrl(hl.whatsappText);
+                    const hasPhoto = Boolean(hl.image && !failedImages[`hl-${hl.id}`]);
                     return (
                       <div key={hl.id} className="col-span-4 reveal-block" data-reveal>
                         <article className="featured-card">
                           <div
-                            className={`editorial-card-cover ${idx === 1 ? 'editorial-card-cover--warm' : ''}`}
+                            className={`editorial-card-cover ${
+                              hasPhoto
+                                ? 'editorial-card-cover--photo'
+                                : idx === 1
+                                ? 'editorial-card-cover--warm'
+                                : ''
+                            }`}
                             onClick={() =>
                               openArticleModal({
                                 id: hl.id,
@@ -1107,10 +1372,26 @@ export function PublicLandingPage() {
                               }
                             }}
                           >
-                            <span className="editorial-card-cover-meta">
-                              {hl.indexLabel} · {hl.badge}
-                            </span>
-                            <p className="editorial-card-cover-kicker">{hl.title}</p>
+                            {hasPhoto && hl.image && (
+                              <>
+                                <img
+                                  src={hl.image}
+                                  alt={hl.imageAlt || hl.title}
+                                  loading="lazy"
+                                  decoding="async"
+                                  referrerPolicy="no-referrer"
+                                  onError={() => markImageFailed(`hl-${hl.id}`)}
+                                  className={`editorial-card-cover-img ${hl.imagePosition || 'object-center'}`}
+                                />
+                                <div className="editorial-card-cover-scrim" aria-hidden="true" />
+                              </>
+                            )}
+                            <div className="editorial-card-cover-inner">
+                              <span className="editorial-card-cover-meta">
+                                {hl.indexLabel} · {hl.badge}
+                              </span>
+                              <p className="editorial-card-cover-kicker">{hl.title}</p>
+                            </div>
                           </div>
 
                           <div className="featured-card-content">
@@ -1292,43 +1573,42 @@ export function PublicLandingPage() {
                 <div className="grid-12 items-start">
                   <div className="col-span-5 reveal-block" data-reveal>
                     <div className="section-head section-head--left">
-                      <span className="section-kicker">Transparência · Modalidades</span>
+                      <span className="section-kicker">Transparência · Atendimento</span>
                       <h2 id="heading-faq" className="section-title">
-                        Convênios e <em>Perguntas Frequentes</em>
+                        Atendimento e <em>Perguntas Frequentes</em>
                       </h2>
                       <p className="section-desc section-desc--left">
-                        Esclarecimentos diretos sobre modalidades de atendimento, convênios parceiros, teleconsulta e
-                        procedimentos na Clínica ELO.
+                        Esclarecimentos diretos sobre consulta, retorno médico, formas de pagamento, visita domiciliar,
+                        procedimentos e acesso ao Espaço Essences.
                       </p>
                     </div>
 
                     <div className="coverage-panel">
-                      <span className="section-kicker">Particular & Parcerias Aceitas</span>
-                      <p className="text-sm text-[#525946] leading-relaxed">
-                        Atendimento particular e pelos convênios e parcerias abaixo:
+                      <span className="section-kicker">Atendimento Particular & Parcerias</span>
+                      <p className="text-sm text-[#1C2114] leading-relaxed font-medium">
+                        {CLINIC_ATTENDANCE_NOTICE}
                       </p>
-
-                      <ul className="coverage-list" aria-label="Lista de convênios e modalidades atendidas">
-                        {CLINIC_CONVENIOS.map((convenio) => (
-                          <li key={convenio}>{convenio}</li>
-                        ))}
-                      </ul>
+                      <p className="text-xs text-[#525946] leading-relaxed mt-3 pt-3 border-t border-[#E2DAC6]">
+                        <strong className="text-[#1C2114]">Retorno médico:</strong> prazo de até 20 dias para avaliação
+                        de exames solicitados ou reavaliação da conduta terapêutica, conforme condições combinadas na
+                        consulta.
+                      </p>
 
                       <a
                         href={conveniosInquiryUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="btn-outline-gold w-full text-sm mt-2"
+                        className="btn-outline-gold w-full text-sm mt-4"
                         onClick={() =>
                           trackWhatsAppClick({
                             location: 'coverage_panel_cta',
-                            service: 'Consulta de Convênio',
-                            label: 'Confirmar Convênio no WhatsApp',
+                            service: 'Informações sobre Atendimento e Parcerias',
+                            label: 'Consultar Condições no WhatsApp',
                             url: conveniosInquiryUrl,
                           })
                         }
                       >
-                        <span>Confirmar Convênio no WhatsApp</span>
+                        <span>Consultar Condições no WhatsApp</span>
                         <span aria-hidden="true">→</span>
                       </a>
                     </div>
@@ -1410,21 +1690,55 @@ export function PublicLandingPage() {
                           <h3>Onde acontecem os atendimentos</h3>
                           <p>
                             Atendimento presencial com hora marcada pela {DOCTOR_INFO.fullName} ({DOCTOR_INFO.crm} |{' '}
-                            {DOCTOR_INFO.rqe}) em Rio Branco, além de teleconsultas para todo o Brasil.
+                            {DOCTOR_INFO.rqe}) no Espaço Essences em Rio Branco, além de teleconsultas para todo o Brasil
+                            e visitas domiciliares.
                           </p>
+
+                          <button
+                            type="button"
+                            onClick={() => setActiveSpacePhotoIndex(0)}
+                            aria-label="Ampliar foto da fachada do Espaço Essences"
+                            className="group block w-full mb-5 rounded-xl overflow-hidden border border-[#C5A059]/35 bg-[#12160C] text-left cursor-pointer"
+                          >
+                            <div className="aspect-[16/9] w-full overflow-hidden relative">
+                              <img
+                                src={CLINIC_FACADE_IMAGE}
+                                alt="Fachada do Espaço Essences nº 66 — Clínica Elo em Rio Branco/AC"
+                                loading="lazy"
+                                decoding="async"
+                                referrerPolicy="no-referrer"
+                                className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                              />
+                            </div>
+                            <div className="px-3.5 py-2 flex items-center justify-between gap-2 text-[11px] text-[#EFE4CA]">
+                              <span>Fachada · Espaço Essences, nº 66</span>
+                              <span className="underline underline-offset-2">Ver fotos do consultório</span>
+                            </div>
+                          </button>
 
                           <div className="contact-detail-row">
                             <span className="contact-detail-label">Endereço de Atendimento</span>
-                            <a
-                              href={DOCTOR_INFO.googleMapsUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="map-interactive-link text-sm font-semibold"
-                            >
-                              Rua Maria da Conceição, nº 66
-                              <br />
-                              Conjunto Tangará — Rio Branco, Acre ↗
-                            </a>
+                            <div className="space-y-2">
+                              <div className="text-sm text-[#FAF7F0] leading-relaxed">
+                                <strong className="block text-base text-[#EFE4CA]">{DOCTOR_INFO.locationName}</strong>
+                                Rua Maria da Conceição, nº 66
+                                <br />
+                                Conjunto Tangará – Rio Branco/AC
+                              </div>
+                              <a
+                                href={DOCTOR_INFO.googleMapsUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#EFE4CA] text-[#1C2114] text-xs font-bold hover:bg-white transition-colors"
+                              >
+                                <MapPin size={14} className="shrink-0" />
+                                <span>Como chegar ↗</span>
+                              </a>
+                              <p className="text-xs text-[#DFD8C6] !mb-0">
+                                As instruções específicas de acesso pelo interfone são enviadas na confirmação da
+                                consulta pelo WhatsApp.
+                              </p>
+                            </div>
                           </div>
 
                           <div className="contact-detail-row">
@@ -1504,13 +1818,27 @@ export function PublicLandingPage() {
                               className="w-full px-4 py-3 rounded-xl border border-[#CFC4AA] bg-[#FAF7F0] text-[#1C2114] text-sm outline-none"
                             >
                               <option value="Consulta Médica">Consulta Médica Presencial</option>
-                              <option value="Check-up Individualizado">Check-up Individualizado</option>
-                              <option value="Acompanhamento de Doenças Crônicas">Doenças Crônicas</option>
-                              <option value="Avaliação para Lavagem Otológica">
-                                Lavagem de Ouvido (Lavagem Otológica)
+                              <option value="Medicina Preventiva e Check-up Individualizado">
+                                Medicina Preventiva e Check-up Individualizado
                               </option>
-                              <option value="Avaliação para Artrocentese Articular em Joelhos ou Infiltração">
-                                Procedimento Articular (Artrocentese em Joelhos / Infiltração)
+                              <option value="Acompanhamento de Hipertensão, Diabetes ou Obesidade">
+                                Hipertensão, Diabetes e Obesidade
+                              </option>
+                              <option value="Saúde da Mulher / Homem / Criança / Idoso">
+                                Saúde da Mulher, Homem, Criança ou Idoso
+                              </option>
+                              <option value="Saúde Mental">Saúde Mental</option>
+                              <option value="Avaliação para Lavagem Otológica">
+                                Lavagem otológica (Remoção de cerúmen)
+                              </option>
+                              <option value="Avaliação para Artrocentese de Joelho (Punção Articular)">
+                                Artrocentese de joelho (punção articular)
+                              </option>
+                              <option value="Avaliação para Infiltração de Joelho">
+                                Infiltração de joelho
+                              </option>
+                              <option value="Avaliação para Infiltração para Dedo em Gatilho">
+                                Infiltração para dedo em gatilho
                               </option>
                               <option value="Teleconsulta">Teleconsulta Online</option>
                               <option value="Visita Domiciliar">Visita Domiciliar em Rio Branco</option>
@@ -1583,9 +1911,10 @@ export function PublicLandingPage() {
               <a href="#servicos">Serviços Médicos</a>
               <a href="#procedimentos">Procedimentos em Consultório</a>
               <Link to="/lavagem-de-ouvido-rio-branco">Lavagem de Ouvido em Rio Branco</Link>
-              <a href="#historia">A História da Clínica ELO</a>
+              <a href="#historia">Conheça a Dra. Cibele</a>
+              <a href="#espaco">Conheça Nosso Espaço</a>
               <a href="#conteudos-saude">Conteúdos de Saúde</a>
-              <a href="#faq">Convênios & Perguntas Frequentes</a>
+              <a href="#faq">Atendimento & Perguntas Frequentes</a>
             </div>
 
             <div className="footer-col">
@@ -1598,6 +1927,7 @@ export function PublicLandingPage() {
             <div className="footer-col">
               <p className="footer-col-heading">Localização & Contato</p>
               <p>
+                <strong className="text-[#EFE4CA] block">{DOCTOR_INFO.locationName}</strong>
                 <a
                   href={DOCTOR_INFO.googleMapsUrl}
                   target="_blank"
@@ -1606,7 +1936,7 @@ export function PublicLandingPage() {
                 >
                   Rua Maria da Conceição, nº 66
                   <br />
-                  Conjunto Tangará — Rio Branco, Acre ↗
+                  Conjunto Tangará – Rio Branco/AC ↗
                 </a>
               </p>
               <p>
@@ -1677,6 +2007,87 @@ export function PublicLandingPage() {
                 className="btn-gold text-sm"
               >
                 <span>Agendar no WhatsApp</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Lightbox de Fotos do Espaço Essences */}
+      {activeSpacePhoto && activeSpacePhotoIndex !== null && (
+        <div
+          className="fixed inset-0 z-[1000] bg-[#12160C]/92 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Visualização ampliada: ${activeSpacePhoto.title}`}
+          onClick={() => setActiveSpacePhotoIndex(null)}
+        >
+          <div
+            className="relative w-full max-w-4xl bg-[#1C2114] border border-[#C5A059]/35 rounded-2xl overflow-hidden shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between gap-4 px-5 py-3.5 border-b border-[#C5A059]/25">
+              <div className="min-w-0">
+                <span className="text-[11px] font-semibold text-[#EFE4CA]/80 block">
+                  {activeSpacePhoto.indexLabel} / {String(CLINIC_SPACE_PHOTOS.length).padStart(2, '0')} ·{' '}
+                  {activeSpacePhoto.areaLabel}
+                </span>
+                <h3 className="font-serif text-lg sm:text-xl font-semibold text-[#FAF7F0] truncate">
+                  {activeSpacePhoto.title}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setActiveSpacePhotoIndex(null)}
+                aria-label="Fechar visualização da foto"
+                className="w-10 h-10 rounded-full border border-[#C5A059]/40 text-[#FAF7F0] hover:bg-[#FAF7F0]/10 inline-flex items-center justify-center shrink-0 transition-colors cursor-pointer"
+              >
+                <X size={18} />
+              </button>
+            </div>
+
+            <div className="relative bg-[#10140A] flex items-center justify-center max-h-[70vh] min-h-[280px]">
+              <img
+                src={activeSpacePhoto.image}
+                alt={activeSpacePhoto.alt}
+                referrerPolicy="no-referrer"
+                className="max-h-[70vh] w-auto max-w-full object-contain block"
+              />
+
+              <button
+                type="button"
+                onClick={() =>
+                  setActiveSpacePhotoIndex(
+                    (activeSpacePhotoIndex - 1 + CLINIC_SPACE_PHOTOS.length) % CLINIC_SPACE_PHOTOS.length
+                  )
+                }
+                aria-label="Foto anterior"
+                className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#1C2114]/85 border border-[#C5A059]/45 text-[#FAF7F0] hover:bg-[#1C2114] inline-flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <ChevronLeft size={20} />
+              </button>
+
+              <button
+                type="button"
+                onClick={() =>
+                  setActiveSpacePhotoIndex((activeSpacePhotoIndex + 1) % CLINIC_SPACE_PHOTOS.length)
+                }
+                aria-label="Próxima foto"
+                className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#1C2114]/85 border border-[#C5A059]/45 text-[#FAF7F0] hover:bg-[#1C2114] inline-flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <ChevronRight size={20} />
+              </button>
+            </div>
+
+            <div className="px-5 py-3.5 border-t border-[#C5A059]/25 flex flex-wrap items-center justify-between gap-3">
+              <p className="text-xs sm:text-sm text-[#DFD8C6] max-w-2xl">{activeSpacePhoto.caption}</p>
+              <a
+                href={DOCTOR_INFO.googleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-xs font-semibold text-[#EFE4CA] underline underline-offset-4 whitespace-nowrap hover:text-white"
+              >
+                Como chegar ao Espaço Essences ↗
               </a>
             </div>
           </div>
