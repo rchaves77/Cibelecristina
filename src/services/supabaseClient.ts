@@ -23,6 +23,7 @@ export const supabase: SupabaseClient = createClient(SUPABASE_URL, SUPABASE_ANON
  */
 export async function testSupabaseConnection(): Promise<{
   connected: boolean;
+  syncTableReady: boolean;
   projectId: string;
   url: string;
   message: string;
@@ -30,12 +31,13 @@ export async function testSupabaseConnection(): Promise<{
 }> {
   const start = performance.now();
   try {
-    const { data, error } = await supabase.auth.getSession();
+    const { error } = await supabase.auth.getSession();
     const latency = Math.round(performance.now() - start);
 
     if (error) {
       return {
         connected: false,
+        syncTableReady: false,
         projectId: SUPABASE_PROJECT_ID,
         url: SUPABASE_URL,
         message: `Falha na resposta da API Auth: ${error.message}`,
@@ -43,16 +45,40 @@ export async function testSupabaseConnection(): Promise<{
       };
     }
 
+    // Verifica também se a tabela de sincronização multi-PC (clinica_registros) já existe
+    const { error: syncErr } = await supabase
+      .from('clinica_registros')
+      .select('registro_id', { count: 'exact', head: true });
+
+    if (syncErr) {
+      const isMissing =
+        syncErr.code === 'PGRST205' ||
+        syncErr.code === '42P01' ||
+        (syncErr.message || '').toLowerCase().includes('clinica_registros');
+      return {
+        connected: true,
+        syncTableReady: false,
+        projectId: SUPABASE_PROJECT_ID,
+        url: SUPABASE_URL,
+        message: isMissing
+          ? 'Conectado ao Supabase, mas a tabela de sincronização entre computadores (clinica_registros) ainda não foi criada. Execute o Script SQL abaixo no SQL Editor.'
+          : `Conectado ao Supabase, porém a tabela clinica_registros retornou aviso: ${syncErr.message}`,
+        latencyMs: latency
+      };
+    }
+
     return {
       connected: true,
+      syncTableReady: true,
       projectId: SUPABASE_PROJECT_ID,
       url: SUPABASE_URL,
-      message: 'Conectado com sucesso ao Supabase Cloud (API ativa e responsiva)',
+      message: 'Conectado ao Supabase Cloud com sincronização multi-computadores ativa (tabela clinica_registros pronta).',
       latencyMs: latency
     };
   } catch (err: any) {
     return {
       connected: false,
+      syncTableReady: false,
       projectId: SUPABASE_PROJECT_ID,
       url: SUPABASE_URL,
       message: err?.message || 'Erro de conexão com o Supabase'
@@ -410,9 +436,43 @@ Dra. Cibele Cristina — CRM-AC 1810 | RQE 1078`;
  * Script DDL de criação de tabelas para o SQL Editor do Supabase
  */
 export const SUPABASE_SQL_SCHEMA = `-- =======================================================
--- SCHEMA DRA. CIBELE CRISTINA (SUPABASE)
+-- SCHEMA CLÍNICA ELO — DRA. CIBELE CRISTINA (SUPABASE)
 -- Execute este script no SQL Editor do seu painel Supabase
+-- Habilita sincronização em tempo real entre todos os PCs e celulares
 -- =======================================================
+
+-- 0. TABELA PRINCIPAL DE SINCRONIZAÇÃO MULTI-DISPOSITIVOS (TEMPO REAL)
+-- Compartilha pacientes, prontuários, agendamentos, receitas, atestados,
+-- encaminhamentos, anexos, modelos e assinatura entre todos os computadores
+CREATE TABLE IF NOT EXISTS public.clinica_registros (
+  colecao TEXT NOT NULL,
+  registro_id TEXT NOT NULL,
+  dados JSONB NOT NULL,
+  deleted BOOLEAN DEFAULT false,
+  updated_at TIMESTAMPTZ DEFAULT now(),
+  PRIMARY KEY (colecao, registro_id)
+);
+
+CREATE INDEX IF NOT EXISTS idx_clinica_registros_colecao
+  ON public.clinica_registros (colecao);
+
+ALTER TABLE public.clinica_registros ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "Acesso completo clinica_registros" ON public.clinica_registros;
+CREATE POLICY "Acesso completo clinica_registros"
+  ON public.clinica_registros
+  FOR ALL
+  TO anon, authenticated
+  USING (true)
+  WITH CHECK (true);
+
+DO $$
+BEGIN
+  ALTER PUBLICATION supabase_realtime ADD TABLE public.clinica_registros;
+EXCEPTION
+  WHEN duplicate_object THEN NULL;
+  WHEN undefined_object THEN NULL;
+END $$;
 
 -- 1. TABELA DE PERFIS DE USUÁRIOS E PERMISSÕES
 CREATE TABLE IF NOT EXISTS public.perfis (
@@ -442,17 +502,6 @@ ALTER TABLE public.perfis ADD COLUMN IF NOT EXISTS cor TEXT DEFAULT '#1A3C34';
 ALTER TABLE public.perfis ADD COLUMN IF NOT EXISTS reset_token TEXT;
 ALTER TABLE public.perfis ADD COLUMN IF NOT EXISTS reset_token_expira TIMESTAMPTZ;
 ALTER TABLE public.perfis ADD COLUMN IF NOT EXISTS updated_at TIMESTAMPTZ DEFAULT now();
-
--- Inserção do Usuário Master e da Equipe
-INSERT INTO public.perfis (id, nome, email, senha, role, permissao_financeiro, permissao_agendar, permissao_confirmacao_amanha)
-VALUES 
-  ('perfil-master', 'Diretoria Executiva / Master', 'clienteboxplus@gmail.com', 'admin123', 'admin', true, true, true),
-  ('perfil-cibele', 'Dra. Cibele Cristina Cunha Brígido', 'cibele@dracibelecristina.med.br', 'cibele123', 'profissional', true, true, true),
-  ('perfil-secretaria', 'Recepção / Secretária Clínica', 'recepcao@dracibelecristina.med.br', 'recepcao123', 'secretaria', false, true, true)
-ON CONFLICT (id) DO UPDATE SET
-  email = EXCLUDED.email,
-  senha = EXCLUDED.senha,
-  updated_at = now();
 
 -- 2. TABELA DE PACIENTES
 CREATE TABLE IF NOT EXISTS public.pacientes (
@@ -544,11 +593,22 @@ ALTER TABLE public.prontuarios ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.prescricoes_emitidas ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.validacoes_atestados ENABLE ROW LEVEL SECURITY;
 
--- POLÍTICAS DE ACESSO LIVRE COM CHAVE PÚBLICA (ANON) PARA A CLÍNICA
-CREATE POLICY "Acesso completo anon perfis" ON public.perfis FOR ALL USING (true);
-CREATE POLICY "Acesso completo anon pacientes" ON public.pacientes FOR ALL USING (true);
-CREATE POLICY "Acesso completo anon agendamentos" ON public.agendamentos FOR ALL USING (true);
-CREATE POLICY "Acesso completo anon prontuarios" ON public.prontuarios FOR ALL USING (true);
-CREATE POLICY "Acesso completo anon prescricoes" ON public.prescricoes_emitidas FOR ALL USING (true);
-CREATE POLICY "Acesso completo anon atestados" ON public.validacoes_atestados FOR ALL USING (true);
+-- POLÍTICAS DE ACESSO (IDEMPOTENTES)
+DROP POLICY IF EXISTS "Acesso completo anon perfis" ON public.perfis;
+CREATE POLICY "Acesso completo anon perfis" ON public.perfis FOR ALL TO anon, authenticated USING (true) WITH CHECK (true);
+
+DROP POLICY IF EXISTS "Acesso completo anon pacientes" ON public.pacientes;
+CREATE POLICY "Acesso completo anon pacientes" ON public.pacientes FOR ALL TO anon, authenticated USING (true) WITH CHECK (true);
+
+DROP POLICY IF EXISTS "Acesso completo anon agendamentos" ON public.agendamentos;
+CREATE POLICY "Acesso completo anon agendamentos" ON public.agendamentos FOR ALL TO anon, authenticated USING (true) WITH CHECK (true);
+
+DROP POLICY IF EXISTS "Acesso completo anon prontuarios" ON public.prontuarios;
+CREATE POLICY "Acesso completo anon prontuarios" ON public.prontuarios FOR ALL TO anon, authenticated USING (true) WITH CHECK (true);
+
+DROP POLICY IF EXISTS "Acesso completo anon prescricoes" ON public.prescricoes_emitidas;
+CREATE POLICY "Acesso completo anon prescricoes" ON public.prescricoes_emitidas FOR ALL TO anon, authenticated USING (true) WITH CHECK (true);
+
+DROP POLICY IF EXISTS "Acesso completo anon atestados" ON public.validacoes_atestados;
+CREATE POLICY "Acesso completo anon atestados" ON public.validacoes_atestados FOR ALL TO anon, authenticated USING (true) WITH CHECK (true);
 `;

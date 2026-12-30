@@ -7,6 +7,8 @@ import {
   ValidacaoAtestado,
   PrescricaoTemplate,
   PrescricaoEmitida,
+  EncaminhamentoTemplate,
+  EncaminhamentoEmitido,
   School,
   SchoolStudent,
   NeuroAlert,
@@ -21,6 +23,17 @@ import {
 } from '../types/clinical';
 import { DOCTOR_INFO } from '../data/medicinarteData';
 import { MedicamentoPrescricao, TODOS_MEDICAMENTOS_BRASIL } from '../data/medicamentosBrasil';
+import { supabase } from './supabaseClient';
+
+export const CLINICAL_DB_SYNC_EVENT = 'clinical-db-synced';
+export type CloudSyncState = 'idle' | 'syncing' | 'connected' | 'table_missing' | 'error';
+
+export interface CloudSyncStatus {
+  state: CloudSyncState;
+  lastSyncedAt?: string;
+  message?: string;
+  pendingCount: number;
+}
 
 // Chaves de Armazenamento Local
 const STORAGE_KEYS = {
@@ -33,6 +46,9 @@ const STORAGE_KEYS = {
   VALIDACOES: 'cibele_db_validacoes_v1',
   TEMPLATES_PRESCRICAO: 'cibele_db_templates_prescricao_v1',
   PRESCRICOES_EMITIDAS: 'cibele_db_prescricoes_emitidas_v1',
+  TEMPLATES_ENCAMINHAMENTO: 'cibele_db_templates_encaminhamento_v1',
+  ENCAMINHAMENTOS_EMITIDOS: 'cibele_db_encaminhamentos_emitidos_v1',
+  ASSINATURA_MEDICA: 'cibele_db_assinatura_medica_v1',
   MEDICAMENTOS: 'cibele_db_medicamentos_brasil_v1',
   SCHOOLS: 'cibele_db_schools_v1',
   SCHOOL_STUDENTS: 'cibele_db_school_students_v1',
@@ -44,6 +60,65 @@ const STORAGE_KEYS = {
   AUTH_STATE: 'cibele_db_is_authenticated_v1',
   GSC: 'cibele_db_gsc_v1'
 };
+
+// Modelos Iniciais de Encaminhamento (Editáveis e Excluíveis pela Dra. Cibele)
+const INITIAL_ENCAMINHAMENTO_TEMPLATES: EncaminhamentoTemplate[] = [
+  {
+    id: 'enc-tmpl-cardio',
+    titulo: 'Cardiologia — Avaliação Cardiovascular / HAS',
+    especialidade_destino: 'Cardiologia',
+    prioridade: 'Eletivo / Rotina',
+    hipotese_diagnostica: 'Hipertensão Arterial Sistêmica / Estratificação de Risco Cardiovascular',
+    cids: ['I10 - Hipertensão essencial (primária)'],
+    descricao:
+      'Prezado(a) colega,\n\nEncaminho o(a) paciente acima identificado(a) para avaliação cardiológica especializada, estratificação de risco cardiovascular e parecer quanto à conduta terapêutica.\n\nHistórico clínico e achados relevantes:\n- Em acompanhamento ambulatorial regular na Medicina de Família e Comunidade.\n- Solicito avaliação especializada, realização de exames complementares pertinentes e contrarreferência para seguimento compartilhado.\n\nAgradeço a atenção e coloco-me à disposição para discussão do caso.',
+    created_at: new Date().toISOString()
+  },
+  {
+    id: 'enc-tmpl-ortopedia',
+    titulo: 'Ortopedia — Avaliação Articular / Joelho ou Mão',
+    especialidade_destino: 'Ortopedia e Traumatologia',
+    prioridade: 'Eletivo / Rotina',
+    hipotese_diagnostica: 'Osteoartrite / Dor Articular em Investigação',
+    cids: ['M17 - Gonartrose [artrose do joelho]'],
+    descricao:
+      'Prezado(a) colega,\n\nEncaminho o(a) paciente para avaliação ortopédica devido a quadro de dor articular com limitação funcional em acompanhamento clínico inicial.\n\nConduta prévia e solicitação:\n- Paciente orientado(a) quanto a medidas clínicas conservadoras.\n- Solicito avaliação especializada, definição de propedêutica complementar e parecer sobre necessidade de intervenção específica ou seguimento conjunto.\n\nGrata pela atenção.',
+    created_at: new Date().toISOString()
+  },
+  {
+    id: 'enc-tmpl-endocrino',
+    titulo: 'Endocrinologia — Diabetes Mellitus / Tireoide',
+    especialidade_destino: 'Endocrinologia e Metabologia',
+    prioridade: 'Eletivo / Rotina',
+    hipotese_diagnostica: 'Diabetes Mellitus tipo 2 / Alteração Endócrino-Metabólica',
+    cids: ['E11 - Diabetes mellitus não-insulino-dependente'],
+    descricao:
+      'Prezado(a) colega,\n\nEncaminho o(a) paciente para avaliação endocrinológica visando otimização do controle metabólico e parecer especializado.\n\nSolicito avaliação clínica, revisão terapêutica e contrarreferência para acompanhamento longitudinal compartilhado na Atenção Primária / Medicina de Família.\n\nAgradeço a colaboração.',
+    created_at: new Date().toISOString()
+  },
+  {
+    id: 'enc-tmpl-psico',
+    titulo: 'Psicologia — Acompanhamento Psicoterapêutico',
+    especialidade_destino: 'Psicologia Clínica',
+    prioridade: 'Eletivo / Rotina',
+    hipotese_diagnostica: 'Transtorno de Ansiedade / Sobrecarga Emocional',
+    cids: ['F41.1 - Ansiedade generalizada'],
+    descricao:
+      'Prezado(a) colega,\n\nEncaminho o(a) paciente para início de acompanhamento psicoterapêutico regular, como parte do plano de cuidado integral em saúde mental.\n\nO(a) paciente encontra-se em seguimento médico contínuo na Clínica Elo, com boa adesão às orientações. Coloco-me à disposição para alinhamento interdisciplinar do cuidado.\n\nAtenciosamente.',
+    created_at: new Date().toISOString()
+  },
+  {
+    id: 'enc-tmpl-fisio',
+    titulo: 'Fisioterapia — Reabilitação Musculoesquelética',
+    especialidade_destino: 'Fisioterapia',
+    prioridade: 'Eletivo / Rotina',
+    hipotese_diagnostica: 'Dor Musculoesquelética / Reabilitação Funcional',
+    cids: ['M54.5 - Dor lombar baixa'],
+    descricao:
+      'Prezado(a) colega,\n\nEncaminho o(a) paciente para avaliação fisioterapêutica e plano de reabilitação funcional (analgesia, fortalecimento muscular e melhora de amplitude de movimento).\n\nSolicito conduta conforme avaliação cinético-funcional individualizada e retorno com evolução para seguimento médico.\n\nAgradeço a parceria no cuidado.',
+    created_at: new Date().toISOString()
+  }
+];
 
 // Seed Inicial de Perfis
 const INITIAL_PERFIS: Perfil[] = [
@@ -691,8 +766,16 @@ const INITIAL_FINANCEIRO: DespesaOuReceita[] = [
   }
 ];
 
-// Classe Principal do Banco Clínico com regras de negócio
+// Classe Principal do Banco Clínico com regras de negócio e sincronização em nuvem (Supabase)
 class ClinicalDatabaseService {
+  private cloudSyncStatus: CloudSyncStatus = {
+    state: 'idle',
+    pendingCount: 0
+  };
+  private syncPromise: Promise<CloudSyncStatus> | null = null;
+  private realtimeUnsubscribers = 0;
+  private realtimeCleanup: (() => void) | null = null;
+
   private getStorage<T>(key: string, fallback: T): T {
     try {
       const data = localStorage.getItem(key);
@@ -713,6 +796,453 @@ class ClinicalDatabaseService {
     } catch (err) {
       console.error(`Erro ao persistir dados na chave ${key}:`, err);
     }
+  }
+
+  /** Gera ID numérico único e livre de colisão entre múltiplos computadores */
+  private generateUniqueNumericId(): number {
+    return Date.now() * 100 + Math.floor(Math.random() * 100);
+  }
+
+  getCloudSyncStatus(): CloudSyncStatus {
+    return { ...this.cloudSyncStatus };
+  }
+
+  private notifySyncListeners(): void {
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent(CLINICAL_DB_SYNC_EVENT, { detail: this.getCloudSyncStatus() }));
+    }
+  }
+
+  private isMissingTableError(error: any): boolean {
+    if (!error) return false;
+    const msg = String(error.message || '').toLowerCase();
+    return (
+      error.code === 'PGRST205' ||
+      error.code === '42P01' ||
+      msg.includes('clinica_registros') && (msg.includes('could not find') || msg.includes('does not exist'))
+    );
+  }
+
+  /** Envia um registro individual para a tabela clinica_registros no Supabase */
+  private pushRecordToCloud(
+    colecao: string,
+    registroId: string | number,
+    dados: any,
+    deleted: boolean = false
+  ): void {
+    if (typeof window === 'undefined') return;
+    const payload = {
+      colecao,
+      registro_id: String(registroId),
+      dados: dados ?? {},
+      deleted,
+      updated_at: new Date().toISOString()
+    };
+
+    void (async () => {
+      try {
+        const { error } = await supabase
+          .from('clinica_registros')
+          .upsert(payload, { onConflict: 'colecao,registro_id' });
+
+        if (error) {
+          if (this.isMissingTableError(error)) {
+            this.cloudSyncStatus = {
+              state: 'table_missing',
+              pendingCount: this.cloudSyncStatus.pendingCount + 1,
+              message: 'Tabela clinica_registros ainda não criada no Supabase.'
+            };
+            this.notifySyncListeners();
+          } else {
+            console.warn(`[CloudSync] Falha ao salvar ${colecao}#${registroId}:`, error.message);
+          }
+          return;
+        }
+
+        this.cloudSyncStatus = {
+          state: 'connected',
+          lastSyncedAt: new Date().toISOString(),
+          pendingCount: 0,
+          message: 'Sincronizado em tempo real com a nuvem.'
+        };
+        this.notifySyncListeners();
+      } catch (err) {
+        console.warn(`[CloudSync] Erro de rede ao salvar ${colecao}#${registroId}:`, err);
+      }
+    })();
+  }
+
+  /**
+   * Sincronização bidirecional completa com o Supabase (clinica_registros):
+   * - Baixa registros criados em outros PCs/celulares
+   * - Envia registros locais ainda não enviados (ex.: pacientes já cadastrados antes)
+   * - Resolve automaticamente conflitos de IDs sequenciais antigos (ex.: dois PCs que geraram ID #6)
+   */
+  async syncWithCloud(): Promise<CloudSyncStatus> {
+    if (typeof window === 'undefined') return this.getCloudSyncStatus();
+    if (this.syncPromise) return this.syncPromise;
+
+    this.syncPromise = (async () => {
+      const prevState = this.cloudSyncStatus.state;
+      this.cloudSyncStatus = {
+        ...this.cloudSyncStatus,
+        state: prevState === 'connected' ? 'connected' : 'syncing'
+      };
+
+      try {
+        const { data: rows, error } = await supabase
+          .from('clinica_registros')
+          .select('colecao, registro_id, dados, deleted, updated_at')
+          .limit(5000);
+
+        if (error) {
+          if (this.isMissingTableError(error)) {
+            this.cloudSyncStatus = {
+              state: 'table_missing',
+              pendingCount: 1,
+              message: 'Execute o Script SQL no Supabase (Perfis & Acessos → Banco de Dados) para ativar a sincronização entre computadores.'
+            };
+          } else {
+            this.cloudSyncStatus = {
+              state: 'error',
+              pendingCount: 1,
+              message: `Erro ao sincronizar com Supabase: ${error.message}`
+            };
+          }
+          this.notifySyncListeners();
+          return this.getCloudSyncStatus();
+        }
+
+        const grouped = new Map<string, Map<string, { dados: any; deleted: boolean; updated_at: string }>>();
+        for (const row of rows || []) {
+          if (!grouped.has(row.colecao)) {
+            grouped.set(row.colecao, new Map());
+          }
+          grouped.get(row.colecao)!.set(String(row.registro_id), {
+            dados: row.dados,
+            deleted: Boolean(row.deleted),
+            updated_at: row.updated_at || ''
+          });
+        }
+
+        const rowsToPush: Array<{ colecao: string; registro_id: string; dados: any; deleted: boolean; updated_at: string }> = [];
+        const nowIso = new Date().toISOString();
+        let localChanged = false;
+
+        // 1. PACIENTES (com proteção contra colisão de IDs sequenciais antigos entre PCs diferentes)
+        const remotePacMap = grouped.get('pacientes') || new Map();
+        const localPacs = this.getPacientes();
+        const pacIdRemap = new Map<number, number>();
+        const mergedPacMap = new Map<number, Paciente>();
+
+        // Primeiro carrega todos os pacientes remotos ativos
+        remotePacMap.forEach((entry, idStr) => {
+          if (entry.deleted || !entry.dados) return;
+          const p = entry.dados as Paciente;
+          const numId = Number(p.id ?? idStr);
+          if (!Number.isNaN(numId)) {
+            mergedPacMap.set(numId, { ...p, id: numId });
+          }
+        });
+
+        // Mescla pacientes locais
+        for (const lp of localPacs) {
+          const remoteEntry = remotePacMap.get(String(lp.id));
+          if (remoteEntry?.deleted) continue;
+
+          if (!remoteEntry) {
+            // Paciente só existe neste PC (ex: Getúlio ou paciente da outra Dra.) → sobe para nuvem!
+            mergedPacMap.set(lp.id, lp);
+            rowsToPush.push({
+              colecao: 'pacientes',
+              registro_id: String(lp.id),
+              dados: lp,
+              deleted: false,
+              updated_at: lp.created_at || nowIso
+            });
+          } else {
+            const rp = remoteEntry.dados as Paciente;
+            const samePerson =
+              (rp.nome || '').trim().toLowerCase() === (lp.nome || '').trim().toLowerCase() ||
+              (rp.cpf && lp.cpf && rp.cpf.replace(/\D/g, '') === lp.cpf.replace(/\D/g, ''));
+
+            if (!samePerson && lp.id < 1000000) {
+              // Dois PCs criaram pacientes DIFERENTES com o mesmo ID sequencial antigo (ex.: ID #6)
+              // Reatribui um ID único ao paciente local e atualiza referências locais para não perder NENHUM!
+              const newUniqueId = this.generateUniqueNumericId();
+              pacIdRemap.set(lp.id, newUniqueId);
+              const remappedPac: Paciente = { ...lp, id: newUniqueId };
+              mergedPacMap.set(newUniqueId, remappedPac);
+              rowsToPush.push({
+                colecao: 'pacientes',
+                registro_id: String(newUniqueId),
+                dados: remappedPac,
+                deleted: false,
+                updated_at: lp.created_at || nowIso
+              });
+              localChanged = true;
+            }
+          }
+        }
+
+        const finalPacientes = Array.from(mergedPacMap.values()).sort(
+          (a, b) => new Date(b.created_at || 0).getTime() - new Date(a.created_at || 0).getTime()
+        );
+        if (JSON.stringify(finalPacientes) !== JSON.stringify(localPacs)) {
+          this.setStorage(STORAGE_KEYS.PACIENTES, finalPacientes);
+          localChanged = true;
+        }
+
+        // Helper para aplicar remap de paciente_id se algum ID antigo foi reatribuído
+        const remapPacienteRef = <T extends { paciente_id?: number }>(item: T): T => {
+          if (item.paciente_id !== undefined && pacIdRemap.has(item.paciente_id)) {
+            return { ...item, paciente_id: pacIdRemap.get(item.paciente_id)! };
+          }
+          return item;
+        };
+
+        // Helper genérico para mesclar coleções com IDs numéricos ou string
+        const mergeCollection = <T extends { id: string | number; created_at?: string; data_upload?: string }>(
+          colecao: string,
+          storageKey: string,
+          localItems: T[],
+          options?: {
+            numericId?: boolean;
+            hasPacienteRef?: boolean;
+            sortDescBy?: (item: T) => number;
+          }
+        ) => {
+          const remoteMap = grouped.get(colecao) || new Map();
+          const mergedMap = new Map<string, T>();
+
+          remoteMap.forEach((entry, idStr) => {
+            if (entry.deleted || !entry.dados) return;
+            mergedMap.set(idStr, entry.dados as T);
+          });
+
+          for (const rawItem of localItems) {
+            const item = options?.hasPacienteRef ? (remapPacienteRef(rawItem as any) as T) : rawItem;
+            const idKey = String(item.id);
+            const remoteEntry = remoteMap.get(idKey);
+            if (remoteEntry?.deleted) continue;
+
+            if (!remoteEntry) {
+              mergedMap.set(idKey, item);
+              rowsToPush.push({
+                colecao,
+                registro_id: idKey,
+                dados: item,
+                deleted: false,
+                updated_at: item.created_at || item.data_upload || nowIso
+              });
+            } else if (options?.numericId && Number(item.id) < 1000000) {
+              // Evita colisão de evoluções/agendamentos com IDs sequenciais antigos entre PCs
+              const rItem = remoteEntry.dados as any;
+              const sameRecord =
+                String(rItem?.created_at || '') === String((item as any)?.created_at || '') &&
+                Number(rItem?.paciente_id || 0) === Number((item as any)?.paciente_id || 0);
+
+              if (!sameRecord && Number((item as any)?.paciente_id || 0) !== Number(rItem?.paciente_id || 0)) {
+                const newId = this.generateUniqueNumericId();
+                const remappedItem = { ...item, id: newId } as T;
+                mergedMap.set(String(newId), remappedItem);
+                rowsToPush.push({
+                  colecao,
+                  registro_id: String(newId),
+                  dados: remappedItem,
+                  deleted: false,
+                  updated_at: item.created_at || nowIso
+                });
+                localChanged = true;
+              }
+            }
+          }
+
+          const mergedList = Array.from(mergedMap.values());
+          if (options?.sortDescBy) {
+            mergedList.sort((a, b) => options.sortDescBy!(b) - options.sortDescBy!(a));
+          }
+
+          if (JSON.stringify(mergedList) !== JSON.stringify(localItems)) {
+            this.setStorage(storageKey, mergedList);
+            localChanged = true;
+          }
+        };
+
+        // 2. PRONTUÁRIOS SOAP
+        mergeCollection<ProntuarioRegistro>('prontuarios', STORAGE_KEYS.PRONTUARIOS, this.getProntuarios(), {
+          numericId: true,
+          hasPacienteRef: true,
+          sortDescBy: (p) => new Date(p.created_at || 0).getTime()
+        });
+
+        // 3. AGENDAMENTOS
+        mergeCollection<Agendamento>('agendamentos', STORAGE_KEYS.AGENDAMENTOS, this.getAgendamentos(), {
+          numericId: true,
+          hasPacienteRef: true,
+          sortDescBy: (a) => new Date(a.data_inicio || 0).getTime()
+        });
+
+        // 4. ANEXOS
+        mergeCollection<AnexoProntuario>('anexos', STORAGE_KEYS.ANEXOS, this.getAnexos(), {
+          hasPacienteRef: true,
+          sortDescBy: (a) => new Date(a.data_upload || 0).getTime()
+        });
+
+        // 5. ATESTADOS / VALIDAÇÕES
+        mergeCollection<ValidacaoAtestado>('validacoes', STORAGE_KEYS.VALIDACOES, this.getValidacoes(), {
+          sortDescBy: (v) => new Date(v.created_at || 0).getTime()
+        });
+
+        // 6. PRESCRIÇÕES EMITIDAS & MODELOS
+        mergeCollection<PrescricaoEmitida>('prescricoes_emitidas', STORAGE_KEYS.PRESCRICOES_EMITIDAS, this.getPrescricoesEmitidas(), {
+          sortDescBy: (p) => new Date(p.created_at || 0).getTime()
+        });
+        mergeCollection<PrescricaoTemplate>('templates_prescricao', STORAGE_KEYS.TEMPLATES_PRESCRICAO, this.getPrescricaoTemplates(), {
+          sortDescBy: (t) => new Date(t.created_at || 0).getTime()
+        });
+
+        // 7. ENCAMINHAMENTOS EMITIDOS & MODELOS
+        mergeCollection<EncaminhamentoEmitido>('encaminhamentos_emitidos', STORAGE_KEYS.ENCAMINHAMENTOS_EMITIDOS, this.getEncaminhamentosEmitidos(), {
+          hasPacienteRef: true,
+          sortDescBy: (e) => new Date(e.created_at || 0).getTime()
+        });
+        mergeCollection<EncaminhamentoTemplate>('templates_encaminhamento', STORAGE_KEYS.TEMPLATES_ENCAMINHAMENTO, this.getEncaminhamentoTemplates(), {
+          sortDescBy: (t) => new Date(t.created_at || 0).getTime()
+        });
+
+        // 8. FINANCEIRO
+        mergeCollection<DespesaOuReceita>('financeiro', STORAGE_KEYS.FINANCEIRO, this.getFinanceiro(), {
+          sortDescBy: (f) => new Date(f.data || 0).getTime()
+        });
+
+        // 9. ASSINATURA DIGITALIZADA DA DRA. CIBELE
+        const configMap = grouped.get('config');
+        const remoteSig = configMap?.get('assinatura_medica')?.dados?.dataUrl as string | undefined;
+        const localSig = this.getDoctorSignature();
+        if (remoteSig && !localSig) {
+          this.setStorage(STORAGE_KEYS.ASSINATURA_MEDICA, remoteSig);
+          localChanged = true;
+        } else if (localSig && !remoteSig) {
+          rowsToPush.push({
+            colecao: 'config',
+            registro_id: 'assinatura_medica',
+            dados: { dataUrl: localSig },
+            deleted: false,
+            updated_at: nowIso
+          });
+        }
+
+        // Envia em lotes todos os registros locais pendentes para o Supabase
+        if (rowsToPush.length > 0) {
+          const chunkSize = 50;
+          for (let i = 0; i < rowsToPush.length; i += chunkSize) {
+            const batch = rowsToPush.slice(i, i + chunkSize);
+            const { error: pushErr } = await supabase
+              .from('clinica_registros')
+              .upsert(batch, { onConflict: 'colecao,registro_id' });
+            if (pushErr) {
+              console.warn('[CloudSync] Aviso ao enviar lote:', pushErr.message);
+            }
+          }
+        }
+
+        this.cloudSyncStatus = {
+          state: 'connected',
+          lastSyncedAt: new Date().toISOString(),
+          pendingCount: 0,
+          message: 'Dados clínicos sincronizados com a nuvem.'
+        };
+        if (localChanged || prevState !== 'connected') {
+          this.notifySyncListeners();
+        }
+        return this.getCloudSyncStatus();
+      } catch (err: any) {
+        this.cloudSyncStatus = {
+          state: 'error',
+          pendingCount: 1,
+          message: err?.message || 'Erro de conexão com a nuvem.'
+        };
+        this.notifySyncListeners();
+        return this.getCloudSyncStatus();
+      } finally {
+        this.syncPromise = null;
+      }
+    })();
+
+    return this.syncPromise;
+  }
+
+  /** Inicia sincronização automática em tempo real (Realtime + foco de aba + intervalo de segurança) */
+  startCloudRealtimeSync(): () => void {
+    if (typeof window === 'undefined') return () => {};
+
+    this.realtimeUnsubscribers += 1;
+    if (this.realtimeCleanup) {
+      void this.syncWithCloud();
+      return () => {
+        this.realtimeUnsubscribers = Math.max(0, this.realtimeUnsubscribers - 1);
+        if (this.realtimeUnsubscribers === 0 && this.realtimeCleanup) {
+          this.realtimeCleanup();
+          this.realtimeCleanup = null;
+        }
+      };
+    }
+
+    // Sincronização inicial imediata
+    void this.syncWithCloud();
+
+    // Debounce para reagir a eventos Realtime sem tempestade de requisições
+    let realtimeTimer: number | null = null;
+    const scheduleSync = () => {
+      if (realtimeTimer) window.clearTimeout(realtimeTimer);
+      realtimeTimer = window.setTimeout(() => {
+        void this.syncWithCloud();
+      }, 450);
+    };
+
+    const channel = supabase
+      .channel('clinica-registros-live')
+      .on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: 'clinica_registros' },
+        () => {
+          scheduleSync();
+        }
+      )
+      .subscribe();
+
+    const handleFocus = () => {
+      if (document.visibilityState === 'visible') {
+        void this.syncWithCloud();
+      }
+    };
+
+    window.addEventListener('focus', handleFocus);
+    document.addEventListener('visibilitychange', handleFocus);
+
+    // Fallback de polling leve a cada 20s caso o Realtime não esteja ativo no projeto
+    const intervalId = window.setInterval(() => {
+      if (document.visibilityState === 'visible' && this.cloudSyncStatus.state !== 'table_missing') {
+        void this.syncWithCloud();
+      }
+    }, 20000);
+
+    this.realtimeCleanup = () => {
+      if (realtimeTimer) window.clearTimeout(realtimeTimer);
+      window.removeEventListener('focus', handleFocus);
+      document.removeEventListener('visibilitychange', handleFocus);
+      window.clearInterval(intervalId);
+      void supabase.removeChannel(channel);
+    };
+
+    return () => {
+      this.realtimeUnsubscribers = Math.max(0, this.realtimeUnsubscribers - 1);
+      if (this.realtimeUnsubscribers === 0 && this.realtimeCleanup) {
+        this.realtimeCleanup();
+        this.realtimeCleanup = null;
+      }
+    };
   }
 
   // --- SESSÃO E AUTENTICAÇÃO DO USUÁRIO ---
@@ -1168,11 +1698,12 @@ class ClinicalDatabaseService {
       if (idx !== -1) {
         pacientes[idx] = { ...pacientes[idx], ...paciente };
         this.setStorage(STORAGE_KEYS.PACIENTES, pacientes);
+        this.pushRecordToCloud('pacientes', pacientes[idx].id, pacientes[idx]);
         return pacientes[idx];
       }
     }
-    // Novo paciente
-    const newId = pacientes.length > 0 ? Math.max(...pacientes.map(p => p.id)) + 1 : 1;
+    // Novo paciente com ID único livre de colisão entre computadores
+    const newId = this.generateUniqueNumericId();
     const newPaciente: Paciente = {
       ...paciente,
       id: newId,
@@ -1180,6 +1711,7 @@ class ClinicalDatabaseService {
     };
     pacientes.unshift(newPaciente);
     this.setStorage(STORAGE_KEYS.PACIENTES, pacientes);
+    this.pushRecordToCloud('pacientes', newPaciente.id, newPaciente);
     return newPaciente;
   }
 
@@ -1323,6 +1855,7 @@ class ClinicalDatabaseService {
         saved = { ...agendamentos[idx], ...agendamento };
         agendamentos[idx] = saved;
         this.setStorage(STORAGE_KEYS.AGENDAMENTOS, agendamentos);
+        this.pushRecordToCloud('agendamentos', saved.id, saved);
 
         // REGRA DE NEGÓCIO 4: Se o status mudou para 'Presenca', aciona evolução clínica automática
         if (oldStatus !== 'Presenca' && saved.status === 'Presenca') {
@@ -1333,10 +1866,11 @@ class ClinicalDatabaseService {
       }
     }
 
-    const newId = agendamentos.length > 0 ? Math.max(...agendamentos.map(a => a.id)) + 1 : 101;
+    const newId = this.generateUniqueNumericId();
     saved = { ...agendamento, id: newId };
     agendamentos.push(saved);
     this.setStorage(STORAGE_KEYS.AGENDAMENTOS, agendamentos);
+    this.pushRecordToCloud('agendamentos', saved.id, saved);
 
     if (saved.status === 'Presenca') {
       this.triggerEvolucaoAutomatica(saved);
@@ -1350,6 +1884,7 @@ class ClinicalDatabaseService {
     const filtered = agendamentos.filter(a => a.id !== agendamentoId);
     if (filtered.length !== agendamentos.length) {
       this.setStorage(STORAGE_KEYS.AGENDAMENTOS, filtered);
+      this.pushRecordToCloud('agendamentos', agendamentoId, { id: agendamentoId }, true);
       const active = this.getActiveUser();
       this.logAuditoria({
         usuario_id: active.id,
@@ -1371,7 +1906,7 @@ class ClinicalDatabaseService {
     const descricaoPadrao = `[REGISTRO DE ATENDIMENTO - EVOLUÇÃO CLÍNICA]\nData: ${dataFormatada} | Horário: ${horaFormatada}\nProfissional: ${agendamento.profissional_nome}\nLocal: Sala ${agendamento.sala_id} - Atendimento Clínico Presencial\nServiço: ${agendamento.servico_nome || 'Consulta Médica'}\nForma de Pagamento: ${agendamento.forma_pagamento} (R$ ${agendamento.valor_atendimento.toFixed(2)})\n\nQueixa Principal & Evolução:\nPaciente compareceu ao atendimento no horário agendado. Realizada escuta ativa e exame físico direcionado. Conduta pactuada em conjunto com plano de cuidado por escrito.`;
 
     const prontuarios = this.getProntuarios();
-    const newProntuarioId = prontuarios.length > 0 ? Math.max(...prontuarios.map(p => p.id)) + 1 : 1;
+    const newProntuarioId = this.generateUniqueNumericId();
 
     const novoRegistro: ProntuarioRegistro = {
       id: newProntuarioId,
@@ -1384,6 +1919,7 @@ class ClinicalDatabaseService {
 
     prontuarios.unshift(novoRegistro);
     this.setStorage(STORAGE_KEYS.PRONTUARIOS, prontuarios);
+    this.pushRecordToCloud('prontuarios', novoRegistro.id, novoRegistro);
   }
 
   // REGRA DE NEGÓCIO 5: Confirmação Automática via WhatsApp para amanhã (ou segunda-feira se for sexta-feira)
@@ -1445,10 +1981,11 @@ class ClinicalDatabaseService {
       if (idx !== -1) {
         prontuarios[idx] = { ...prontuarios[idx], ...registro };
         this.setStorage(STORAGE_KEYS.PRONTUARIOS, prontuarios);
+        this.pushRecordToCloud('prontuarios', prontuarios[idx].id, prontuarios[idx]);
         return prontuarios[idx];
       }
     }
-    const newId = prontuarios.length > 0 ? Math.max(...prontuarios.map(p => p.id)) + 1 : 1;
+    const newId = this.generateUniqueNumericId();
     const novo: ProntuarioRegistro = {
       ...registro,
       id: newId,
@@ -1457,6 +1994,7 @@ class ClinicalDatabaseService {
     };
     prontuarios.unshift(novo);
     this.setStorage(STORAGE_KEYS.PRONTUARIOS, prontuarios);
+    this.pushRecordToCloud('prontuarios', novo.id, novo);
 
     // Registra Trilha de Auditoria
     const active = this.getActiveUser();
@@ -1498,6 +2036,7 @@ class ClinicalDatabaseService {
     }
     prontuarios[idx].adendos!.push(adendo);
     this.setStorage(STORAGE_KEYS.PRONTUARIOS, prontuarios);
+    this.pushRecordToCloud('prontuarios', prontuarios[idx].id, prontuarios[idx]);
 
     const active = this.getActiveUser();
     this.logAuditoria({
@@ -1530,6 +2069,7 @@ class ClinicalDatabaseService {
     };
     list.unshift(novo);
     this.setStorage(STORAGE_KEYS.ANEXOS, list);
+    this.pushRecordToCloud('anexos', novo.id, novo);
 
     const active = this.getActiveUser();
     this.logAuditoria({
@@ -1549,6 +2089,7 @@ class ClinicalDatabaseService {
     const target = list.find(a => a.id === id);
     const filtered = list.filter(a => a.id !== id);
     this.setStorage(STORAGE_KEYS.ANEXOS, filtered);
+    this.pushRecordToCloud('anexos', id, { id }, true);
 
     if (target) {
       const active = this.getActiveUser();
@@ -1640,6 +2181,7 @@ class ClinicalDatabaseService {
       if (idx !== -1) {
         templates[idx] = { ...templates[idx], ...template };
         this.setStorage(STORAGE_KEYS.TEMPLATES_PRESCRICAO, templates);
+        this.pushRecordToCloud('templates_prescricao', templates[idx].id, templates[idx]);
         return templates[idx];
       }
     }
@@ -1651,12 +2193,14 @@ class ClinicalDatabaseService {
     };
     templates.unshift(novo);
     this.setStorage(STORAGE_KEYS.TEMPLATES_PRESCRICAO, templates);
+    this.pushRecordToCloud('templates_prescricao', novo.id, novo);
     return novo;
   }
 
   deletePrescricaoTemplate(id: string): void {
     const templates = this.getPrescricaoTemplates().filter(t => t.id !== id);
     this.setStorage(STORAGE_KEYS.TEMPLATES_PRESCRICAO, templates);
+    this.pushRecordToCloud('templates_prescricao', id, { id }, true);
   }
 
   // Prescrições Emitidas
@@ -1673,7 +2217,79 @@ class ClinicalDatabaseService {
     };
     emitidas.unshift(nova);
     this.setStorage(STORAGE_KEYS.PRESCRICOES_EMITIDAS, emitidas);
+    this.pushRecordToCloud('prescricoes_emitidas', nova.id, nova);
     return nova;
+  }
+
+  // --- ENCAMINHAMENTOS MÉDICOS & MODELOS SALVOS ---
+  getEncaminhamentoTemplates(): EncaminhamentoTemplate[] {
+    return this.getStorage<EncaminhamentoTemplate[]>(
+      STORAGE_KEYS.TEMPLATES_ENCAMINHAMENTO,
+      INITIAL_ENCAMINHAMENTO_TEMPLATES
+    );
+  }
+
+  saveEncaminhamentoTemplate(
+    template: Omit<EncaminhamentoTemplate, 'id' | 'created_at'> & { id?: string }
+  ): EncaminhamentoTemplate {
+    const templates = this.getEncaminhamentoTemplates();
+    if (template.id) {
+      const idx = templates.findIndex((t) => t.id === template.id);
+      if (idx !== -1) {
+        templates[idx] = { ...templates[idx], ...template };
+        this.setStorage(STORAGE_KEYS.TEMPLATES_ENCAMINHAMENTO, templates);
+        this.pushRecordToCloud('templates_encaminhamento', templates[idx].id, templates[idx]);
+        return templates[idx];
+      }
+    }
+    const novo: EncaminhamentoTemplate = {
+      ...template,
+      id: `enc-tmpl-${Date.now()}`,
+      created_at: new Date().toISOString()
+    };
+    templates.unshift(novo);
+    this.setStorage(STORAGE_KEYS.TEMPLATES_ENCAMINHAMENTO, templates);
+    this.pushRecordToCloud('templates_encaminhamento', novo.id, novo);
+    return novo;
+  }
+
+  deleteEncaminhamentoTemplate(id: string): void {
+    const templates = this.getEncaminhamentoTemplates().filter((t) => t.id !== id);
+    this.setStorage(STORAGE_KEYS.TEMPLATES_ENCAMINHAMENTO, templates);
+    this.pushRecordToCloud('templates_encaminhamento', id, { id }, true);
+  }
+
+  getEncaminhamentosEmitidos(): EncaminhamentoEmitido[] {
+    return this.getStorage<EncaminhamentoEmitido[]>(STORAGE_KEYS.ENCAMINHAMENTOS_EMITIDOS, []);
+  }
+
+  getEncaminhamentosByPaciente(pacienteId: number): EncaminhamentoEmitido[] {
+    return this.getEncaminhamentosEmitidos().filter((e) => e.paciente_id === pacienteId);
+  }
+
+  saveEncaminhamentoEmitido(
+    encaminhamento: Omit<EncaminhamentoEmitido, 'id' | 'created_at'>
+  ): EncaminhamentoEmitido {
+    const emitidos = this.getEncaminhamentosEmitidos();
+    const novo: EncaminhamentoEmitido = {
+      ...encaminhamento,
+      id: `enc-${Date.now()}`,
+      created_at: new Date().toISOString()
+    };
+    emitidos.unshift(novo);
+    this.setStorage(STORAGE_KEYS.ENCAMINHAMENTOS_EMITIDOS, emitidos);
+    this.pushRecordToCloud('encaminhamentos_emitidos', novo.id, novo);
+    return novo;
+  }
+
+  // --- ASSINATURA DIGITALIZADA PERSISTENTE DA DRA. CIBELE ---
+  getDoctorSignature(): string {
+    return this.getStorage<string>(STORAGE_KEYS.ASSINATURA_MEDICA, '');
+  }
+
+  saveDoctorSignature(dataUrl: string): void {
+    this.setStorage(STORAGE_KEYS.ASSINATURA_MEDICA, dataUrl);
+    this.pushRecordToCloud('config', 'assinatura_medica', { dataUrl });
   }
 
   // --- VALIDAÇÃO PÚBLICA DE ATESTADOS & QR CODE ---
@@ -1711,6 +2327,7 @@ class ClinicalDatabaseService {
     const validacoes = this.getValidacoes();
     validacoes.unshift(nova);
     this.setStorage(STORAGE_KEYS.VALIDACOES, validacoes);
+    this.pushRecordToCloud('validacoes', nova.id, nova);
 
     // Sincronização imediata com a API do servidor para que qualquer leitor de QR Code ou celular valide publicamente
     if (typeof window !== 'undefined') {
@@ -1788,6 +2405,7 @@ class ClinicalDatabaseService {
     };
     list.unshift(novo);
     this.setStorage(STORAGE_KEYS.FINANCEIRO, list);
+    this.pushRecordToCloud('financeiro', novo.id, novo);
     return novo;
   }
 

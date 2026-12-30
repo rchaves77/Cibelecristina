@@ -10,7 +10,7 @@ import {
   ExternalLink,
   CheckCircle2
 } from 'lucide-react';
-import { clinicalDb } from '../../services/clinicalDatabase';
+import { clinicalDb, CLINICAL_DB_SYNC_EVENT } from '../../services/clinicalDatabase';
 import { Paciente, ValidacaoAtestado } from '../../types/clinical';
 import { SignatureCanvas } from '../../components/SignatureCanvas';
 import { CidAutocompleteInput } from '../../components/common/CidAutocompleteInput';
@@ -41,10 +41,15 @@ export const AtestadosPage: React.FC = () => {
   const [horarioSaida, setHorarioSaida] = useState('10:00');
 
   useEffect(() => {
-    const pList = clinicalDb.getPacientes();
-    setPacientes(pList);
-    if (pList.length > 0) setSelectedPacienteId(pList[0].id);
-    setValidacoesRecentes(clinicalDb.getValidacoes());
+    const syncLocalState = () => {
+      const pList = clinicalDb.getPacientes();
+      setPacientes(pList);
+      setSelectedPacienteId((prev) => (prev && pList.some((p) => p.id === prev) ? prev : pList[0]?.id || 0));
+      setValidacoesRecentes(clinicalDb.getValidacoes());
+    };
+    syncLocalState();
+    window.addEventListener(CLINICAL_DB_SYNC_EVENT, syncLocalState);
+    return () => window.removeEventListener(CLINICAL_DB_SYNC_EVENT, syncLocalState);
   }, []);
 
   const getNomePacienteFinal = () => {

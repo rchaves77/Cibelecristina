@@ -10,7 +10,7 @@ import {
   ArrowDownRight,
   Plus
 } from 'lucide-react';
-import { clinicalDb } from '../../services/clinicalDatabase';
+import { clinicalDb, CLINICAL_DB_SYNC_EVENT } from '../../services/clinicalDatabase';
 import { Agendamento } from '../../types/clinical';
 
 export const FinanceiroPage: React.FC = () => {
@@ -18,7 +18,10 @@ export const FinanceiroPage: React.FC = () => {
   const [filtroMes, setFiltroMes] = useState<'este_mes' | 'todos'>('este_mes');
 
   useEffect(() => {
-    setAgendamentos(clinicalDb.getAgendamentos());
+    const syncLocalState = () => setAgendamentos(clinicalDb.getAgendamentos());
+    syncLocalState();
+    window.addEventListener(CLINICAL_DB_SYNC_EVENT, syncLocalState);
+    return () => window.removeEventListener(CLINICAL_DB_SYNC_EVENT, syncLocalState);
   }, []);
 
   const atendimentosValidos = agendamentos.filter(a => a.status !== 'Cancelado');

@@ -28,6 +28,7 @@ import {
   X,
   Key
 } from 'lucide-react';
+import { useLocation } from 'react-router-dom';
 import { clinicalDb } from '../../services/clinicalDatabase';
 import { Perfil, GoogleSearchConsoleConfig } from '../../types/clinical';
 import { DOCTOR_INFO } from '../../data/medicinarteData';
@@ -46,7 +47,15 @@ import { SegurancaLgpdTab } from '../../components/sistema/SegurancaLgpdTab';
 import { AuditoriaTab } from '../../components/sistema/AuditoriaTab';
 
 export const PermissoesPage: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<'perfis' | 'seguranca-lgpd' | 'auditoria' | 'gsc' | 'supabase'>('perfis');
+  const location = useLocation();
+  const [activeTab, setActiveTab] = useState<'perfis' | 'seguranca-lgpd' | 'auditoria' | 'gsc' | 'supabase'>(() => {
+    const params = new URLSearchParams(location.search);
+    const tabParam = params.get('tab');
+    if (tabParam === 'supabase' || tabParam === 'gsc' || tabParam === 'auditoria' || tabParam === 'seguranca-lgpd') {
+      return tabParam;
+    }
+    return 'perfis';
+  });
   const [perfis, setPerfis] = useState<Perfil[]>([]);
   const [selectedPerfil, setSelectedPerfil] = useState<Perfil | null>(null);
   const [permissaoFeedback, setPermissaoFeedback] = useState<string | null>(null);
@@ -54,11 +63,14 @@ export const PermissoesPage: React.FC = () => {
   // Estados do Supabase Cloud
   const [supabaseStatus, setSupabaseStatus] = useState<{
     connected: boolean;
+    syncTableReady: boolean;
     message: string;
     latencyMs?: number;
     testedAt?: string;
   } | null>(null);
   const [testingSupabase, setTestingSupabase] = useState(false);
+  const [syncingCloud, setSyncingCloud] = useState(false);
+  const [cloudSyncFeedback, setCloudSyncFeedback] = useState<{ type: 'success' | 'warning'; msg: string } | null>(null);
   const [copiedSql, setCopiedSql] = useState(false);
   const [backupFeedback, setBackupFeedback] = useState('');
 
@@ -151,6 +163,15 @@ export const PermissoesPage: React.FC = () => {
     }
   }, [selectedPerfil?.id]);
 
+  // Atualiza aba se a URL mudar (ex: vindo do aviso de ativação da sincronização)
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const tabParam = params.get('tab');
+    if (tabParam === 'supabase' || tabParam === 'gsc' || tabParam === 'auditoria' || tabParam === 'seguranca-lgpd' || tabParam === 'perfis') {
+      setActiveTab(tabParam);
+    }
+  }, [location.search]);
+
   // --- SUPABASE CLOUD HANDLERS ---
   const handleTestSupabase = async () => {
     setTestingSupabase(true);
@@ -160,6 +181,39 @@ export const PermissoesPage: React.FC = () => {
       testedAt: new Date().toLocaleTimeString('pt-BR')
     });
     setTestingSupabase(false);
+  };
+
+  const handleSyncCloudNow = async () => {
+    setSyncingCloud(true);
+    setCloudSyncFeedback(null);
+    try {
+      const syncResult = await clinicalDb.syncWithCloud();
+      const conn = await testSupabaseConnection();
+      setSupabaseStatus({
+        ...conn,
+        testedAt: new Date().toLocaleTimeString('pt-BR')
+      });
+
+      if (syncResult.state === 'connected') {
+        const totalPacientes = clinicalDb.getPacientes().length;
+        setCloudSyncFeedback({
+          type: 'success',
+          msg: `Sincronização concluída! ${totalPacientes} paciente(s), prontuários, agendas e encaminhamentos agora estão compartilhados na nuvem entre todos os computadores.`
+        });
+      } else if (syncResult.state === 'table_missing') {
+        setCloudSyncFeedback({
+          type: 'warning',
+          msg: 'A tabela clinica_registros ainda não foi executada no Supabase. Copie o Script SQL abaixo, cole no SQL Editor e clique em "Run", depois clique em "Sincronizar Agora".'
+        });
+      } else {
+        setCloudSyncFeedback({
+          type: 'warning',
+          msg: syncResult.message || 'Não foi possível sincronizar agora. Verifique a conexão e tente novamente.'
+        });
+      }
+    } finally {
+      setSyncingCloud(false);
+    }
   };
 
   const handleCopySql = () => {
@@ -1785,18 +1839,45 @@ export const PermissoesPage: React.FC = () => {
                     <h3 className="font-serif font-bold text-lg text-stone-900">
                       Banco de Dados em Nuvem
                     </h3>
-                    <span className="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-semibold">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                      Conectado
-                    </span>
+                    {supabaseStatus ? (
+                      supabaseStatus.connected && supabaseStatus.syncTableReady ? (
+                        <span className="inline-flex items-center gap-1 text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-semibold">
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                          Sincronização Multi-PC Ativa
+                        </span>
+                      ) : supabaseStatus.connected ? (
+                        <span className="inline-flex items-center gap-1 text-[11px] px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 font-semibold border border-amber-300">
+                          <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse" />
+                          Tabela Pendente (Execute o SQL abaixo)
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center gap-1 text-[11px] px-2.5 py-0.5 rounded-full bg-red-100 text-red-800 font-semibold">
+                          Sem Conexão
+                        </span>
+                      )
+                    ) : (
+                      <span className="inline-flex items-center gap-1 text-[11px] px-2.5 py-0.5 rounded-full bg-stone-100 text-stone-600 font-semibold">
+                        Verificando...
+                      </span>
+                    )}
                   </div>
                   <p className="text-xs text-stone-500 mt-0.5">
-                    Banco de dados relacional PostgreSQL e autenticação na nuvem para a clínica
+                    Sincronização em tempo real de pacientes, prontuários, agendas, encaminhamentos e receitas entre todos os computadores da clínica
                   </p>
                 </div>
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handleSyncCloudNow}
+                  disabled={syncingCloud}
+                  className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold transition-colors shadow-sm cursor-pointer disabled:opacity-50"
+                >
+                  <RefreshCw size={14} className={syncingCloud ? 'animate-spin' : ''} />
+                  <span>{syncingCloud ? 'Sincronizando...' : 'Sincronizar Agora'}</span>
+                </button>
+
                 <button
                   type="button"
                   onClick={handleTestSupabase}
@@ -1818,6 +1899,23 @@ export const PermissoesPage: React.FC = () => {
                 </a>
               </div>
             </div>
+
+            {cloudSyncFeedback && (
+              <div
+                className={`p-3.5 rounded-xl text-xs font-medium flex items-start gap-2 animate-in fade-in ${
+                  cloudSyncFeedback.type === 'success'
+                    ? 'bg-emerald-50 border border-emerald-200 text-emerald-900'
+                    : 'bg-amber-50 border border-amber-300 text-amber-950'
+                }`}
+              >
+                {cloudSyncFeedback.type === 'success' ? (
+                  <CheckCircle2 size={16} className="text-emerald-600 shrink-0 mt-0.5" />
+                ) : (
+                  <AlertCircle size={16} className="text-amber-600 shrink-0 mt-0.5" />
+                )}
+                <span>{cloudSyncFeedback.msg}</span>
+              </div>
+            )}
 
             {/* DADOS TÉCNICOS DA CONEXÃO */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -1841,12 +1939,18 @@ export const PermissoesPage: React.FC = () => {
 
               <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
                 <span className="text-[10px] uppercase font-bold text-stone-400 tracking-wider block mb-1">
-                  Status da API
+                  Sincronização Multi-PC
                 </span>
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 size={15} className="text-emerald-600 shrink-0" />
+                  {supabaseStatus?.syncTableReady ? (
+                    <CheckCircle2 size={15} className="text-emerald-600 shrink-0" />
+                  ) : (
+                    <AlertCircle size={15} className="text-amber-600 shrink-0" />
+                  )}
                   <span className="text-xs font-semibold text-stone-800">
-                    {supabaseStatus?.latencyMs ? `${supabaseStatus.latencyMs} ms de latência` : 'Ativo e Responsivo'}
+                    {supabaseStatus?.syncTableReady
+                      ? `Ativa (${supabaseStatus.latencyMs ? `${supabaseStatus.latencyMs} ms` : 'Online'})`
+                      : 'Aguardando Script SQL'}
                   </span>
                 </div>
               </div>
@@ -1854,22 +1958,26 @@ export const PermissoesPage: React.FC = () => {
 
             {supabaseStatus && (
               <div
-                className={`p-3.5 rounded-xl text-xs flex items-center justify-between ${
-                  supabaseStatus.connected
+                className={`p-3.5 rounded-xl text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2 ${
+                  supabaseStatus.connected && supabaseStatus.syncTableReady
                     ? 'bg-emerald-50 border border-emerald-200 text-emerald-900'
+                    : supabaseStatus.connected
+                    ? 'bg-amber-50 border border-amber-300 text-amber-950'
                     : 'bg-red-50 border border-red-200 text-red-900'
                 }`}
               >
-                <div className="flex items-center gap-2">
-                  {supabaseStatus.connected ? (
-                    <CheckCircle2 size={16} className="text-emerald-600 shrink-0" />
+                <div className="flex items-start gap-2">
+                  {supabaseStatus.connected && supabaseStatus.syncTableReady ? (
+                    <CheckCircle2 size={16} className="text-emerald-600 shrink-0 mt-0.5" />
+                  ) : supabaseStatus.connected ? (
+                    <AlertCircle size={16} className="text-amber-600 shrink-0 mt-0.5" />
                   ) : (
-                    <AlertCircle size={16} className="text-red-600 shrink-0" />
+                    <AlertCircle size={16} className="text-red-600 shrink-0 mt-0.5" />
                   )}
                   <span>{supabaseStatus.message}</span>
                 </div>
                 {supabaseStatus.testedAt && (
-                  <span className="text-[11px] text-stone-500">
+                  <span className="text-[11px] text-stone-500 shrink-0">
                     Testado às {supabaseStatus.testedAt}
                   </span>
                 )}
@@ -1878,14 +1986,16 @@ export const PermissoesPage: React.FC = () => {
           </div>
 
           {/* SCRIPT DDL: CRIAÇÃO AUTOMÁTICA DE TABELAS */}
-          <div className="bg-white rounded-2xl border border-stone-200 shadow-sm p-4 sm:p-6 space-y-4">
+          <div className={`bg-white rounded-2xl shadow-sm p-4 sm:p-6 space-y-4 border ${
+            supabaseStatus && !supabaseStatus.syncTableReady ? 'border-amber-400 ring-2 ring-amber-200/70' : 'border-stone-200'
+          }`}>
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-stone-100 pb-3">
               <div className="min-w-0">
                 <h4 className="font-serif font-bold text-base text-stone-900">
-                  Script SQL Oficial para o Supabase
+                  Script SQL Oficial para o Supabase (Ativação Multi-Computadores)
                 </h4>
                 <p className="text-xs text-stone-500 mt-0.5">
-                  Execute este script no SQL Editor do seu projeto Supabase para criar as tabelas com RLS e índices.
+                  Execute este script uma única vez no SQL Editor do Supabase e clique em &ldquo;Sincronizar Agora&rdquo; para compartilhar todos os pacientes entre computadores.
                 </p>
               </div>
 

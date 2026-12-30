@@ -20,13 +20,16 @@ import {
   Calendar,
   DollarSign
 } from 'lucide-react';
-import { clinicalDb } from '../../services/clinicalDatabase';
+import { clinicalDb, CLINICAL_DB_SYNC_EVENT } from '../../services/clinicalDatabase';
 
 export const RelatoriosPage: React.FC = () => {
   const [agendamentos, setAgendamentos] = useState<any[]>([]);
 
   useEffect(() => {
-    setAgendamentos(clinicalDb.getAgendamentos());
+    const syncLocalState = () => setAgendamentos(clinicalDb.getAgendamentos());
+    syncLocalState();
+    window.addEventListener(CLINICAL_DB_SYNC_EVENT, syncLocalState);
+    return () => window.removeEventListener(CLINICAL_DB_SYNC_EVENT, syncLocalState);
   }, []);
 
   // Dados para Gráfico de Serviços

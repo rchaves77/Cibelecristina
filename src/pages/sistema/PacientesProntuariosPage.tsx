@@ -41,6 +41,7 @@ import {
   Agendamento 
 } from '../../types/clinical';
 import { CidAutocompleteInput } from '../../components/common/CidAutocompleteInput';
+import { FormattedClinicalText } from '../../components/common/FormattedClinicalText';
 import { resolveCidString } from '../../data/cidDatabase';
 import { DOCTOR_INFO } from '../../data/medicinarteData';
 
@@ -775,29 +776,29 @@ export const PacientesProntuariosPage: React.FC = () => {
                               </div>
                             </div>
 
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                            <div className="space-y-3 pt-2">
                               {pr.subjetivo && (
-                                <div>
-                                  <strong className="text-stone-700 block text-[11px] font-bold">S (Subjetivo):</strong>
-                                  <p className="text-stone-600 mt-0.5 leading-relaxed">{pr.subjetivo}</p>
+                                <div className="bg-white rounded-xl border border-stone-200/80 border-l-4 border-l-[#1A3C34] p-3 space-y-1">
+                                  <strong className="text-[#1A3C34] block text-[11px] font-bold uppercase tracking-wider">S — Subjetivo</strong>
+                                  <FormattedClinicalText text={pr.subjetivo} className="text-xs text-stone-700" />
                                 </div>
                               )}
                               {pr.objetivo && (
-                                <div>
-                                  <strong className="text-stone-700 block text-[11px] font-bold">O (Objetivo):</strong>
-                                  <p className="text-stone-600 mt-0.5 leading-relaxed">{pr.objetivo}</p>
+                                <div className="bg-white rounded-xl border border-stone-200/80 border-l-4 border-l-emerald-700 p-3 space-y-1">
+                                  <strong className="text-emerald-800 block text-[11px] font-bold uppercase tracking-wider">O — Objetivo</strong>
+                                  <FormattedClinicalText text={pr.objetivo} className="text-xs text-stone-700" />
                                 </div>
                               )}
                               {pr.avaliacao && (
-                                <div>
-                                  <strong className="text-stone-700 block text-[11px] font-bold">A (Avaliação):</strong>
-                                  <p className="text-stone-600 mt-0.5 leading-relaxed">{pr.avaliacao}</p>
+                                <div className="bg-white rounded-xl border border-stone-200/80 border-l-4 border-l-[#C5A059] p-3 space-y-1">
+                                  <strong className="text-[#8F7030] block text-[11px] font-bold uppercase tracking-wider">A — Avaliação</strong>
+                                  <FormattedClinicalText text={pr.avaliacao} className="text-xs text-stone-700" />
                                 </div>
                               )}
                               {pr.plano && (
-                                <div>
-                                  <strong className="text-stone-700 block text-[11px] font-bold">P (Plano):</strong>
-                                  <p className="text-stone-600 mt-0.5 leading-relaxed">{pr.plano}</p>
+                                <div className="bg-white rounded-xl border border-stone-200/80 border-l-4 border-l-stone-700 p-3 space-y-1">
+                                  <strong className="text-stone-800 block text-[11px] font-bold uppercase tracking-wider">P — Plano</strong>
+                                  <FormattedClinicalText text={pr.plano} className="text-xs text-stone-700" />
                                 </div>
                               )}
                             </div>
@@ -814,7 +815,7 @@ export const PacientesProntuariosPage: React.FC = () => {
                                       <span><strong>{ad.autor_nome}</strong> ({ad.autor_crm || 'Médica'})</span>
                                       <span>{new Date(ad.created_at).toLocaleDateString('pt-BR')} às {new Date(ad.created_at).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}</span>
                                     </div>
-                                    <p className="text-stone-700">{ad.texto}</p>
+                                    <FormattedClinicalText text={ad.texto} className="text-xs text-stone-700" />
                                     <div className="text-[10px] text-stone-400 italic">
                                       Motivo registrado: {ad.motivo_retificacao}
                                     </div>

@@ -18,9 +18,10 @@ import {
   Stethoscope,
   ChevronRight,
   BookOpen,
-  ArrowRightLeft
+  ArrowRightLeft,
+  AlertTriangle
 } from 'lucide-react';
-import { clinicalDb, isCibeleUser } from '../../services/clinicalDatabase';
+import { clinicalDb, CLINICAL_DB_SYNC_EVENT, CloudSyncStatus, isCibeleUser } from '../../services/clinicalDatabase';
 import { Perfil } from '../../types/clinical';
 import { DOCTOR_INFO } from '../../data/medicinarteData';
 import { CidSearchModal } from '../common/CidSearchModal';
@@ -40,6 +41,7 @@ export const SistemaLayout: React.FC<SistemaLayoutProps> = ({ children }) => {
   const [confirmacoesAmanha, setConfirmacoesAmanha] = useState<any[]>([]);
   const [showConfirmacoesModal, setShowConfirmacoesModal] = useState(false);
   const [showCidModal, setShowCidModal] = useState(false);
+  const [cloudSyncStatus, setCloudSyncStatus] = useState<CloudSyncStatus>(() => clinicalDb.getCloudSyncStatus());
 
   // Identificação precisa de perfis da Cibele e Superusuário
   const isCibele = isCibeleUser(currentUser);
@@ -105,6 +107,24 @@ export const SistemaLayout: React.FC<SistemaLayoutProps> = ({ children }) => {
     window.addEventListener('cibele_profile_switched', handleProfileSwitchEvent);
     return () => {
       window.removeEventListener('cibele_profile_switched', handleProfileSwitchEvent);
+    };
+  }, []);
+
+  // Sincronização automática em tempo real com Supabase Cloud entre todos os computadores
+  useEffect(() => {
+    if (!clinicalDb.isAuthenticated()) return;
+
+    const handleCloudSynced = () => {
+      setCloudSyncStatus(clinicalDb.getCloudSyncStatus());
+      setConfirmacoesAmanha(clinicalDb.getAgendamentosConfirmacaoAmanha());
+    };
+
+    window.addEventListener(CLINICAL_DB_SYNC_EVENT, handleCloudSynced);
+    const stopRealtime = clinicalDb.startCloudRealtimeSync();
+
+    return () => {
+      window.removeEventListener(CLINICAL_DB_SYNC_EVENT, handleCloudSynced);
+      stopRealtime();
     };
   }, []);
 
@@ -760,6 +780,30 @@ export const SistemaLayout: React.FC<SistemaLayoutProps> = ({ children }) => {
 
         {/* CONTEÚDO DA PÁGINA (re-monta instantaneamente se o perfil mudar) */}
         <main key={currentUser.id} className="flex-1 w-full max-w-full min-w-0 p-3 sm:p-4 md:p-6 pb-24 md:pb-6 overflow-y-auto overflow-x-hidden">
+          {cloudSyncStatus.state === 'table_missing' && location.pathname !== '/sistema/permissoes' && (
+            <div className="mb-4 p-3.5 sm:p-4 rounded-2xl bg-amber-50 border border-amber-300 text-amber-950 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs print:hidden">
+              <div className="flex items-start gap-2.5 min-w-0">
+                <AlertTriangle size={18} className="text-amber-600 shrink-0 mt-0.5" />
+                <div className="text-xs leading-relaxed">
+                  <strong className="font-bold block text-amber-950">
+                    Sincronização entre computadores pendente de ativação única
+                  </strong>
+                  <span className="text-amber-900">
+                    Os cadastros feitos neste computador ainda estão salvos apenas localmente até a tabela da nuvem ser ativada no Supabase.
+                  </span>
+                </div>
+              </div>
+              {(currentUser.role === 'admin' || isCibele) && (
+                <Link
+                  to="/sistema/permissoes?tab=supabase"
+                  className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#1A3C34] hover:bg-[#142E28] text-white text-xs font-semibold shrink-0 transition-colors shadow-xs"
+                >
+                  <span>Ativar agora</span>
+                  <ChevronRight size={14} />
+                </Link>
+              )}
+            </div>
+          )}
           {children}
         </main>
       </div>

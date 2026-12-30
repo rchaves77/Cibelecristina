@@ -15,7 +15,7 @@ import {
   Layers,
   FileSpreadsheet
 } from 'lucide-react';
-import { clinicalDb } from '../../services/clinicalDatabase';
+import { clinicalDb, CLINICAL_DB_SYNC_EVENT } from '../../services/clinicalDatabase';
 import { Paciente, PrescricaoItem, PrescricaoTemplate } from '../../types/clinical';
 import { generatePrescricaoPdf } from '../../utils/pdfGenerator';
 import { DOCTOR_INFO } from '../../data/medicinarteData';
@@ -47,11 +47,15 @@ export const PrescricoesPage: React.FC = () => {
   const [feedback, setFeedback] = useState<{ message: string; type: 'success' | 'info' } | null>(null);
 
   useEffect(() => {
-    setPacientes(clinicalDb.getPacientes());
-    setTemplates(clinicalDb.getPrescricaoTemplates());
-    if (clinicalDb.getPacientes().length > 0) {
-      setSelectedPacienteId(clinicalDb.getPacientes()[0].id);
-    }
+    const syncLocalState = () => {
+      const pList = clinicalDb.getPacientes();
+      setPacientes(pList);
+      setTemplates(clinicalDb.getPrescricaoTemplates());
+      setSelectedPacienteId((prev) => (prev && pList.some((p) => p.id === prev) ? prev : pList[0]?.id || 0));
+    };
+    syncLocalState();
+    window.addEventListener(CLINICAL_DB_SYNC_EVENT, syncLocalState);
+    return () => window.removeEventListener(CLINICAL_DB_SYNC_EVENT, syncLocalState);
   }, []);
 
   const showToast = (message: string, type: 'success' | 'info' = 'success') => {

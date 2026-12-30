@@ -22,7 +22,7 @@ import {
   Trash2,
   ExternalLink
 } from 'lucide-react';
-import { clinicalDb } from '../../services/clinicalDatabase';
+import { clinicalDb, CLINICAL_DB_SYNC_EVENT } from '../../services/clinicalDatabase';
 import { Agendamento, AgendamentoStatus, Perfil } from '../../types/clinical';
 
 export const AgendaDashboard: React.FC = () => {
@@ -72,6 +72,9 @@ export const AgendaDashboard: React.FC = () => {
 
   useEffect(() => {
     reloadData();
+    const handleSync = () => reloadData();
+    window.addEventListener(CLINICAL_DB_SYNC_EVENT, handleSync);
+    return () => window.removeEventListener(CLINICAL_DB_SYNC_EVENT, handleSync);
   }, []);
 
   // Helper de formatação de string YYYY-MM-DD local

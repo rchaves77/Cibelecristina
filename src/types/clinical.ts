@@ -101,7 +101,7 @@ export interface AuditoriaLog {
   usuario_id: string;
   usuario_nome: string;
   role: UserRole;
-  acao: 'LOGIN' | 'LOGOUT' | 'ACESSO_PRONTUARIO' | 'CRIACAO_PACIENTE' | 'CRIACAO_EVOLUCAO' | 'CRIACAO_ADENDO' | 'UPLOAD_ANEXO' | 'DOWNLOAD_ANEXO' | 'EMISSAO_PRESCRICAO' | 'EMISSAO_ATESTADO' | 'EXPORTACAO_DADOS' | 'ALTERACAO_SENHA' | '2FA_CONFIGURADO' | 'CANCELAR_AGENDAMENTO' | 'CRIACAO_AGENDAMENTO';
+  acao: 'LOGIN' | 'LOGOUT' | 'ACESSO_PRONTUARIO' | 'CRIACAO_PACIENTE' | 'CRIACAO_EVOLUCAO' | 'CRIACAO_ADENDO' | 'UPLOAD_ANEXO' | 'DOWNLOAD_ANEXO' | 'EMISSAO_PRESCRICAO' | 'EMISSAO_ATESTADO' | 'EMISSAO_ENCAMINHAMENTO' | 'EXPORTACAO_DADOS' | 'ALTERACAO_SENHA' | '2FA_CONFIGURADO' | 'CANCELAR_AGENDAMENTO' | 'CRIACAO_AGENDAMENTO';
   detalhes: string;
   paciente_id?: number;
   paciente_nome?: string;
@@ -167,6 +167,40 @@ export interface PrescricaoEmitida {
   tipo: 'Receita Médica' | 'Pedido de Exames' | 'Plano de Cuidado';
   itens: PrescricaoItem[];
   observacoes: string;
+  created_at: string;
+}
+
+export type EncaminhamentoPrioridade = 'Eletivo / Rotina' | 'Prioritário' | 'Urgência';
+
+export interface EncaminhamentoTemplate {
+  id: string;
+  titulo: string;
+  especialidade_destino: string;
+  prioridade: EncaminhamentoPrioridade;
+  hipotese_diagnostica: string;
+  cids: string[];
+  descricao: string;
+  created_at: string;
+}
+
+export interface EncaminhamentoEmitido {
+  id: string;
+  paciente_id: number;
+  paciente_nome: string;
+  paciente_cpf?: string;
+  paciente_data_nascimento?: string;
+  paciente_telefone?: string;
+  profissional_nome: string;
+  especialidade_destino: string;
+  prioridade: EncaminhamentoPrioridade;
+  hipotese_diagnostica: string;
+  cids: string[];
+  descricao: string;
+  incluir_resumo_paciente?: boolean;
+  resumo_alergias?: string[];
+  resumo_condicoes?: string[];
+  assinatura_eletronica?: boolean;
+  data_emissao: string;
   created_at: string;
 }
 

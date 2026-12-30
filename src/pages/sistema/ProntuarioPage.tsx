@@ -33,10 +33,11 @@ import {
   Stethoscope,
   Sparkles,
   FileCheck,
-  BookOpen
+  BookOpen,
+  Send
 } from 'lucide-react';
-import { useParams, useNavigate, Link } from 'react-router-dom';
-import { clinicalDb } from '../../services/clinicalDatabase';
+import { useParams, useNavigate, useLocation, Link } from 'react-router-dom';
+import { clinicalDb, CLINICAL_DB_SYNC_EVENT } from '../../services/clinicalDatabase';
 import {
   Paciente,
   Prontuario,
@@ -45,12 +46,14 @@ import {
   AdendoEvolucao,
   Agendamento,
   PrescricaoEmitida,
-  ValidacaoAtestado
+  ValidacaoAtestado,
+  EncaminhamentoEmitido
 } from '../../types/clinical';
 import { CidAutocompleteInput } from '../../components/common/CidAutocompleteInput';
 import { FrasesEvolucaoModal } from '../../components/sistema/FrasesEvolucaoModal';
 import { EmbeddedPrescricaoSection } from '../../components/sistema/EmbeddedPrescricaoSection';
 import { EmbeddedAtestadoSection } from '../../components/sistema/EmbeddedAtestadoSection';
+import { EmbeddedEncaminhamentoSection } from '../../components/sistema/EmbeddedEncaminhamentoSection';
 import { LinearAnexosSection } from '../../components/sistema/LinearAnexosSection';
 import { LinearTimelineAtendimentos } from '../../components/sistema/LinearTimelineAtendimentos';
 import { resolveCidString } from '../../data/cidDatabase';
@@ -60,6 +63,7 @@ import { generatePrescricaoPdf, generateAtestadoPdf } from '../../utils/pdfGener
 export const ProntuarioPage: React.FC = () => {
   const { patientId } = useParams<{ patientId?: string }>();
   const navigate = useNavigate();
+  const location = useLocation();
 
   const [currentUser, setCurrentUser] = useState<Perfil>(clinicalDb.getActiveUser());
   const [pacientes, setPacientes] = useState<Paciente[]>([]);
@@ -70,6 +74,7 @@ export const ProntuarioPage: React.FC = () => {
   const [agendamentos, setAgendamentos] = useState<Agendamento[]>([]);
   const [prescricoes, setPrescricoes] = useState<PrescricaoEmitida[]>([]);
   const [atestados, setAtestados] = useState<ValidacaoAtestado[]>([]);
+  const [encaminhamentos, setEncaminhamentos] = useState<EncaminhamentoEmitido[]>([]);
 
   // Permissão do Usuário Logado (RBAC)
   const canAccessSoap = clinicalDb.canAccessClinicalProntuario(currentUser);
@@ -147,23 +152,42 @@ export const ProntuarioPage: React.FC = () => {
     setAgendamentos(clinicalDb.getAgendamentos());
     setPrescricoes(clinicalDb.getPrescricoesEmitidas());
     setAtestados(clinicalDb.getValidacoes());
+    setEncaminhamentos(clinicalDb.getEncaminhamentosEmitidos());
 
-    // Se houver patientId na URL, seleciona aquele paciente
-    if (patientId && list.length > 0) {
-      const target = list.find(p => String(p.id) === String(patientId) || p.id === Number(patientId));
-      if (target) {
-        setSelectedPaciente(target);
-      } else {
-        setSelectedPaciente(list[0]);
+    // Se houver patientId na URL, seleciona aquele paciente; senão preserva o selecionado atual
+    setSelectedPaciente((prev) => {
+      if (list.length === 0) return null;
+      if (patientId) {
+        const target = list.find(p => String(p.id) === String(patientId) || p.id === Number(patientId));
+        if (target) return target;
       }
-    } else if (list.length > 0 && !selectedPaciente) {
-      setSelectedPaciente(list[0]);
-    }
+      if (prev) {
+        const refreshedPrev = list.find(p => p.id === prev.id);
+        if (refreshedPrev) return refreshedPrev;
+      }
+      return list[0];
+    });
   };
 
   useEffect(() => {
     reloadData();
+    const handleSync = () => reloadData();
+    window.addEventListener(CLINICAL_DB_SYNC_EVENT, handleSync);
+    return () => window.removeEventListener(CLINICAL_DB_SYNC_EVENT, handleSync);
   }, [patientId]);
+
+  // Rola suavemente para a seção indicada na âncora da URL (ex: #secao-encaminhamentos)
+  useEffect(() => {
+    if (!location.hash || !selectedPaciente) return;
+    const targetId = location.hash.replace(/^#/, '');
+    const timer = window.setTimeout(() => {
+      const el = document.getElementById(targetId);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }, 150);
+    return () => window.clearTimeout(timer);
+  }, [location.hash, selectedPaciente?.id]);
 
   // Registra log quando o usuário acessa ou altera o paciente
   useEffect(() => {
@@ -214,6 +238,10 @@ export const ProntuarioPage: React.FC = () => {
 
   const atestadosDoPaciente = selectedPaciente
     ? atestados.filter(at => at.paciente_nome.toLowerCase().includes(selectedPaciente.nome.toLowerCase()))
+    : [];
+
+  const encaminhamentosDoPaciente = selectedPaciente
+    ? encaminhamentos.filter(enc => enc.paciente_id === selectedPaciente.id)
     : [];
 
   const addCidToEvolucao = (rawCid: string) => {
@@ -399,11 +427,23 @@ export const ProntuarioPage: React.FC = () => {
             <button
               type="button"
               onClick={() => document.getElementById('secao-atestados')?.scrollIntoView({ behavior: 'smooth' })}
-              className="col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#C5A059] hover:bg-[#b58f4a] text-[#0E231E] text-xs font-bold transition-all cursor-pointer shadow-xs"
+              className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#C5A059] hover:bg-[#b58f4a] text-[#0E231E] text-xs font-bold transition-all cursor-pointer shadow-xs"
               title="Gerar Atestado Médico ou Declaração com QR Code"
             >
               <Award size={15} className="shrink-0" />
-              <span>Atestado / Declaração</span>
+              <span className="truncate">Atestado</span>
+            </button>
+          )}
+
+          {canAccessSoap && (
+            <button
+              type="button"
+              onClick={() => document.getElementById('secao-encaminhamentos')?.scrollIntoView({ behavior: 'smooth' })}
+              className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#1A3C34]/10 hover:bg-[#1A3C34]/15 text-[#1A3C34] border border-[#1A3C34]/20 text-xs font-bold transition-all cursor-pointer"
+              title="Criar Encaminhamento Médico timbrado com modelos rápidos"
+            >
+              <Send size={14} className="shrink-0" />
+              <span className="truncate">Encaminhamento</span>
             </button>
           )}
 
@@ -584,12 +624,30 @@ export const ProntuarioPage: React.FC = () => {
             </button>
             <span className="text-stone-300">→</span>
 
+            {canAccessSoap && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => document.getElementById('secao-encaminhamentos')?.scrollIntoView({ behavior: 'smooth' })}
+                  className="px-3 py-1.5 rounded-xl bg-[#1A3C34]/10 hover:bg-[#1A3C34]/15 text-[#1A3C34] font-bold transition-all cursor-pointer whitespace-nowrap flex items-center gap-1"
+                >
+                  <span>4. Encaminhamentos</span>
+                  {encaminhamentosDoPaciente.length > 0 && (
+                    <span className="px-1.5 py-0.2 rounded-full bg-[#1A3C34] text-white text-[10px] font-bold">
+                      {encaminhamentosDoPaciente.length}
+                    </span>
+                  )}
+                </button>
+                <span className="text-stone-300">→</span>
+              </>
+            )}
+
             <button
               type="button"
               onClick={() => document.getElementById('secao-anexos')?.scrollIntoView({ behavior: 'smooth' })}
               className="px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 font-semibold transition-all cursor-pointer whitespace-nowrap flex items-center gap-1"
             >
-              <span>4. Anexos & Exames</span>
+              <span>{canAccessSoap ? '5.' : '4.'} Anexos & Exames</span>
               {anexosDoPaciente.length > 0 && (
                 <span className="px-1.5 py-0.2 rounded-full bg-blue-100 text-blue-800 text-[10px] font-bold">
                   {anexosDoPaciente.length}
@@ -603,7 +661,7 @@ export const ProntuarioPage: React.FC = () => {
               onClick={() => document.getElementById('secao-historico')?.scrollIntoView({ behavior: 'smooth' })}
               className="px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 font-semibold transition-all cursor-pointer whitespace-nowrap"
             >
-              5. Histórico Clínico ({prontuariosDoPaciente.length})
+              {canAccessSoap ? '6.' : '5.'} Histórico Clínico ({prontuariosDoPaciente.length})
             </button>
           </div>
         </div>
@@ -867,7 +925,17 @@ export const ProntuarioPage: React.FC = () => {
         />
       )}
 
-      {/* BLOCO 4: ANEXOS DO PRONTUÁRIO — DRAG AND DROP & CATEGORIZAÇÃO */}
+      {/* BLOCO 4: ENCAMINHAMENTOS MÉDICOS COM LOGO, ASSINATURA E MODELOS RÁPIDOS */}
+      {selectedPaciente && canAccessSoap && (
+        <EmbeddedEncaminhamentoSection
+          paciente={selectedPaciente}
+          canCreateReferral={canAccessSoap}
+          encaminhamentosDoPaciente={encaminhamentosDoPaciente}
+          onEncaminhamentoSaved={reloadData}
+        />
+      )}
+
+      {/* BLOCO 5: ANEXOS DO PRONTUÁRIO — DRAG AND DROP & CATEGORIZAÇÃO */}
       {selectedPaciente && (
         <LinearAnexosSection
           paciente={selectedPaciente}

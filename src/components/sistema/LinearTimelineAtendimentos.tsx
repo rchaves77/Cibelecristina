@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import { Prontuario, PrescricaoEmitida, ValidacaoAtestado, AnexoProntuario } from '../../types/clinical';
 import { DOCTOR_INFO } from '../../data/medicinarteData';
+import { FormattedClinicalText } from '../common/FormattedClinicalText';
 
 interface LinearTimelineAtendimentosProps {
   prontuarios: Prontuario[];
@@ -293,47 +294,87 @@ export const LinearTimelineAtendimentos: React.FC<LinearTimelineAtendimentosProp
 
                       {canAccessSoap ? (
                         <>
-                          <div className={`space-y-2 text-xs ${!isExpanded ? 'line-clamp-3' : ''}`}>
-                            {ev.dados.subjetivo && (
-                              <p className="text-stone-700">
-                                <strong className="text-stone-900">S: </strong>
-                                {ev.dados.subjetivo}
-                              </p>
-                            )}
-                            {isExpanded && (
-                              <>
-                                {ev.dados.objetivo && (
-                                  <p className="text-stone-700">
-                                    <strong className="text-stone-900">O: </strong>
-                                    {ev.dados.objetivo}
-                                  </p>
-                                )}
-                                {ev.dados.avaliacao && (
-                                  <p className="text-stone-700">
-                                    <strong className="text-stone-900">A: </strong>
-                                    {ev.dados.avaliacao}
-                                  </p>
-                                )}
-                                {ev.dados.plano && (
-                                  <p className="text-stone-700">
-                                    <strong className="text-stone-900">P: </strong>
-                                    {ev.dados.plano}
-                                  </p>
-                                )}
-                              </>
-                            )}
-                          </div>
+                          {!isExpanded ? (
+                            <div className="space-y-1.5 text-xs text-stone-700 line-clamp-3">
+                              {ev.dados.subjetivo && (
+                                <div className="whitespace-pre-line break-words leading-relaxed">
+                                  <strong className="text-[#1A3C34]">S — Subjetivo: </strong>
+                                  <FormattedClinicalText text={ev.dados.subjetivo} compact className="inline" />
+                                </div>
+                              )}
+                              {!ev.dados.subjetivo && ev.dados.avaliacao && (
+                                <div className="whitespace-pre-line break-words leading-relaxed">
+                                  <strong className="text-[#1A3C34]">A — Avaliação: </strong>
+                                  <FormattedClinicalText text={ev.dados.avaliacao} compact className="inline" />
+                                </div>
+                              )}
+                              {!ev.dados.subjetivo && !ev.dados.avaliacao && ev.dados.plano && (
+                                <div className="whitespace-pre-line break-words leading-relaxed">
+                                  <strong className="text-[#1A3C34]">P — Plano: </strong>
+                                  <FormattedClinicalText text={ev.dados.plano} compact className="inline" />
+                                </div>
+                              )}
+                            </div>
+                          ) : (
+                            <div className="space-y-3 pt-1">
+                              {ev.dados.subjetivo && (
+                                <div className="bg-white rounded-xl border border-stone-200/80 border-l-4 border-l-[#1A3C34] p-3.5 sm:p-4 space-y-1.5">
+                                  <div className="text-[11px] font-bold uppercase tracking-wider text-[#1A3C34]">
+                                    S — Subjetivo
+                                  </div>
+                                  <FormattedClinicalText
+                                    text={ev.dados.subjetivo}
+                                    className="text-xs sm:text-[13px] text-stone-700"
+                                  />
+                                </div>
+                              )}
+                              {ev.dados.objetivo && (
+                                <div className="bg-white rounded-xl border border-stone-200/80 border-l-4 border-l-emerald-700 p-3.5 sm:p-4 space-y-1.5">
+                                  <div className="text-[11px] font-bold uppercase tracking-wider text-emerald-800">
+                                    O — Objetivo
+                                  </div>
+                                  <FormattedClinicalText
+                                    text={ev.dados.objetivo}
+                                    className="text-xs sm:text-[13px] text-stone-700"
+                                  />
+                                </div>
+                              )}
+                              {ev.dados.avaliacao && (
+                                <div className="bg-white rounded-xl border border-stone-200/80 border-l-4 border-l-[#C5A059] p-3.5 sm:p-4 space-y-1.5">
+                                  <div className="text-[11px] font-bold uppercase tracking-wider text-[#8F7030]">
+                                    A — Avaliação
+                                  </div>
+                                  <FormattedClinicalText
+                                    text={ev.dados.avaliacao}
+                                    className="text-xs sm:text-[13px] text-stone-700"
+                                  />
+                                </div>
+                              )}
+                              {ev.dados.plano && (
+                                <div className="bg-white rounded-xl border border-stone-200/80 border-l-4 border-l-stone-700 p-3.5 sm:p-4 space-y-1.5">
+                                  <div className="text-[11px] font-bold uppercase tracking-wider text-stone-800">
+                                    P — Plano / Conduta
+                                  </div>
+                                  <FormattedClinicalText
+                                    text={ev.dados.plano}
+                                    className="text-xs sm:text-[13px] text-stone-700"
+                                  />
+                                </div>
+                              )}
+                            </div>
+                          )}
 
                           {/* Adendos CFM */}
                           {ev.dados.adendos && ev.dados.adendos.length > 0 && (
-                            <div className="mt-2 pt-2 border-t border-amber-200 text-xs bg-amber-50 p-2.5 rounded-xl space-y-1">
-                              <span className="text-[10px] font-bold text-amber-900 uppercase">
+                            <div className="mt-2 pt-2.5 border-t border-amber-200 text-xs bg-amber-50 p-3 rounded-xl space-y-2">
+                              <span className="text-[10px] font-bold text-amber-900 uppercase block">
                                 Retificações / Adendos CFM ({ev.dados.adendos.length})
                               </span>
                               {ev.dados.adendos.map((ad: any, i: number) => (
-                                <p key={i} className="text-stone-800 text-[11px]">
-                                  • {ad.texto} <span className="text-stone-400">({ad.autor_nome})</span>
-                                </p>
+                                <div key={i} className="text-stone-800 text-xs space-y-0.5">
+                                  <FormattedClinicalText text={ad.texto} className="text-stone-800 text-xs" />
+                                  <span className="text-[10px] text-stone-500 block">({ad.autor_nome})</span>
+                                </div>
                               ))}
                             </div>
                           )}
@@ -383,7 +424,7 @@ export const LinearTimelineAtendimentos: React.FC<LinearTimelineAtendimentosProp
                             {it.quantidade && <span className="text-stone-500 ml-1.5">({it.quantidade})</span>}
                             {it.via && <span className="text-emerald-800 font-semibold ml-1.5">[Via {it.via}]</span>}
                             {isExpanded && it.posologia_ou_instrucao && (
-                              <p className="text-stone-600 mt-1 pl-2 border-l-2 border-emerald-600 text-[11px]">
+                              <p className="text-stone-600 mt-1 pl-2 border-l-2 border-emerald-600 text-xs whitespace-pre-wrap leading-relaxed">
                                 {it.posologia_ou_instrucao}
                               </p>
                             )}
@@ -392,9 +433,9 @@ export const LinearTimelineAtendimentos: React.FC<LinearTimelineAtendimentosProp
                       </div>
 
                       {isExpanded && ev.dados.observacoes && (
-                        <p className="text-xs text-stone-500 italic bg-white p-2 rounded-lg border border-stone-200">
+                        <div className="text-xs text-stone-600 italic bg-white p-2.5 rounded-lg border border-stone-200 whitespace-pre-wrap leading-relaxed">
                           Obs: {ev.dados.observacoes}
-                        </p>
+                        </div>
                       )}
                     </div>
                   )}
@@ -427,9 +468,9 @@ export const LinearTimelineAtendimentos: React.FC<LinearTimelineAtendimentosProp
                         </div>
                       </div>
 
-                      <p className={`text-xs text-stone-700 font-serif ${!isExpanded ? 'line-clamp-2' : ''}`}>
+                      <div className={`text-xs text-stone-700 font-serif whitespace-pre-line leading-relaxed ${!isExpanded ? 'line-clamp-2' : ''}`}>
                         {ev.dados.conteudo_texto}
-                      </p>
+                      </div>
 
                       <div className="flex items-center gap-3 text-[10px] text-stone-400 font-mono">
                         <span>Código: {ev.dados.hash_autenticidade || ev.dados.id.slice(0, 8).toUpperCase()}</span>
@@ -461,7 +502,7 @@ export const LinearTimelineAtendimentos: React.FC<LinearTimelineAtendimentosProp
                       </div>
 
                       {ev.dados.observacoes && (
-                        <p className="text-xs text-stone-600">{ev.dados.observacoes}</p>
+                        <p className="text-xs text-stone-600 whitespace-pre-wrap leading-relaxed">{ev.dados.observacoes}</p>
                       )}
 
                       <span className="text-[10px] text-stone-400 font-mono block">

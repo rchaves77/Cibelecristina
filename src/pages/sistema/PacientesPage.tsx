@@ -21,10 +21,12 @@ import {
   X,
   Stethoscope,
   Filter,
-  UserPlus
+  UserPlus,
+  Send,
+  RefreshCw
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import { clinicalDb } from '../../services/clinicalDatabase';
+import { clinicalDb, CLINICAL_DB_SYNC_EVENT } from '../../services/clinicalDatabase';
 import { Paciente, Perfil } from '../../types/clinical';
 
 export const PacientesPage: React.FC = () => {
@@ -34,6 +36,7 @@ export const PacientesPage: React.FC = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [filterConvenio, setFilterConvenio] = useState<string>('Todos');
   const [feedback, setFeedback] = useState('');
+  const [isSyncing, setIsSyncing] = useState(false);
 
   // Modal Novo Paciente
   const [showNovoPacienteModal, setShowNovoPacienteModal] = useState(false);
@@ -64,7 +67,29 @@ export const PacientesPage: React.FC = () => {
 
   useEffect(() => {
     reloadData();
+    void clinicalDb.syncWithCloud();
+
+    const handleSync = () => reloadData();
+    window.addEventListener(CLINICAL_DB_SYNC_EVENT, handleSync);
+    return () => window.removeEventListener(CLINICAL_DB_SYNC_EVENT, handleSync);
   }, []);
+
+  const handleManualSync = async () => {
+    setIsSyncing(true);
+    try {
+      const status = await clinicalDb.syncWithCloud();
+      reloadData();
+      if (status.state === 'connected') {
+        setFeedback('Lista de pacientes atualizada com a nuvem.');
+        setTimeout(() => setFeedback(''), 3000);
+      } else if (status.state === 'table_missing') {
+        setFeedback('Ative a tabela de sincronização em Perfis & Acessos → Nuvem e Backups para compartilhar pacientes entre computadores.');
+        setTimeout(() => setFeedback(''), 6000);
+      }
+    } finally {
+      setIsSyncing(false);
+    }
+  };
 
   const filteredPacientes = pacientes.filter(p => {
     const matchSearch =
@@ -147,6 +172,7 @@ export const PacientesPage: React.FC = () => {
 
   const totalAnexosCount = clinicalDb.getAnexos().length;
   const totalEvolucoesCount = clinicalDb.getProntuarios().length;
+  const canAccessClinical = clinicalDb.canAccessClinicalProntuario(currentUser);
 
   return (
     <div className="space-y-6 antialiased">
@@ -161,14 +187,27 @@ export const PacientesPage: React.FC = () => {
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={() => setShowNovoPacienteModal(true)}
-          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-[#1A3C34] hover:bg-[#142E28] text-white text-xs font-semibold shadow-md transition-all cursor-pointer hover:shadow-lg active:scale-98"
-        >
-          <UserPlus size={18} />
-          <span>Cadastrar Novo Paciente</span>
-        </button>
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full sm:w-auto">
+          <button
+            type="button"
+            onClick={handleManualSync}
+            disabled={isSyncing}
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-semibold transition-all cursor-pointer disabled:opacity-60"
+            title="Buscar pacientes cadastrados em outros computadores"
+          >
+            <RefreshCw size={15} className={isSyncing ? 'animate-spin text-[#1A3C34]' : ''} />
+            <span>{isSyncing ? 'Atualizando...' : 'Atualizar Lista'}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setShowNovoPacienteModal(true)}
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-[#1A3C34] hover:bg-[#142E28] text-white text-xs font-semibold shadow-md transition-all cursor-pointer hover:shadow-lg active:scale-98"
+          >
+            <UserPlus size={18} />
+            <span>Cadastrar Novo Paciente</span>
+          </button>
+        </div>
       </div>
 
       {feedback && (
@@ -362,9 +401,26 @@ export const PacientesPage: React.FC = () => {
                   </span>
                 </div>
 
-                <div className="inline-flex items-center gap-1 text-[#1A3C34] font-semibold group-hover:translate-x-1 transition-transform">
-                  <span>Abrir Prontuário</span>
-                  <ChevronRight size={16} />
+                <div className="flex items-center gap-2 ml-auto">
+                  {canAccessClinical && (
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        navigate(`/sistema/prontuario/${p.id}#secao-encaminhamentos`);
+                      }}
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-[#1A3C34]/10 hover:bg-[#1A3C34] text-[#1A3C34] hover:text-white text-[11px] font-bold transition-colors cursor-pointer"
+                      title={`Criar encaminhamento para ${p.nome}`}
+                    >
+                      <Send size={12} />
+                      <span>Encaminhar</span>
+                    </button>
+                  )}
+
+                  <div className="inline-flex items-center gap-1 text-[#1A3C34] font-semibold group-hover:translate-x-1 transition-transform">
+                    <span>Abrir Prontuário</span>
+                    <ChevronRight size={16} />
+                  </div>
                 </div>
               </div>
             </div>
